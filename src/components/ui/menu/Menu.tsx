@@ -17,7 +17,7 @@ const MenuItem: FC<ItemProps> = ({ item, isActive, onClick, isInteractive }) => 
     const Icon = item.icon
     if (item.isLogout) isInteractive = true
     return (
-        <button className={`menu-item ${item.className || ""} ${isActive ? "active" : ""}`} onClick={() => onClick(item)}>
+        <button className={`menu-item ${item.className || ""} ${isActive ? "active" : ""} ${!isInteractive ? "blocked" : ""}`} onClick={() => onClick(item)}>
             <div className="menu-item-icon">
                 <Icon />
             </div>
@@ -34,6 +34,7 @@ export const Menu = () => {
     const { logout, checkRole } = useAuth()
     const scrollRef = useRef<HTMLDivElement>(null)
     const isInteractive = useInteractiveStore((state) => state.isInteractive)
+
     useEffect(() => {
         const el = scrollRef.current
         if (!el)
@@ -87,6 +88,7 @@ export const Menu = () => {
                             key={item.id}
                             item={item}
                             isActive={isActive(item.path)}
+                            isInteractive={isInteractive}
                             onClick={handleAction} />
                     ))}
                 </nav>
