@@ -2,17 +2,20 @@ import "./css/menu.css"
 
 import { useLocation, useNavigate } from "react-router-dom"
 import { useAuth } from "../../../contexts/AuthContext"
-import { FC, useCallback, useMemo, useRef } from "react"
+import { FC, useCallback, useEffect, useMemo, useRef } from "react"
 import { logoutButton, menuButtons, MenuItemProps } from "./optionsData"
+import { useInteractiveStore } from "./store"
 
 interface ItemProps {
     item: MenuItemProps
     isActive: boolean
+    isInteractive: boolean
     onClick: (item: MenuItemProps) => void
 }
 
-const MenuItem: FC<ItemProps> = ({ item, isActive, onClick }) => {
+const MenuItem: FC<ItemProps> = ({ item, isActive, onClick, isInteractive }) => {
     const Icon = item.icon
+    if (item.isLogout) isInteractive = true
     return (
         <button className={`menu-item ${item.className || ""} ${isActive ? "active" : ""}`} onClick={() => onClick(item)}>
             <div className="menu-item-icon">
@@ -30,6 +33,27 @@ export const Menu = () => {
     const { pathname } = useLocation()
     const { logout, checkRole } = useAuth()
     const scrollRef = useRef<HTMLDivElement>(null)
+    const isInteractive = useInteractiveStore((state) => state.isInteractive)
+    useEffect(() => {
+        const el = scrollRef.current
+        if (!el)
+            return
+
+        const onWheel = (e: WheelEvent) => {
+            if (e.deltaY === 0)
+                return
+
+            e.preventDefault()
+
+            el.scrollTo({
+                left: el.scrollLeft + e.deltaY,
+                behavior: "smooth",
+            })
+        }
+
+        el.addEventListener("wheel", onWheel, { passive: false })
+        return () => el.removeEventListener("wheel", onWheel)
+    }, [])
 
     const isActive = useCallback((path: string) =>
         pathname === path || (path !== "/" && pathname.startsWith(`${path}/`)),

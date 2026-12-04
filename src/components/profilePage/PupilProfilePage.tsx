@@ -18,9 +18,18 @@ import { educationApi } from "../../services/api/educationApi"
 import { School } from "../../types/education/education"
 import { NoResults } from "../ui/noResultComponent/NoResult"
 import { getApiErrorMessage } from "../../services/api/error"
-
+import { useInteractiveStore } from "../ui/menu/store"
+import {z} from "zod"
+const pupilProfileSchema = z.object({
+    name: z.string().trim().min(2, "Укажите имя"),
+    surname: z.string().trim().min(2, "Укажите фамилию"),
+    patronymic: z.string().trim().min(2, "Укажите отчество"),
+    school: z.string().trim().min(1, "Укажите школу"),
+    classNumber: z.number().int().gt(0, "Выберите номер класса"),
+    classLabel: z.string().trim().min(1, "Укажите букву класса")
+})
 export const PupilProfilePage: FC = () => {
-    const { getToken } = useAuth()
+    const { getToken, isFirstLogin } = useAuth()
 
     const [email, setEmail] = useState<string>("")
     const [schools, setSchools] = useState<School[]>([])
@@ -40,6 +49,7 @@ export const PupilProfilePage: FC = () => {
             classLabel: "",
             gender: Gender.MALE
         })
+    const setIsInteractive = useInteractiveStore((state) => state.setIsInteractive)
 
     useEffect(() => {
         const loadProfile = async () => {
@@ -55,11 +65,13 @@ export const PupilProfilePage: FC = () => {
                 ])
                 setSchools(schoolList)
 
-                if (!pupilData.pupilDTO.id) {
+                if (!pupilData.pupilDTO.id || Object.values(pupilData.pupilDTO).every(val => val === null)) {
                     setEmail(pupilData.email)
+                    toast.error("Для корректного подсчета результатов пожалуйста заполните профиль!")
+                    setIsInteractive(false)
                     return
                 }
-
+                setIsInteractive(true)
                 setEmail(pupilData.email)
                 setFormData(pupilData.pupilDTO)
 
@@ -81,6 +93,10 @@ export const PupilProfilePage: FC = () => {
         { value: 9, label: "9 класс" },
         { value: 10, label: "10 класс" },
         { value: 11, label: "11 класс" },
+        { value: 12, label: "1 курс"},
+        { value: 13, label: "2 курс"},
+        { value: 14, label: "3 курс"},
+        { value: 15, label: "4 курс"},
     ], []);
 
     const nationalityOptions = useMemo(() => [
@@ -110,12 +126,17 @@ export const PupilProfilePage: FC = () => {
 
     const handleSaveClick = async () => {
         if (isSaving) return
-
+        const parsed = pupilProfileSchema.safeParse(formData)
+        if (!parsed.success) {
+            toast.error(parsed.error.issues[0].message)
+            return
+        }
         try {
             setIsSaving(true)
             const token = getToken()
             if (!token) throw new Error("Empty token")
             await pupilApi.updatePupilData(formData, token)
+            setIsInteractive(true)
             toast.success("Ваши данные успешно обновлены")
 
         } catch (err) {
@@ -127,7 +148,7 @@ export const PupilProfilePage: FC = () => {
     }
 
     if (isLoading) return <NoResults variant="loading" message="Загружаем профиль…" />
-
+    
     return (
         <div className="profile-wrapper">
             <div className="profile-container">
@@ -188,7 +209,7 @@ export const PupilProfilePage: FC = () => {
 
                     {/* Row 3: Nationality + Birthday */}
                     <div className="profile-row row-2">
-                        <div className="profile-card">
+                        {/* <div className="profile-card">
                             <h4>Национальность</h4>
                             <Dropdown
                                 dropdownIcon={<PersonStanding size={20} />}
@@ -196,7 +217,7 @@ export const PupilProfilePage: FC = () => {
                                 dropdownSelected={formData.nationality}
                                 optionOnSelect={(opt) => updateField("nationality")(opt.value)}
                                 dropdownDirection="up" />
-                        </div>
+                        </div> */}
 
                         <div className="profile-card">
                             <h4>Дата рождения</h4>
