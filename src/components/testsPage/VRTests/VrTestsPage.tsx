@@ -80,8 +80,8 @@ export const VrTestsPage = () => {
             name: `vr-${prof.id}`,
             // if test completed not even once then 0 or data not persists still 0,
             // first stage then 1, second stage 2 (check test counter for that by profId in tests)
-            stage: completedByProfession[prof.id] == 0 || !completedByProfession[prof.id] ? 0 : completedByProfession[prof.id] == 2 ? 1 : 2 
-            
+            stage: completedByProfession[prof.id] == 0 || !completedByProfession[prof.id] ? 0 : completedByProfession[prof.id] == 2 ? 1 : 2
+
         }))
     }, [availableProfessions])
 
@@ -119,20 +119,16 @@ export const VrTestsPage = () => {
     return (
         <>
             {tiles.map((item, index) => (
-                <div key={item.id} className="test-grid-item show">
-                    <TestCard
-                        dataId={item.id}
-                        index={index}
-                        isAvailable={item.isAvailable}
-                        item={item}
-                        onClick={handleClick}
-                        resultOnClick={handleResultClick}
-                        isComplete={
-                            item.stage === 2 ? true : false
-                        }
-                        stage={item.stage}
-                    />
-                </div>
+                <TestCard
+                    dataId={item.id}
+                    index={index}
+                    isAvailable={item.isAvailable}
+                    item={item}
+                    onClick={handleClick}
+                    resultOnClick={handleResultClick}
+                    isComplete={item.stage === 2 ? true : false}
+                    stage={item.stage}
+                />
             ))}
         </>
     )

@@ -298,6 +298,12 @@
     z-index: 3;
 }
 
+.test-card-list.column:has(> *:nth-child(10)) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: stretch;
+}
+
 /* ОПЦИИ ВЫБОРА (ЕСЛИ ЕСТЬ) В СТРОКЕ */
 .test-card-list.row {
     display: flex;
