@@ -1,9 +1,17 @@
 import { ArrowRight, Check } from "lucide-react"
 import { Button } from "../ui/reusable/button"
 
+import diagnostickFImage from "../../res/home-imgs/diag-f-image.webp"
+import diagnostickSImage from "../../res/home-imgs/diag-S-image.webp"
+import { useAuth } from "../../contexts/AuthContext"
+import { useNavigate } from "react-router-dom"
+
 export const Diagnostics = () => {
+    const { getEmail } = useAuth()
+    const navigate = useNavigate()
+
     return (
-        <section className="diagnostics">
+        <section id="diagnostics" className="diagnostics">
             <div className="container">
                 <header>
                     <strong>Форматы</strong>
@@ -13,7 +21,9 @@ export const Diagnostics = () => {
 
                 <div className="diagnostics-grid">
                     <div className="diagnostic-card">
-                        <div className="diagnostic-bg" />
+                        <div className="diagnostic-bg">
+                            <img src={diagnostickFImage} alt="" draggable={false} />
+                        </div>
 
                         <div className="diagnostic-content">
                             <h2 className="diagnostic-title">
@@ -42,13 +52,18 @@ export const Diagnostics = () => {
                             </span>
 
                             <div className="diagnostic-action">
-                                <Button label="Пройти бесплатно" icon={<ArrowRight />} />
+                                {!getEmail() ?
+                                    <Button label="Пройти бесплатно" icon={<ArrowRight />} onClick={() => navigate("/login")} /> :
+                                    <Button label="К тестам" icon={<ArrowRight />} onClick={() => navigate("/tests")} />
+                                }
                             </div>
                         </div>
                     </div>
 
                     <div className="diagnostic-card">
-                        <div className="diagnostic-bg" />
+                        <div className="diagnostic-bg">
+                            <img src={diagnostickSImage} alt="" draggable={false} />
+                        </div>
 
                         <div className="diagnostic-content">
                             <h2 className="diagnostic-title">
@@ -87,7 +102,7 @@ export const Diagnostics = () => {
                             </span>
 
                             <div className="diagnostic-action">
-                                <Button label="Подробнее" icon={<ArrowRight />} />
+                                <Button label="Подробнее" icon={<ArrowRight />} disabled={true} />
                             </div>
                         </div>
                     </div>

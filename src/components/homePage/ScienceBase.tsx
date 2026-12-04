@@ -1,9 +1,9 @@
-import { ArrowRight, FileText, Newspaper } from "lucide-react"
+import { ArrowRight, FileBadge, FileText, Newspaper } from "lucide-react"
 import { Button } from "../ui/reusable/button"
 
 export const ScienceBase = () => {
     return (
-        <section className="science-base">
+        <section id="science-base" className="science-base">
             <div className="container">
                 <header>
                     <strong>Больше информации</strong>
@@ -24,23 +24,23 @@ export const ScienceBase = () => {
 
                             <div className="science-base-docs-row">
                                 <div className="docs-row-item">
-
+                                    <FileBadge />
                                 </div>
 
                                 <div className="docs-row-item">
-
+                                    <FileBadge />
                                 </div>
 
                                 <div className="docs-row-item">
-
+                                    <FileBadge />
                                 </div>
 
                                 <div className="docs-row-item">
-
+                                    <FileBadge />
                                 </div>
                             </div>
 
-                            <Button label="Посмотреть все документы" variant="tertiary" icon={<ArrowRight />} />
+                            <Button label="Посмотреть все документы" variant="tertiary" icon={<ArrowRight />} disabled={true} />
                         </div>
                     </div>
 
@@ -57,23 +57,23 @@ export const ScienceBase = () => {
 
                             <div className="science-base-docs-row">
                                 <div className="docs-row-item">
-
+                                    <FileBadge />
                                 </div>
 
                                 <div className="docs-row-item">
-
+                                    <FileBadge />
                                 </div>
 
                                 <div className="docs-row-item">
-
+                                    <FileBadge />
                                 </div>
 
                                 <div className="docs-row-item">
-
+                                    <FileBadge />
                                 </div>
                             </div>
 
-                            <Button label="Посмотреть все публикации" variant="tertiary" icon={<ArrowRight />} />
+                            <Button label="Посмотреть все публикации" variant="tertiary" icon={<ArrowRight />} disabled={true} />
                         </div>
                     </div>
                 </div>

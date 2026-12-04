@@ -14,7 +14,17 @@
 .banner-bg {
     position: absolute;
     inset: 0;
+    z-index: 0;
+    pointer-events: none;
     background-color: lightgray;
+}
+
+.banner-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right;
+    display: block;
 }
 
 .banner-bg::after {
@@ -25,8 +35,8 @@
     height: 100%;
     background: linear-gradient(100deg,
             rgba(248, 250, 252, 1) 0%,
-            rgba(248, 250, 252, 0.9) 25%,
-            rgba(248, 250, 252, 0.4) 45%,
+            rgba(248, 250, 252, 1) 25%,
+            rgba(248, 250, 252, 1) 45%,
             rgba(248, 250, 252, 0) 60%);
 }
 
@@ -107,4 +117,9 @@
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
     color: var(--text-primary-color);
+}
+
+.banner-tag:nth-child(3),
+.banner-tag:nth-child(4) {
+    color: var(--primary-color-50);
 }

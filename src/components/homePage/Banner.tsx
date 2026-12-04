@@ -1,10 +1,19 @@
 import { ArrowRight, Sparkles } from "lucide-react"
 import { Button } from "../ui/reusable/button"
 
+import bannerImage from "../../res/home-imgs/banner-image.webp"
+import { useNavigate } from "react-router-dom"
+import { useAuth } from "../../contexts/AuthContext"
+
 export const Banner = () => {
+    const { getEmail } = useAuth()
+    const navigate = useNavigate()
+
     return (
-        <section className="banner">
-            <div className="banner-bg" />
+        <section id="banner" className="banner">
+            <div className="banner-bg">
+                <img src={bannerImage} alt="" draggable={false} />
+            </div>
 
             <div className="container banner-inner">
                 <div className="container banner-content">
@@ -26,8 +35,11 @@ export const Banner = () => {
                     </p>
 
                     <div className="banner-actions">
-                        <Button label="Пройти бесплатно" icon={<ArrowRight />} />
-                        <Button label="Углубленная диагностика" variant="ghost" icon={<ArrowRight />} />
+                        {!getEmail() ?
+                            <Button label="Пройти бесплатно" icon={<ArrowRight />} onClick={() => navigate("/login")} /> :
+                            <Button label="К тестам" icon={<ArrowRight />} onClick={() => navigate("/tests")} />
+                        }
+                        <Button label="Углубленная диагностика" variant="ghost" icon={<ArrowRight />} disabled={true} />
                     </div>
                 </div>
 

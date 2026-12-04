@@ -2,7 +2,7 @@ import { Award, FileCheck, Share2, UserRound } from "lucide-react"
 
 export const HowItWorks = () => {
     return (
-        <section className="how-it-works">
+        <section id="how-it-works" className="how-it-works">
             <header>
                 <strong>Маршрут</strong>
                 <h1>Как это работает?</h1>

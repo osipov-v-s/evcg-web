@@ -1,7 +1,19 @@
 import { ArrowRight, Cake } from "lucide-react"
 import { Button } from "../ui/reusable/button"
+import { useNavigate } from "react-router-dom"
+import { useAuth } from "../../contexts/AuthContext"
 
 export const Footer = () => {
+    const { getEmail } = useAuth()
+    const navigate = useNavigate()
+
+    const scrollToSection = (id: string) => {
+        const el = document.getElementById(id)
+        if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "start" })
+        }
+    }
+
     return (
         <footer className="footer">
             <div className="footer-top">
@@ -14,8 +26,11 @@ export const Footer = () => {
                     </div>
 
                     <div className="footer-actions">
-                        <Button label="Пройти бесплатно" icon={<ArrowRight />} />
-                        <Button label="Углубленная диагностика" variant="ghost" icon={<ArrowRight />} />
+                        {!getEmail() ?
+                            <Button label="Пройти бесплатно" icon={<ArrowRight />} onClick={() => navigate("/login")} /> :
+                            <Button label="К тестам" icon={<ArrowRight />} onClick={() => navigate("/tests")} />
+                        }
+                        <Button label="Углубленная диагностика" variant="ghost" icon={<ArrowRight />} disabled={true} />
                     </div>
                 </div>
             </div>
@@ -28,14 +43,14 @@ export const Footer = () => {
 
                     <div className="footer-nav">
                         <ul>
-                            <Button variant="tertiary">О проекте</Button>
-                            <Button variant="tertiary">Наши победы</Button>
-                            <Button variant="tertiary">Форматы</Button>
-                            <Button variant="tertiary">Как это работает</Button>
-                            <Button variant="tertiary">Профессии</Button>
-                            <Button variant="tertiary">Где используется</Button>
-                            <Button variant="tertiary">Команда</Button>
-                            <Button variant="tertiary">Наука</Button>
+                            <li><Button variant="tertiary" onClick={() => scrollToSection("banner")}>О проекте</Button></li>
+                            <li><Button variant="tertiary" onClick={() => scrollToSection("achivements")}>Наши победы</Button></li>
+                            <li><Button variant="tertiary" onClick={() => scrollToSection("diagnostics")}>Форматы</Button></li>
+                            <li><Button variant="tertiary" onClick={() => scrollToSection("how-it-works")}>Как это работает</Button></li>
+                            <li><Button variant="tertiary" onClick={() => scrollToSection("professions")}>Профессии</Button></li>
+                            <li><Button variant="tertiary" onClick={() => scrollToSection("practice")}>Где используется</Button></li>
+                            <li><Button variant="tertiary" onClick={() => scrollToSection("crew")}>Команда</Button></li>
+                            <li><Button variant="tertiary" onClick={() => scrollToSection("science-base")}>Наука</Button></li>
                         </ul>
                     </div>
 

@@ -39,7 +39,7 @@ const PROFESSIONS_ITEMS = [
 
 export const Professions = () => {
     return (
-        <section className="professions">
+        <section id="professions" className="professions">
             <div className="container">
                 <header>
                     <strong>Профессиональный вектор</strong>

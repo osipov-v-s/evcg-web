@@ -1,6 +1,5 @@
 import "./css/homePage.css"
 import "./css/banner.css"
-import "./css/achivements.css"
 import "./css/diagnostics.css"
 import "./css/howItWorks.css"
 import "./css/professions.css"

@@ -1,30 +1,27 @@
 import { EmblaCarousel } from "../ui/reusable/EmblaCarousel"
 
+import school33Image from "../../res/home-imgs/school33-image.webp"
+import sstcImage from "../../res/home-imgs/sstc-image.webp"
+
 const PRACTICE_SLIDES = [
     {
         id: 1,
         title: 'МБОУ "СОШ №33" города Абакана',
         content: "Профориентация для школьников. Помогаем ребятам узнать больше об инженерных профессиях",
-        imgUrl: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80",
+        imgUrl: school33Image,
     },
     {
         id: 2,
         title: 'ЧОУ ДПО "Южно-Сибирский учебный центр"',
         content: "Профессиональное обучение и дополнительное образование с использованием нашей системы",
-        imgUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80",
-    },
-    {
-        id: 3,
-        title: 'ЧОУ ДПО "Южно-Сибирский учебный центр"',
-        content: "Профессиональное обучение и дополнительное образование с использованием нашей системы",
-        imgUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80",
+        imgUrl: sstcImage,
     },
 ]
 
 
 export const Practice = () => {
     return (
-        <section>
+        <section id="practice" className="practice">
             <div className="container">
                 <header>
                     <strong>Практика</strong>

@@ -1,9 +1,9 @@
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, UserRound } from "lucide-react"
 import { Button } from "../ui/reusable/button"
 
 export const Crew = () => {
     return (
-        <section>
+        <section id="crew" className="crew">
             <div className="container">
                 <header>
                     <strong>Люди</strong>
@@ -13,7 +13,7 @@ export const Crew = () => {
                 <div className="crew-grid">
                     <div className="crew-item">
                         <div className="crew-member-photo">
-                            <img />
+                            <UserRound />
                         </div>
                         <div className="crew-member-info">
                             <h2>В.С. Осипов</h2>
@@ -24,7 +24,7 @@ export const Crew = () => {
 
                     <div className="crew-item">
                         <div className="crew-member-photo">
-                            <img />
+                            <UserRound />
                         </div>
                         <div className="crew-member-info">
                             <h2>А.А. Ступина</h2>
@@ -35,7 +35,7 @@ export const Crew = () => {
 
                     <div className="crew-item">
                         <div className="crew-member-photo">
-                            <img />
+                            <UserRound />
                         </div>
                         <div className="crew-member-info">
                             <h2>И.С. Замулин</h2>
@@ -46,7 +46,7 @@ export const Crew = () => {
 
                     <div className="crew-item">
                         <div className="crew-member-photo">
-                            <img />
+                            <UserRound />
                         </div>
                         <div className="crew-member-info">
                             <h2>О.В. Бобылева</h2>
@@ -57,7 +57,7 @@ export const Crew = () => {
 
                     <div className="crew-item">
                         <div className="crew-member-photo">
-                            <img />
+                            <UserRound />
                         </div>
                         <div className="crew-member-info">
                             <h2>А.В. Печенкина</h2>
@@ -68,7 +68,7 @@ export const Crew = () => {
 
                     <div className="crew-item">
                         <div className="crew-member-photo">
-                            <img />
+                            <UserRound />
                         </div>
                         <div className="crew-member-info">
                             <h2>П.Д. Большаков</h2>
@@ -78,7 +78,7 @@ export const Crew = () => {
                     </div>
 
                     <div className="crew-view-all">
-                        <Button label="Все участники" variant="tertiary" icon={<ArrowRight />} />
+                        <Button label="Все участники" variant="tertiary" icon={<ArrowRight />} disabled={true} />
                     </div>
                 </div>
             </div>
