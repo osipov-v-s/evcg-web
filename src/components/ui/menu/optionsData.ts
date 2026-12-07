@@ -40,7 +40,7 @@ export const menuButtons: MenuItemProps[] = [
         children: [
             {
                 id: "tests-common",
-                label: "Основные тесты",
+                label: "Психологические тесты",
                 icon: FileCheckCorner,
                 path: "/tests?view=common",
                 order: 1,
