@@ -9,16 +9,12 @@ import { useAuth } from "../../contexts/AuthContext"
 import { TestResultResponse } from "../../types/testTypes"
 import toast from "react-hot-toast"
 import { VrTestsPage } from "./VRTests/VrTestsPage"
-import { Button } from "../ui/reusable/button"
 
 export const TestsPage: FC = () => {
     const [searchParams, setSearchParams] = useSearchParams()
-
     const navigate = useNavigate()
     const { getToken } = useAuth()
-
     const [recentTests, setRecentTests] = useState<Record<string, TestResultResponse>>({})
-    const [isVr, setIsVr] = useState<boolean>(false)
 
     useEffect(() => {
         const loadRecentTests = async () => {
@@ -60,11 +56,6 @@ export const TestsPage: FC = () => {
 
     return (
         <>
-            <div className="tests-type-switch">
-                <Button label="Основные тесты" onClick={() => setSearchParams({ view: "common" })} />
-                <Button label="VR тесты" onClick={() => setSearchParams({ view: "vr" })} />
-            </div>
-            
             <section className="tests">
                 <div className="tests-grid">
                     {searchParams.get("view") === "vr" ?
@@ -82,8 +73,6 @@ export const TestsPage: FC = () => {
                                     isComplete={recentTests ? recentTests[item.name] != null : false} />))}
                         </>)}
                 </div>
-
-
             </section>
         </>
     )

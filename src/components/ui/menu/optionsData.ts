@@ -1,4 +1,4 @@
-import { Home, GraduationCap, FileCheckIcon, Share2, Award, UserRound, ShieldCheck, School, DoorOpen } from "lucide-react"
+import { Home, GraduationCap, FileCheckIcon, Share2, Award, UserRound, ShieldCheck, School, DoorOpen, RectangleGoggles, FileCheckCorner } from "lucide-react"
 import { ROLES } from "../../../types/account/role"
 import { CAREER_TEST_ROLES, PROFILE_ROLES } from "../../../routing/roleAccess"
 
@@ -11,6 +11,7 @@ export interface MenuItemProps {
     className?: string
     allowedRoles?: string[]
     isLogout?: boolean
+    children?: MenuItemProps[]
 }
 
 export const menuButtons: MenuItemProps[] = [
@@ -32,10 +33,26 @@ export const menuButtons: MenuItemProps[] = [
     {
         id: "tests",
         label: "Тесты",
-        icon: FileCheckIcon,
-        path: "/tests",
+        icon: FileCheckCorner,
+        path: "/tests?view=common",
         order: 3,
-        allowedRoles: CAREER_TEST_ROLES
+        allowedRoles: CAREER_TEST_ROLES,
+        children: [
+            {
+                id: "tests-common",
+                label: "Основные тесты",
+                icon: FileCheckCorner,
+                path: "/tests?view=common",
+                order: 1,
+            },
+            {
+                id: "tests-vr",
+                label: "VR тесты",
+                icon: RectangleGoggles,
+                path: "/tests?view=vr",
+                order: 2,
+            },
+        ]
     },
     {
         id: "predictions",

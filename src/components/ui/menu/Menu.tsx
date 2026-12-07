@@ -2,68 +2,108 @@ import "./css/menu.css"
 
 import { useLocation, useNavigate } from "react-router-dom"
 import { useAuth } from "../../../contexts/AuthContext"
-import { FC, useCallback, useEffect, useMemo, useRef } from "react"
+import { FC, useCallback, useMemo, useRef, useState } from "react"
 import { logoutButton, menuButtons, MenuItemProps } from "./optionsData"
 import { useInteractiveStore } from "./store"
+import { ChevronUp } from "lucide-react"
 
 interface ItemProps {
     item: MenuItemProps
-    isActive: boolean
+    isActive: (path: string) => boolean
     isInteractive: boolean
+    isOpen: boolean
+    onOpen: (id: string | null) => void
     onClick: (item: MenuItemProps) => void
 }
 
-const MenuItem: FC<ItemProps> = ({ item, isActive, onClick, isInteractive }) => {
+const MenuItem: FC<ItemProps> = ({
+    item,
+    isActive,
+    onClick,
+    isInteractive,
+    isOpen,
+    onOpen,
+}) => {
     const Icon = item.icon
     if (item.isLogout) isInteractive = true
+    const hasChildren = !!item.children?.length
+
+    const selfActive =
+        isActive(item.path) ||
+        (item.children?.some(child => isActive(child.path)) ?? false)
+
+    const handleParentClick = () => {
+        onClick(item)
+        if (hasChildren) onOpen(null)
+    }
+
+    const handleChildClick = (child: MenuItemProps) => {
+        onClick(child)
+        onOpen(null)
+    }
+
     return (
-        <button className={`menu-item ${item.className || ""} ${isActive ? "active" : ""} ${!isInteractive ? "blocked" : ""}`} onClick={() => onClick(item)}>
-            <div className="menu-item-icon">
-                <Icon />
-            </div>
-            <div className="menu-item-label">
-                {item.label}
-            </div>
-        </button>
+        <div
+            className={`menu-item-wrapper ${hasChildren ? "has-children" : ""} ${isOpen ? "open" : ""}`}
+            onMouseEnter={() => hasChildren && onOpen(item.id)}
+            onMouseLeave={() => hasChildren && onOpen(null)}>
+
+            <button
+                className={`menu-item ${item.className || ""} ${selfActive ? "active" : ""} ${!isInteractive ? "blocked" : ""}`}
+                onClick={handleParentClick}>
+
+                <div className="menu-item-icon"><Icon /></div>
+                <div className="menu-item-label">{item.label}</div>
+
+                {hasChildren && (
+                    <div className="menu-item-icon"><ChevronUp /></div>
+                )}
+            </button >
+
+            {hasChildren && (
+                <div className="menu-submenu">
+                    {item.children!.map((child) => {
+                        const ChildIcon = child.icon
+                        const childActive = isActive(child.path)
+                        return (
+                            <button
+                                key={child.id}
+                                className={`menu-submenu-item ${child.className || ""} ${childActive ? "active" : ""} ${!isInteractive ? "blocked" : ""}`}
+                                onClick={() => handleChildClick(child)}>
+
+                                <div className="menu-item-icon"><ChildIcon /></div>
+                                <div className="menu-item-label">{child.label}</div>
+                            </button>
+                        )
+                    })}
+                </div>
+            )}
+        </div >
     )
 }
 
 export const Menu = () => {
     const navigate = useNavigate()
-    const { pathname } = useLocation()
+    const { pathname, search } = useLocation()
     const { logout, checkRole } = useAuth()
     const scrollRef = useRef<HTMLDivElement>(null)
     const isInteractive = useInteractiveStore((state) => state.isInteractive)
+    const [openId, setOpenId] = useState<string | null>(null)
 
-    useEffect(() => {
-        const el = scrollRef.current
-        if (!el)
-            return
-
-        const onWheel = (e: WheelEvent) => {
-            if (e.deltaY === 0)
-                return
-
-            e.preventDefault()
-
-            el.scrollTo({
-                left: el.scrollLeft + e.deltaY,
-                behavior: "smooth",
-            })
+    const isActive = useCallback((path: string) => {
+        const [targetPath, targetQuery] = path.split("?")
+        const currentQuery = search.startsWith("?") ? search.slice(1) : ""
+        const pathMatches =
+            pathname === targetPath ||
+            (targetPath !== "/" && pathname.startsWith(`${targetPath}/`))
+        if (targetQuery) {
+            return pathname === targetPath && currentQuery === targetQuery
         }
-
-        el.addEventListener("wheel", onWheel, { passive: false })
-        return () => el.removeEventListener("wheel", onWheel)
-    }, [])
-
-    const isActive = useCallback((path: string) =>
-        pathname === path || (path !== "/" && pathname.startsWith(`${path}/`)),
-        [pathname])
+        return pathMatches && (!currentQuery || pathname !== targetPath)
+    }, [pathname, search])
 
     const handleAction = useCallback((item: MenuItemProps) => {
-        if (item.isLogout) {
-            logout?.()
-        }
+        if (item.isLogout) logout?.()
         navigate(item.path)
     }, [logout, navigate])
 
@@ -82,13 +122,15 @@ export const Menu = () => {
             <div className="menu-fade" />
 
             <div className="menu-bar">
-                <nav className="menu-nav">
+                <nav className="menu-nav" ref={scrollRef}>
                     {menuItems.map(item => (
                         <MenuItem
                             key={item.id}
                             item={item}
-                            isActive={isActive(item.path)}
+                            isActive={isActive}
                             isInteractive={isInteractive}
+                            isOpen={openId === item.id}
+                            onOpen={setOpenId}
                             onClick={handleAction} />
                     ))}
                 </nav>

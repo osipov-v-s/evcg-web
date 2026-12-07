@@ -1,10 +1,10 @@
 import { ArrowRight, Check } from "lucide-react"
 import { Button } from "../ui/reusable/button"
+import { useAuth } from "../../contexts/AuthContext"
+import { useNavigate } from "react-router-dom"
 
 import diagnostickFImage from "../../res/home-imgs/diag-f-image.webp"
 import diagnostickSImage from "../../res/home-imgs/diag-S-image.webp"
-import { useAuth } from "../../contexts/AuthContext"
-import { useNavigate } from "react-router-dom"
 
 export const Diagnostics = () => {
     const { getEmail } = useAuth()

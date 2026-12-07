@@ -1,7 +1,10 @@
 import React, { FC, memo } from "react"
 import { Stage, TestItem } from "./TestsData"
-import { Timer, FileQuestion, ArrowRight, CheckCheck, Check } from "lucide-react"
+import { Timer, FileQuestion, ArrowRight, Check } from "lucide-react"
 import { Button } from "../ui/reusable/button"
+
+import commonTestsPHImage from "../../res/home-imgs/common-tests-ph-image.webp"
+import vrTestsPHImage from "../../res/home-imgs/vr-tests-ph-image.webp"
 
 interface TestItemProps {
     item: TestItem
@@ -54,10 +57,14 @@ export const TestCard: FC<TestItemProps> = memo(({
     }
 
     const stageInfo = getStageLabel(isComplete, stage)
+    const isVr = stage !== undefined && stage !== null
+    const imageSrc = isVr ? vrTestsPHImage : commonTestsPHImage
 
     return (
         <div className={`test-grid-item ${!isAvailable ? "locked" : ""} ${isComplete ? "complete" : ""}`} onClick={handleClick} data-test-id={dataId}>
-            <div className="test-item-bg" />
+            <div className="test-item-bg">
+                <img src={imageSrc} alt="" loading="lazy" draggable={false}/>
+            </div>
 
             <div className="test-item-content">
                 <div className="test-item-header">
