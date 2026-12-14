@@ -1,16 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../../services/api/api';
-import toast from 'react-hot-toast';
+import toast, { Toaster } from 'react-hot-toast';
 import { useAuth } from '../../../contexts/AuthContext';
 import { Button } from '../../ui/reusable/button';
 import { Trash } from 'lucide-react';
-import "../css/form.css"
 import { FieldInput } from '../../ui/reusable/fieldInput';
+import "./css/style.css"
 interface ApiTemplateProps<T> {
     postApiUrl?: string;
     getApiUrl: string;
     deleteApiUrl?: string;
+    patchApiUrl?: string;
     apiParams: Array<keyof T>; // Array of field names for the form
+    paramsAddons?: Record<string, any>; // functions dict for each param (additional logic if required)
     name: string;
     idField?: keyof T; // Customizable ID field, defaults to 'id'
 }
@@ -19,13 +21,16 @@ export const ApiTemplate = <T extends Record<string, unknown>>({
     postApiUrl, 
     getApiUrl, 
     deleteApiUrl, 
+    patchApiUrl,
     apiParams, 
+    paramsAddons,
     name,
     idField = 'id' as keyof T,
 }: ApiTemplateProps<T>) => {
     
     const [data, setData] = useState<T[]>([]);
-    const [newValue, setNewValue] = useState<Partial<T>>({});
+    const [newValue, setNewValue] = useState<Partial<T>>({}); // call for adding new item (via button)
+    const [changedId, setChangedId] = useState<Partial<number>>(0) // call for update an item
     const [loading, setLoading] = useState(false);
     const { getToken } = useAuth(); // Make sure this hook is defined
 
@@ -53,10 +58,20 @@ export const ApiTemplate = <T extends Record<string, unknown>>({
     }, [getApiUrl]); // Re-fetch if URL changes
 
     // Handle form input changes
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const updateNewValue = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
         setNewValue(prev => ({ ...prev, [name]: value }));
     };
+    const updateDataValue = (e: React.ChangeEvent<HTMLInputElement>, itemId: any) => {
+        if (!itemId) {
+            toast.error("Id элемента не найдено!")
+            return
+        }
+        const {name, value} = e.target
+        console.log(value)
+        setData(prevData => prevData.map(dataItem => dataItem.id === itemId ? {...dataItem, [name]: value} : dataItem))
+        setChangedId(itemId)
+    }
 
     // Add new data
     const addData = async (e: React.FormEvent) => {
@@ -120,43 +135,71 @@ export const ApiTemplate = <T extends Record<string, unknown>>({
             setLoading(false);
         }
     };
+    useEffect(() => {
+        //when user change an item in data, save it id
+        //if id was set then trigger this useEffect, update item with this id (after few seconds bounce)
+        //then when server return updated item search in data by id and replace it (updated for user also)
+        if (!changedId || changedId === 0) return
+
+        const timerId = setTimeout(async () => {
+            try {
+                console.log(patchApiUrl)
+                const changedItem = data.find(item => item.id === changedId)
+                const token = getToken()
+                console.log(token)
+                await api.patch(`${patchApiUrl}`, changedItem, {
+                    headers: {Authorization: token}
+                })
+                setChangedId(0)
+                toast.success("Обновлено")
+            } catch(err) {
+                toast.error("Ошибка сохранения данных")
+            }
+        }, 1500)
+        return () => {
+            clearTimeout(timerId)
+        }
+
+    }, [data])
 
     if (loading && !data.length) {
         return <div>Загрузка…</div>;
     }
-
+    if (!loading && (!data || data.length === 0)) 
+        return <div>Не удалось загрузить данные</div>
     return (
         <div className="content-wrapper">
             <h3>{name}</h3>
-            
-            {/* Display data table */}
-            {data.length > 0 && (
-                <div className="table-header">
-                    {Object.keys(data[0]).map(key => (
-                        <div key={key} className="header-cell">
-                            {key}
-                        </div>
-                    ))}
-                    <div className="header-cell">Действия</div>
-                </div>
-            )}
-            <div className="data-table">
-                {data.length === 0 ? (
-                    <p>Данных пока нет</p>
-                ) : (
-                    data.map((item, index) => (
-                        <div key={String(item[idField]) || index} className="row">
-                            {Object.entries(item).map(([key, value]) => (
-                                <div key={key} className="param-cell" data-label={key}>
-                                    {String(value)}
-                                </div>
-                            ))}
-                            {deleteApiUrl &&
-                                <button type="button" aria-label="Удалить запись" onClick={() => deleteData(item)}><Trash size={20} style={{color: "var(--error-color-600)"}} /></button>}
-                        </div>
-                    ))
-                )}
-            </div>
+            <table >
+                <thead>
+                    <tr>
+                        {Object.keys(data[0]).map(key => (
+                            <th>
+                                <span>{key}</span>
+                            </th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody>
+                        {
+                        data.map((item, index) => (
+                            <tr key={index}>
+                                {Object.entries(item).map(([name, value]) => 
+                                <td key={name}>
+                                    {patchApiUrl ? 
+                                        <input name={name} value={`${value ? value : ""}`} onChange={(e) => updateDataValue(e, item.id)} /> :
+                                        <p>{String(value)}</p>}
+                                    {paramsAddons && paramsAddons[name] 
+                                        && <Button onClick={() => paramsAddons[name](valueg)}>{name}</Button> }
+                                </td>)}
+                                {deleteApiUrl &&
+                                    <td><button type="button" aria-label="Удалить запись" onClick={() => deleteData(item)}><Trash size={20} style={{color: "var(--error-color-600)"}} /></button></td>}
+                            </tr>
+                        )) 
+                        }
+                </tbody>
+            </table>
+
             
             {/* Add new data form */}
             {postApiUrl &&
@@ -167,7 +210,7 @@ export const ApiTemplate = <T extends Record<string, unknown>>({
                                 inputPlaceholder={String(param)} 
                                 name={String(param)} 
                                 inputValue={String(newValue[param] || '')}
-                                onChange={handleChange}
+                                onChange={updateNewValue}
                             />
                         </div>
                     ))}
@@ -176,6 +219,7 @@ export const ApiTemplate = <T extends Record<string, unknown>>({
                     </Button>
                 </form>
             }
+            <Toaster />
         </div>
     );
 };
