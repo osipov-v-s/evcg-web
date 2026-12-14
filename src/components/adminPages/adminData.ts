@@ -32,17 +32,17 @@ export const adminButtons: AdminMenuItemProps[] = [
     },
     {
         id: "pupils-list",
-        label: "Список",
+        label: "Ученики",
         icon: UsersRound,
         path: "/admin/pupils",
-        group: "Ученики",
+        group: "Пользователи",
     },
     {
         id: "specialists-list",
-        label: "Список",
+        label: "Специалисты",
         icon: UsersRound,
         path: "/admin/specialists",
-        group: "Специалисты",
+        group: "Пользователи",
     },
     {
         id: "files",
@@ -64,13 +64,7 @@ export const adminButtons: AdminMenuItemProps[] = [
         path: "/admin/results",
         group: "Результаты"
     },
-    {
-        id: "test-types",
-        label: "Активность тестов",
-        icon: Database,
-        path: "/admin/test-types",
-        group: "Тесты"
-    },
+
     {
         id: "forms",
         label: "Формы",
@@ -79,3 +73,14 @@ export const adminButtons: AdminMenuItemProps[] = [
         group: "Формы"
     }
 ]
+
+/*
+    {
+        id: "test-types",
+        label: "Активность тестов",
+        icon: Database,
+        path: "/admin/test-types",
+        group: "Тесты"
+    },
+
+*/
