@@ -24,7 +24,7 @@ export const SimulationPage = () => {
         simulationDataSource: undefined
     })
     const [currentPage, setCurrentPage] = useState<number>(0)
-    const [size, setSize] = useState<number>(5)
+    const [size, setSize] = useState<number>(10)
     const [totalPages, setTotalPages] = useState<number>(0)
     const [isLoading, setIsLoading] = useState(true)
     const loadSimulations = useCallback(async (signal: AbortSignal) => {
