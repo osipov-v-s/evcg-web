@@ -1,4 +1,4 @@
-
+import { StoredFile } from "../files/file"
 export interface Simulation {
     id: number
     file: StoredFile
@@ -11,6 +11,7 @@ export interface Simulation {
     scenario?: string
     simulationDataSource?: string
     description: string
+    successRate: number
 }
 
 export interface SimulationResponse {

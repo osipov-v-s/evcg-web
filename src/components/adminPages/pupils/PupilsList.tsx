@@ -73,7 +73,7 @@ export const PupilsList = () => {
         <form onSubmit={applyFilters}>
             <DataFilterBar onReset={resetFilters}>
                 <input aria-label="ФИО" placeholder="ФИО" value={draftFilters.name || ""} onChange={e => setDraftFilters({...draftFilters, name: e.target.value})} />
-                <input aria-label="Email" type="email" placeholder="Email" value={draftFilters.email || ""} onChange={e => setDraftFilters({...draftFilters, email: e.target.value})} />
+                <input aria-label="Email" type="text" placeholder="Логин" value={draftFilters.email || ""} onChange={e => setDraftFilters({...draftFilters, email: e.target.value})} />
                 <select aria-label="Школа" value={draftFilters.school || ""} onChange={e => setDraftFilters({...draftFilters, school: e.target.value})}>
                     <option value="">Все школы</option>
                     {schools.map(school => <option key={school.id} value={school.name}>{school.name}</option>)}

@@ -94,7 +94,6 @@ export const TestCard: FC<TestItemProps> = memo(({
                             e.stopPropagation()
                             resultOnClick(item)
                         }} />
-                        <p></p>
                     </div>
                 )}
             </div>
