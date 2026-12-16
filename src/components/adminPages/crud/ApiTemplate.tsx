@@ -6,6 +6,7 @@ import { Button } from '../../ui/reusable/button';
 import { Trash } from 'lucide-react';
 import { FieldInput } from '../../ui/reusable/fieldInput';
 import "./css/style.css"
+
 interface ApiTemplateProps<T> {
     postApiUrl?: string;
     getApiUrl: string;
@@ -186,11 +187,15 @@ export const ApiTemplate = <T extends Record<string, unknown>>({
                             <tr key={index}>
                                 {Object.entries(item).map(([name, value]) => 
                                 <td key={name}>
+                                    <div className='flex gap-1'>
+
+                                    
                                     {patchApiUrl ? 
                                         <input name={name} value={`${value ? value : ""}`} onChange={(e) => updateDataValue(e, item.id)} /> :
                                         <p>{String(value)}</p>}
                                     {paramsAddons && paramsAddons[name] 
-                                        && <Button onClick={() => paramsAddons[name](valueg)}>{name}</Button> }
+                                        && <button onClick={() => paramsAddons[name]["fn"](value)}>{paramsAddons[name]["msg"]}</button> }
+                                    </div>
                                 </td>)}
                                 {deleteApiUrl &&
                                     <td><button type="button" aria-label="Удалить запись" onClick={() => deleteData(item)}><Trash size={20} style={{color: "var(--error-color-600)"}} /></button></td>}
