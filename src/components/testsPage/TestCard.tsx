@@ -63,7 +63,7 @@ export const TestCard: FC<TestItemProps> = memo(({
     return (
         <div className={`test-grid-item ${!isAvailable ? "locked" : ""} ${isComplete ? "complete" : ""}`} onClick={handleClick} data-test-id={dataId}>
             <div className="test-item-bg">
-                <img src={imageSrc} alt="" loading="lazy" draggable={false}/>
+                <img src={imageSrc} alt="" loading="lazy" draggable={false} />
             </div>
 
             <div className="test-item-content">
@@ -94,6 +94,7 @@ export const TestCard: FC<TestItemProps> = memo(({
                             e.stopPropagation()
                             resultOnClick(item)
                         }} />
+                        <p></p>
                     </div>
                 )}
             </div>
