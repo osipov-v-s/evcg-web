@@ -10,11 +10,14 @@ import toast, { Toaster } from "react-hot-toast"
 import { useAuth } from "../../../contexts/AuthContext"
 import { StoredFile } from "../../../types/files/file"
 import { storedFileApi } from "../../../services/api/storedFileApi"
+import { DeleteIcon, Trash } from "lucide-react"
 
 interface SimulationCardProps {
     simulation: SimulationResponse
+    deleteSimulation: (id: number) => void
+    
 }
-export const SimulationCard = ({simulation}: SimulationCardProps) => {
+export const SimulationCard = ({simulation, deleteSimulation}: SimulationCardProps) => {
     const [description, setDescription] = useState<string>(simulation.simulation.description)
     const timeoutRef = useRef<NodeJS.Timeout | null>(null)
     const {getToken} = useAuth()
@@ -35,6 +38,7 @@ export const SimulationCard = ({simulation}: SimulationCardProps) => {
         }, 1500)
         
     }
+
     const downloadFile = async(file: StoredFile, token: string) => {
         try {
             storedFileApi.downloadFile(file, token)
@@ -50,7 +54,7 @@ export const SimulationCard = ({simulation}: SimulationCardProps) => {
     }, [])
     return( 
         <div className="base-card">
-            <div className="card-title">{simulation.simulation.email}</div>
+            <div className="card-title"><span>{simulation.simulation.email}</span> <Trash color="red" onClick={() => deleteSimulation(simulation.simulation.id)} /> </div>
             <div className="flex gap-4 flex-wrap">
                 <div className="info-row">
                     <span className="info-label"> <b>Профессия:</b></span>
@@ -70,7 +74,7 @@ export const SimulationCard = ({simulation}: SimulationCardProps) => {
                 </div>
                 <div className="info-row">
                     <span className="info-label"> <b>IUS индекс:</b>  </span>
-                    <span>{simulation.simulation.successRate} ({simulation.simulation.successRate * 100}%)</span>
+                    <span>{simulation.simulation.successRate} ({Math.round(simulation.simulation.successRate * 100)}%)</span>
                 </div>
                 
                 <div className="info-row">

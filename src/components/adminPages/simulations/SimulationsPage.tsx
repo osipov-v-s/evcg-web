@@ -9,6 +9,7 @@ import { Pagination } from "../../ui/reusable/Pagination"
 import { PageHeader } from "../../ui/common/PageHeader"
 import { NoResults } from "../../ui/noResultComponent/NoResult"
 import { getApiErrorMessage } from "../../../services/api/error"
+import api from "../../../services/api/api"
 
 //TODO добавить фильтрацию, сделать страницы
 export const SimulationPage = () => {
@@ -42,6 +43,15 @@ export const SimulationPage = () => {
             setIsLoading(false)
         }
     }, [simulationRequest, currentPage, size])
+    const deleteSimulation = async (id: number) => {
+        try {
+            await api.delete(`/api/simulations/${id}`)
+            setSimulations(prev => prev.filter(sim => sim.simulation.id != id))
+            toast.success("Симуляция успешно удалена")
+        } catch(err) {
+            toast.error(`Ошибка при удалении симуляции ${err}`)
+        }
+    }
     useEffect(() => {
         //if (!simulationRequest) return
         const controller = new AbortController()
@@ -63,7 +73,7 @@ export const SimulationPage = () => {
                 ? <NoResults variant="loading" message="Загружаем симуляции…" />
                 : simulations.length === 0
                     ? <NoResults variant="empty" title="Симуляции не найдены" message="Измените фильтры или период." />
-                    : <SimulationsList simulations={simulations} />}
+                    : <SimulationsList simulations={simulations} deleteSimulation={deleteSimulation} />}
 
 
             <Pagination currentPage={currentPage} setCurrentPage={setCurrentPage} total={totalPages} />
