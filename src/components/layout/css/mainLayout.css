@@ -17,6 +17,21 @@
     flex-direction: column;
 }
 
+.layout-bg::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 100px;
+    pointer-events: none;
+    z-index: 1;
+    top: 0;
+    background: transparent;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+}
+
 .layout-bg::after {
     content: "";
     position: absolute;
@@ -25,25 +40,26 @@
     height: 100px;
     pointer-events: none;
     z-index: 1;
-}
-
-.layout-bg::after {
     bottom: 0;
-    background: linear-gradient(to bottom,
-            rgba(248, 250, 252, 0) 0%,
-            rgba(248, 250, 252, 0.6) 40%,
-            rgba(248, 250, 252, 0.95) 75%,
-            rgba(248, 250, 252, 1) 100%);
+    background: transparent;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    mask-image: linear-gradient(to top, #000 40%, transparent 100%);
 }
 
 .layout-title-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
     margin: 0 auto;
-    background-color: var(--primary-color-50);
+    background-color: transparent;
     z-index: 999;
+    pointer-events: none
 }
 
 .layout-title {
@@ -56,15 +72,17 @@
     max-width: 1480px;
     padding: 20px;
     height: 80px;
+    pointer-events: auto;
 }
 
 .layout-title h4 {
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-semibold);
     font-size: clamp(var(--font-size-base), 0.625rem + 1.25vw, var(--font-size-xl));
+    color: var(--text-primary-color);
 }
 
 .layout-title span {
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-semibold);
     font-size: clamp(var(--font-size-xs), 0.625rem + 1.25vw, var(--font-size-base));
     color: var(--text-placeholder-color);
 }
@@ -86,7 +104,7 @@
     width: 100%;
     max-width: 1480px;
     margin: 0 auto;
-    padding: 10px 20px 20px 20px;
+    padding: 80px 20px 20px 20px;
     box-sizing: border-box;
     height: 100%;
 }
