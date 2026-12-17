@@ -139,7 +139,7 @@ export const SubjectsPanel: FC<SubjectProps> = ({ pupilSubjects, setPupilSubject
                         <tr>
                             <th></th>
                             {[5,6,7,8,9,10,11].map(classNum => (
-                                <th key={classNum}><span>{classNum}</span>  кл</th>
+                                <th key={classNum}><p>{classNum}</p> кл </th>
                             ))}
                             {PROFILE_FIELDS.map(field => (
                                 <th key={field.key}>
