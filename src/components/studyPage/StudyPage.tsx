@@ -20,7 +20,7 @@ export const SUBJECTS: Subject[] = [
 
 export const TEMPLATE_SUBJECTS: PupilSubject[] = SUBJECTS.map(name => ({
     name,
-    grades: Array.from({ length: 6 }, (_, i) => ({ grade: '' as Grade, classNumber: i + 5 })),
+    grades: Array.from({ length: 7 }, (_, i) => ({ grade: '' as Grade, classNumber: i + 5 })),
     pupilSubjectProfileDTO: {
         interestLevel: "-",
         projectParticipationLevel: "-",
@@ -67,7 +67,7 @@ export const StudyPage: FC = ({ }) => {
 
     // Creates grades array for classes 5-10, filling missing ones with empty strings
     const createCompleteGrades = (serverGrades: any[]): any[] => {
-        const requiredClasses = [5, 6, 7, 8, 9, 10]
+        const requiredClasses = [5, 6, 7, 8, 9, 10, 11]
         
         // Create a map of existing grades from server
         const gradesMap = new Map(
