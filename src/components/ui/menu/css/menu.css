@@ -15,10 +15,6 @@
     background: transparent;
 }
 
-.menu-item-wrapper.has-children::after {
-    pointer-events: auto;
-}
-
 .menu-bar {
     position: absolute;
     bottom: 10px;
@@ -117,7 +113,7 @@
     padding: 10px;
     width: max-content;
     max-width: calc(100vw - 40px);
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 1);
     border: 1px solid var(--text-disabled-color);
     border-radius: 100px;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
@@ -135,4 +131,102 @@
     visibility: visible;
     pointer-events: auto;
     transform: translateX(-50%) translateY(0) scale(1);
+}
+
+@media (min-width: 769px) and (max-width: 1084px) {
+    .menu-bar {
+        bottom: 10px;
+        max-width: calc(100% - 50px);
+    }
+
+    .menu-nav,
+    .menu-submenu {
+        gap: 3px;
+        padding: 8px;
+    }
+
+    .menu-item,
+    .menu-submenu-item {
+        padding: 8px 12px;
+    }
+
+    .menu-submenu {
+        bottom: calc(100% + 14px);
+        max-width: calc(100vw - 36px);
+    }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+    .menu-bar {
+        bottom: 9px;
+        max-width: calc(100% - 40px);
+    }
+
+    .menu-nav {
+        gap: 4px;
+        padding: 8px;
+    }
+
+    .menu-item,
+    .menu-submenu-item {
+        gap: 7px;
+        padding: 8px 14px;
+    }
+
+    .menu-item-icon svg,
+    .menu-submenu-item svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .menu-item-wrapper.has-children::after {
+        height: 18px;
+    }
+
+    .menu-submenu {
+        bottom: calc(100% + 12px);
+        max-width: calc(100vw - 32px);
+        gap: 4px;
+        padding: 8px;
+    }
+}
+
+@media (max-width: 640px) {
+    .menu-bar {
+        bottom: 8px;
+        max-width: calc(100% - 24px);
+    }
+
+    .menu-nav {
+        gap: 3px;
+        padding: 6px;
+        border-radius: 80px;
+    }
+
+    .menu-item,
+    .menu-submenu-item {
+        gap: 6px;
+        padding: 8px 12px;
+        font-size: var(--font-size-xs);
+        border-radius: 80px;
+    }
+
+    .menu-item-icon svg,
+    .menu-submenu-item svg {
+        width: 18px;
+        height: 18px;
+        stroke-width: 1.8;
+    }
+
+    .menu-item-wrapper.has-children::after {
+        height: 16px;
+    }
+
+    .menu-submenu {
+        bottom: calc(100% + 10px);
+        max-width: calc(100vw - 24px);
+        gap: 3px;
+        padding: 6px;
+        border-radius: 80px;
+    }
 }

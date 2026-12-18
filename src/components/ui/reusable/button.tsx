@@ -37,8 +37,6 @@ export const Button: FC<ButtonProps> = ({ label, icon, variant = "primary", widt
         className,
     ].join(" ").trim()
 
-
-
     return (
         <button className={classes} style={{ width: `${width}px`, height: `${height}px` }} disabled={isLoading || isTimerActive || props.disabled} {...props}>
             {variant !== "icon-only" &&

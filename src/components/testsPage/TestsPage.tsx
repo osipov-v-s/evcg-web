@@ -9,12 +9,15 @@ import { useAuth } from "../../contexts/AuthContext"
 import { TestResultResponse } from "../../types/testTypes"
 import toast from "react-hot-toast"
 import { VrTestsPage } from "./VRTests/VrTestsPage"
+import { FileCheckCorner, RectangleGoggles } from "lucide-react"
 
 export const TestsPage: FC = () => {
     const [searchParams, setSearchParams] = useSearchParams()
     const navigate = useNavigate()
     const { getToken } = useAuth()
     const [recentTests, setRecentTests] = useState<Record<string, TestResultResponse>>({})
+
+    const view = searchParams.get("view") ?? "common"
 
     useEffect(() => {
         const loadRecentTests = async () => {
@@ -57,6 +60,15 @@ export const TestsPage: FC = () => {
     return (
         <>
             <section className="tests">
+                <div className="tests-type-switch">
+                    <div className={`switch-option ${view === "common" ? "active" : ""}`} onClick={() => setSearchParams({ view: "common" })}>
+                        <FileCheckCorner /> Психологические тесты
+                    </div>
+                    <div className={`switch-option ${view === "vr" ? "active" : ""}`} onClick={() => setSearchParams({ view: "vr" })}>
+                        <RectangleGoggles /> VR тесты
+                    </div>
+                </div>
+
                 <div className="tests-grid">
                     {searchParams.get("view") === "vr" ?
                         (<VrTestsPage />) :
@@ -65,7 +77,6 @@ export const TestsPage: FC = () => {
                             {testsList.map((item, index) => (
                                 <TestCard
                                     dataId={item.id}
-                                    index={index}
                                     isAvailable={item.isAvailable}
                                     item={item}
                                     onClick={handleClick}
