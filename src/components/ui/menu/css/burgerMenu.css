@@ -261,9 +261,37 @@
     overflow: visible;
 }
 
+@media (max-width: 768px) {
+    .burger-menu-toggle {
+        top: 20px;
+        right: 10px;
+    }
+}
+
 @media (max-width: 640px) {
     .burger-menu-toggle {
         top: 12px;
         right: 10px;
+    }
+}
+
+@media (max-width: 534px) {
+    .burger-menu-toggle {
+        top: 10px;
+        right: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .burger-menu-toggle {
+        top: 6px;
+        right: 6px;
+    }
+}
+
+@media (max-width: 380px) {
+    .burger-menu-toggle {
+        top: 4px;
+        right: 6px;
     }
 }

@@ -96,90 +96,92 @@ export const MultipleOptionsPicker = ({
     if (!currentTask) return null
 
     return (
-        <div className="test-wrapper">
-            <div className="test-card-info">
-                <div className="test-card-count">
-                    <div className="test-card-questions">
-                        Вопрос {currentTaskNumber + 1} из {tasks.length}
-                    </div>
-
-                    {timerString && (
-                        <div className="test-card-timer">
-                            {timerString}
+        <div className="test-layout">
+            <div className="test-wrapper">
+                <div className="test-card-info">
+                    <div className="test-card-count">
+                        <div className="test-card-questions">
+                            Вопрос {currentTaskNumber + 1} из {tasks.length}
                         </div>
-                    )}
-                </div>
 
-                <div className="test-card-description">
-                    <span>Как отвечать: </span>
-                    {description || `Выберите ${checkRequired} правильных варианта ответа.`}
-                </div>
-            </div>
-
-            <div className="test-card multiple-options-picker">
-                {currentTask.text && (
-                    <div className="test-card-text">
-                        {currentTask.text}
-                    </div>
-                )}
-
-                <div className="test-card-image-text-wrapper">
-                    {currentTask.imageUrl && (
-                        <div className="test-card-img">
-                            <img src={currentTask.imageUrl} alt="" />
-                        </div>
-                    )}
-
-                    <div className="test-card-list column">
-                        {currentTask.options.map(option => (
-                            <div
-                                key={option.id}
-                                onClick={() => handleOptionToggle(option.id)}
-                                className={`test-card-selectable checkbox ${option.isChecked ? "active" : ""}`}
-                            >
-                                <span>{option.text}</span>
-                                <input
-                                    type="checkbox"
-                                    checked={!!option.isChecked}
-                                    readOnly
-                                    className="mr-2 pointer-events-none"
-                                />
-                                
+                        {timerString && (
+                            <div className="test-card-timer">
+                                {timerString}
                             </div>
-                        ))}
+                        )}
+                    </div>
+
+                    <div className="test-card-description">
+                        <span>Как отвечать: </span>
+                        {description || `Выберите ${checkRequired} правильных варианта ответа.`}
                     </div>
                 </div>
 
-                <div className="test-card-options">
-                    <Button
-                        label="Назад"
-                        variant="secondary"
-                        icon={<ArrowLeft />}
-                        disabled={currentTaskNumber === 0}
-                        onClick={() => changeTask(-1)}
-                    />
-
-                    {currentTaskNumber < tasks.length - 1 ? (
-                        !hideSkipButton && (
-                            <Button
-                                label="Далее"
-                                icon={<ArrowRight />}
-                                disabled={!isAnswerValid}
-                                onClick={() => changeTask(1)}
-                            />
-                        )
-                    ) : (
-                        <Button
-                            label="Завершить"
-                            icon={<CheckCheck />}
-                            disabled={!isAnswerValid}
-                            onClick={navigateToResults}
-                        />
+                <div className="test-card multiple-options-picker">
+                    {currentTask.text && (
+                        <div className="test-card-text">
+                            {currentTask.text}
+                        </div>
                     )}
-                </div>
 
-                <ProgressBar currentTaskNumber={currentTaskNumber} total={tasks.length} />
-                <Toaster />
+                    <div className="test-card-image-text-wrapper">
+                        {currentTask.imageUrl && (
+                            <div className="test-card-img">
+                                <img src={currentTask.imageUrl} alt="" />
+                            </div>
+                        )}
+
+                        <div className="test-card-list column">
+                            {currentTask.options.map(option => (
+                                <div
+                                    key={option.id}
+                                    onClick={() => handleOptionToggle(option.id)}
+                                    className={`test-card-selectable checkbox ${option.isChecked ? "active" : ""}`}
+                                >
+                                    <span>{option.text}</span>
+                                    <input
+                                        type="checkbox"
+                                        checked={!!option.isChecked}
+                                        readOnly
+                                        className="mr-2 pointer-events-none"
+                                    />
+
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="test-card-options">
+                        <Button
+                            label="Назад"
+                            variant="secondary"
+                            icon={<ArrowLeft />}
+                            disabled={currentTaskNumber === 0}
+                            onClick={() => changeTask(-1)}
+                        />
+
+                        {currentTaskNumber < tasks.length - 1 ? (
+                            !hideSkipButton && (
+                                <Button
+                                    label="Далее"
+                                    icon={<ArrowRight />}
+                                    disabled={!isAnswerValid}
+                                    onClick={() => changeTask(1)}
+                                />
+                            )
+                        ) : (
+                            <Button
+                                label="Завершить"
+                                icon={<CheckCheck />}
+                                disabled={!isAnswerValid}
+                                onClick={navigateToResults}
+                            />
+                        )}
+                    </div>
+
+                    <ProgressBar currentTaskNumber={currentTaskNumber} total={tasks.length} />
+                    <Toaster />
+                </div>
             </div>
         </div>
     )

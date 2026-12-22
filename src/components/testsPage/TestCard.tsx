@@ -2,9 +2,6 @@ import React, { FC, memo, useCallback } from "react"
 import { Stage, TestItem } from "./TestsData"
 import { Timer, FileQuestion, ArrowRight, Check, CheckCheck } from "lucide-react"
 import { Button } from "../ui/reusable/button"
-
-import commonTestsPHImage from "../../res/home-imgs/common-tests-ph-image.webp"
-import vrTestsPHImage from "../../res/home-imgs/vr-tests-ph-image.webp"
 import { useSearchParams } from "react-router-dom"
 
 interface TestItemProps {
@@ -55,8 +52,7 @@ export const TestCard: FC<TestItemProps> = memo(({
     const [searchParams] = useSearchParams()
     const view = searchParams.get("view") ?? "common"
 
-    const isVr = stage !== undefined && stage !== null
-    const imageSrc = isVr ? vrTestsPHImage : commonTestsPHImage
+    const imageSrc = item.image
     const stageInfo = getStageLabel(isComplete, stage)
 
     const handleCardClick = useCallback(() => {

@@ -60,41 +60,43 @@ export const PositiveNegative = ({
     }
 
     return (
-        <div className="test-wrapper">
-            <div className="test-card-info">
-                <div className="test-card-count">
-                    <div className="test-card-questions">
-                        Вопрос {currentIndex + 1} из {tasks.length}
+        <div className="test-layout">
+            <div className="test-wrapper">
+                <div className="test-card-info">
+                    <div className="test-card-count">
+                        <div className="test-card-questions">
+                            Вопрос {currentIndex + 1} из {tasks.length}
+                        </div>
+
+                        {timerString && (
+                            <div className="test-card-timer">
+                                {timerString}
+                            </div>
+                        )}
                     </div>
 
-                    {timerString && (
-                        <div className="test-card-timer">
-                            {timerString}
+                    {description && (
+                        <div className="test-card-description">
+                            <span>Как отвечать: </span>{description}
                         </div>
                     )}
                 </div>
 
-                {description && (
-                    <div className="test-card-description">
-                        <span>Как отвечать: </span>{description}
+                <div className="test-card pozitive-negative">
+                    <div className="test-card-text">
+                        {currentOption?.text}
                     </div>
-                )}
-            </div>
 
-            <div className="test-card pozitive-negative">
-                <div className="test-card-text">
-                    {currentOption?.text}
+                    <div className="test-card-options">
+                        <Button label={"Назад"} variant="secondary" icon={<ArrowLeft />} disabled={currentIndex === 0} onClick={handleGoBack} />
+                        <Button label={"Да"} variant={currentOption?.answer === true ? "done" : "primary"} icon={<Check />} onClick={() => handleAnswer(true)} />
+                        <Button label={"Нет"} variant={currentOption?.answer === false ? "done" : "primary"} icon={<X />} onClick={() => handleAnswer(false)} />
+                    </div>
+
+                    <ProgressBar currentTaskNumber={currentIndex} total={tasks.length} />
+
+                    <Toaster />
                 </div>
-
-                <div className="test-card-options">
-                    <Button label={"Назад"} variant="secondary" icon={<ArrowLeft />} disabled={currentIndex === 0} onClick={handleGoBack} />
-                    <Button label={"Да"} variant={currentOption?.answer === true ? "done" : "primary"} icon={<Check />} onClick={() => handleAnswer(true)} />
-                    <Button label={"Нет"} variant={currentOption?.answer === false ? "done" : "primary"} icon={<X />} onClick={() => handleAnswer(false)} />
-                </div>
-
-                <ProgressBar currentTaskNumber={currentIndex} total={tasks.length} />
-
-                <Toaster />
             </div>
         </div>
     )

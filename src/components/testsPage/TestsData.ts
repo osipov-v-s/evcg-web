@@ -10,7 +10,19 @@ import {
     Target,
     Anchor,
 } from "lucide-react"
+
+import temperamentImage from "../../res/home-imgs/temperament-image.webp"
+import groupRolesImage from "../../res/home-imgs/group-roles-image.webp"
+import engineeringThinkingImage from "../../res/home-imgs/engineer-thinking-image.webp"
+import professionalOrientationKlimovImage from "../../res/home-imgs/proforientation-image.webp"
+import intellectualPotentialImage from "../../res/home-imgs/common-tests-ph-image.webp"
+import professionalOrientationHollandImage from "../../res/home-imgs/common-tests-ph-image.webp"
+import professionalOrientationGlomshtokImage from "../../res/home-imgs/common-tests-ph-image.webp"
+import professionalOrientationYovayshiImage from "../../res/home-imgs/common-tests-ph-image.webp"
+import professionalOrientationSheynImage from "../../res/home-imgs/common-tests-ph-image.webp"
+
 export type Stage = 0 | 1 | 2
+
 export interface TestItem {
     id: string
     author?: string
@@ -18,6 +30,7 @@ export interface TestItem {
     time: number
     questionscount: number
     icon: React.ElementType
+    image: string
     path?: string
     pathResults?: string
     isAvailable?: boolean
@@ -33,6 +46,7 @@ export const testsList: TestItem[] = [
         time: 10,
         questionscount: 57,
         icon: Palette,
+        image: temperamentImage,
         path: "/tests/temperament/intro",
         pathResults: "/tests/temperament/results",
         isAvailable: true,
@@ -45,6 +59,7 @@ export const testsList: TestItem[] = [
         time: 10,
         questionscount: 7,
         icon: UsersRound,
+        image: groupRolesImage,
         path: "/tests/group-roles/intro",
         pathResults: "/tests/group-roles/results",
         isAvailable: true,
@@ -57,6 +72,7 @@ export const testsList: TestItem[] = [
         time: 25,
         questionscount: 70,
         icon: Settings,
+        image: engineeringThinkingImage,
         path: "/tests/engineering-thinking/intro",
         pathResults: "/tests/engineering-thinking/results",
         isAvailable: true,
@@ -69,6 +85,7 @@ export const testsList: TestItem[] = [
         time: 20,
         questionscount: 20,
         icon: BriefcaseBusiness,
+        image: professionalOrientationKlimovImage,
         path: "/tests/professional-orientation-klimov/intro",
         pathResults: "/tests/professional-orientation-klimov/results",
         isAvailable: true,
@@ -81,6 +98,7 @@ export const testsList: TestItem[] = [
         time: 12,
         questionscount: 29,
         icon: Brain,
+        image: intellectualPotentialImage,
         path: "/tests/iq-potential/intro",
         pathResults: "/tests/iq-potential/results",
         isAvailable: true,
@@ -93,6 +111,7 @@ export const testsList: TestItem[] = [
         time: 15,
         questionscount: 42,
         icon: Compass,
+        image: professionalOrientationHollandImage,
         path: "/tests/prof-holland/intro",
         pathResults: "/tests/prof-holland/results",
         isAvailable: true,
@@ -105,6 +124,7 @@ export const testsList: TestItem[] = [
         time: 15,
         questionscount: 50,
         icon: Map,
+        image: professionalOrientationGlomshtokImage,
         path: "/tests/interests-map/intro",
         pathResults: "/tests/interests-map/results",
         isAvailable: true,
@@ -117,6 +137,7 @@ export const testsList: TestItem[] = [
         time: 15,
         questionscount: 24,
         icon: Target,
+        image: professionalOrientationYovayshiImage,
         path: "/tests/professional-preferences/intro",
         pathResults: "/tests/professional-preferences/results",
         isAvailable: true,
@@ -129,6 +150,7 @@ export const testsList: TestItem[] = [
         time: 5,
         questionscount: 41,
         icon: Anchor,
+        image: professionalOrientationSheynImage,
         path: "/tests/career-anchors/intro",
         pathResults: "/tests/career-anchors/results",
         isAvailable: true,

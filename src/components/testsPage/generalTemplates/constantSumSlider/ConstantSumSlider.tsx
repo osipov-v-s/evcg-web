@@ -94,48 +94,49 @@ export const ConstantSumSlider = ({
 
     const currentTotal = sliders.reduce((sum, s) => sum + s.value, 0)
     return (
-        <div className="test-wrapper">
-            <div className="test-card-info">
-                <div className="test-card-count">
-                    <div className="test-card-count-left">
-                        <div className="test-card-questions">
-                            Вопрос {currentGroupNumber + 1} из {totalQuestions}
+        <div className="test-layout">
+            <div className="test-wrapper">
+                <div className="test-card-info">
+                    <div className="test-card-count">
+                        <div className="test-card-count-left">
+                            <div className="test-card-questions">
+                                Вопрос {currentGroupNumber + 1} из {totalQuestions}
+                            </div>
+
+                            <div className={`test-card-questions ${currentTotal > maxValue ? "count-danger" : currentTotal === maxValue ? "count-good" : ""}`}>
+                                Сумма {totalValue}, должно быть {maxValue}
+                            </div>
                         </div>
 
-                        <div className={`test-card-questions ${currentTotal > maxValue ? "count-danger" : currentTotal === maxValue ? "count-good" : ""}`}>
-                            Сумма {totalValue}, должно быть {maxValue}
-                        </div>
+                        {timerString && (
+                            <div className="test-card-timer">
+                                {timerString}
+                            </div>
+                        )}
                     </div>
 
-                    {timerString && (
-                        <div className="test-card-timer">
-                            {timerString}
+                    {description && (
+                        <div className="test-card-description">
+                            <span>Как отвечать: </span>{description}
                         </div>
                     )}
                 </div>
 
-                {description && (
-                    <div className="test-card-description">
-                        <span>Как отвечать: </span>{description}
-                    </div>
-                )}
-            </div>
-
-            <div className="test-card constant-sum-slider">
-                <div className="test-slider-container" ref={gridRef}>
-                    {sliders.map(slider => 
+                <div className="test-card constant-sum-slider">
+                    <div className="test-slider-container" ref={gridRef}>
+                        {sliders.map(slider =>
 
                         (<div className="slider-wrapper">
                             <span className="slider-text-content">
                                 {slider?.text || "Загрузка..."}
                             </span>
                             <div className="options-wrapper">
-                                {Array.from({length: slider.max + 1}, (_, num) => (
+                                {Array.from({ length: slider.max + 1 }, (_, num) => (
                                     <>
-                                        <button 
+                                        <button
                                             className={`option ${slider.value === num ? "picked" : ""}`}
                                             onClick={(e) => handleSliderScroll(num, slider)}>
-                                                {num.toString()}
+                                            {num.toString()}
                                         </button>
                                     </>
                                 ))}
@@ -171,31 +172,32 @@ export const ConstantSumSlider = ({
                                 </div>
                             </div>
                             */}
-                            </div>
+                        </div>
                         )
-                    )}
-                </div>
+                        )}
+                    </div>
 
-                <div className="test-card-options">
-                    <Button label={"Назад"} variant="secondary" icon={<ArrowLeft />} disabled={currentGroupNumber === 0} onClick={() => { nextPage(-1) }} />
+                    <div className="test-card-options">
+                        <Button label={"Назад"} variant="secondary" icon={<ArrowLeft />} disabled={currentGroupNumber === 0} onClick={() => { nextPage(-1) }} />
 
-                    {currentGroupNumber === 6 ? (
-                        <Button label={"Завершить"} 
-                            icon={<CheckCheck />} onClick={nextPageHandler} 
-                            style={{backgroundColor: `var(${currentTotal > maxValue ? "--error-color-500" : currentTotal === maxValue ? "--scfly-color-500" : "--accent-color-500"})`}} />
-                    ) : (
-                        <Button label={"Далее"} 
-                            style={{backgroundColor: `var(${currentTotal > maxValue ? "--error-color-500" : currentTotal === maxValue ? "--scfly-color-500" : "--accent-color-500"})`}}
-                            icon={<ArrowRight />} 
-                            onClick={nextPageHandler} />
-                    )}
-                </div>
+                        {currentGroupNumber === 6 ? (
+                            <Button label={"Завершить"}
+                                icon={<CheckCheck />} onClick={nextPageHandler}
+                                style={{ backgroundColor: `var(${currentTotal > maxValue ? "--error-color-500" : currentTotal === maxValue ? "--scfly-color-500" : "--accent-color-500"})` }} />
+                        ) : (
+                            <Button label={"Далее"}
+                                style={{ backgroundColor: `var(${currentTotal > maxValue ? "--error-color-500" : currentTotal === maxValue ? "--scfly-color-500" : "--accent-color-500"})` }}
+                                icon={<ArrowRight />}
+                                onClick={nextPageHandler} />
+                        )}
+                    </div>
 
-                {/* TODO: Вместо 7 здесь надо подсасывать кол-во вопросов */}
-                <ProgressBar currentTaskNumber={currentGroupNumber} total={7} />
+                    {/* TODO: Вместо 7 здесь надо подсасывать кол-во вопросов */}
+                    <ProgressBar currentTaskNumber={currentGroupNumber} total={7} />
 
-                <Toaster />
-            </div >
+                    <Toaster />
+                </div >
+            </div>
         </div>
     )
 }

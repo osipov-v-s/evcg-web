@@ -1,5 +1,5 @@
 import { ButtonHTMLAttributes, FC, ReactNode, useEffect, useState } from "react"
-import "./css/buttonStyles.css"
+import "./css/button.css"
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     label?: string

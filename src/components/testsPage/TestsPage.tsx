@@ -69,7 +69,7 @@ export const TestsPage: FC = () => {
                     </div>
                 </div>
 
-                <div className="tests-grid">
+                <div className={`tests-grid ${view === "common" ? "tests-grid--common" : ""}`}>
                     {searchParams.get("view") === "vr" ?
                         (<VrTestsPage />) :
 
