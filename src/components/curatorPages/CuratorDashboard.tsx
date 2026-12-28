@@ -17,8 +17,9 @@ import { Pagination } from "../ui/reusable/Pagination"
 import { NoResults } from "../ui/noResultComponent/NoResult"
 import "./curator.css"
 import { AccountsTests } from "../../types/account/account"
-import { exportData } from "../../utils/convertData/exportData"
-import { transformAccountsData } from "../../utils/convertData/transformAccountData"
+import { exportData } from "../../utils/convertData/export/exportData"
+import { transformAccountsData } from "../../utils/convertData/transform/transformAccountData"
+
 
 type ExportFormat = "xlsx" | "json"
 const emptyFilters: PupilFilters = {}
