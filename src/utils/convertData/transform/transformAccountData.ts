@@ -1,11 +1,11 @@
-import { AccountsTests } from "../../types/account/account"
+import { AccountsTests } from "../../../types/account/account"
 
 export const transformAccountsData = (accountsData: AccountsTests[]) => {
     const transformedData: Array<Record<string, string | number>> = []
-    
+
     accountsData.forEach(account => {
         if (!account.psychTests || !account.psychTests.length) return
-        
+
         // Add a row for each test
         account.psychTests.forEach(test => {
             const row: Record<string, string | number> = {
@@ -22,17 +22,17 @@ export const transformAccountsData = (accountsData: AccountsTests[]) => {
                 'Время выполнения (сек)': test.completionTimeSeconds,
                 'Дата прохождения': test.createdAt || ''
             }
-            
+
             // Add psych params as columns
             if (test.psychParams && Array.isArray(test.psychParams)) {
                 test.psychParams.forEach(param => {
                     row[param.name] = param.param
                 })
             }
-            
+
             transformedData.push(row)
         })
     })
-    
+
     return transformedData
 }

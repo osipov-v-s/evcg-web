@@ -1,5 +1,5 @@
-import { VRTest } from "../../types/vrTests/VRTest";
-import { ExcelRow } from "./exportRowsToExcel";
+import { VRTest } from "../../../types/vrTests/VRTest";
+import { ExcelRow } from "../export/exportRowsToExcel";
 
 export const transformVrTests = (tests: VRTest[]): ExcelRow[] =>
     tests.map(t => ({
