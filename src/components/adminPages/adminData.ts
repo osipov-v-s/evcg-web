@@ -1,4 +1,4 @@
-import { ArrowLeft, CloudDownload, Download, UsersRound, Database, Coffee, School, HardDrive } from "lucide-react"
+import { ArrowLeft, CloudDownload, Download, UsersRound, Database, Coffee, School, HardDrive, Person, PersonIcon, PersonArmsSpread, User } from "lucide-react"
 
 export interface AdminMenuItemProps {
     id: string
@@ -62,6 +62,13 @@ export const adminButtons: AdminMenuItemProps[] = [
         label: "Выгрузить",
         icon: Download,
         path: "/admin/results",
+        group: "Результаты"
+    },
+    {
+        id: "results-by-account",
+        label: "По Аккаунту",
+        icon: User,
+        path: "/admin/results/account",
         group: "Результаты"
     },
 

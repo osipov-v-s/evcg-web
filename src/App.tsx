@@ -52,6 +52,7 @@ import { FileKindBadge } from "./components/filesPage/FileKindBadge";
 import { FileMeta } from "./components/filesPage/FileMeta";
 import { FileDownloadButton } from "./components/filesPage/FileDownloadButton";
 import { FilesPage } from "./components/filesPage/FilesPage";
+import { ResultByAccount } from "./components/adminPages/results/account/ResultsByAccount";
 
 export default function App() {
 	return (
@@ -88,6 +89,7 @@ export default function App() {
 							<Route path="specialists-upload" element={<Navigate to="/admin/specialists" replace />} />
 
 							<Route path="results" element={<DownloadTestsResults />} />
+							<Route path="results/account" element = {<ResultByAccount />} />
 							{/* Admin CRUD routes from the existing templates */}
 							<Route path="forms" element={<FormsListPage />} />
 							{crudRoutes.map(route => (
