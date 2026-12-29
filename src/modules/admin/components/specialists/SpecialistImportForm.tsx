@@ -1,4 +1,4 @@
-import toast, { Toaster } from "react-hot-toast"
+import toast from "react-hot-toast"
 import { Button } from "../../../../shared/ui/Button/Button"
 import { useExcelMapper } from "../../hooks/useExcelMapper"
 import { ChangeEvent, useEffect, useRef, useState } from "react"
@@ -106,7 +106,6 @@ export const SpecialistImportForm = () => {
                     </div>
                 </div>
             )}
-            <Toaster />
         </div>
     </>)
 }

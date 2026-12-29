@@ -152,7 +152,7 @@
 }
 
 .pv-study-grades {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: clamp(8px, 1vw, 20px);
 }
 
@@ -357,7 +357,7 @@
 
 @media (max-width: 760px) {
     .pv-study-grades {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 14px 10px;
     }
 
@@ -376,6 +376,10 @@
 }
 
 @media (max-width: 390px) {
+    .pv-study-grades {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
     .pv-study .pv-study-group .pv-button {
         font-size: 15px;
     }

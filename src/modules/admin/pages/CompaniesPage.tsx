@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import toast, { Toaster } from "react-hot-toast"
+import toast from "react-hot-toast"
 import { Icon } from "../../../shared/ui/Icon/Icon"
 import { companyApi } from "../../../shared/api/companyApi"
 import { useAuth } from "../../../app/providers/AuthProvider"
@@ -48,7 +48,6 @@ export const CompaniesPage = () => {
                 setShowCompanyForm(false)
                 loadCompanies()
             }} />}
-            <Toaster />
         </div>
     )
 }

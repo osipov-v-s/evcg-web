@@ -27,7 +27,7 @@ export const FileDownloadButton = ({
             await storedFileApi.downloadFile(file, getToken())
         } catch (err) {
             console.error(err)
-            toast.error("Не удалось скачать файл")
+            toast.error("Не удалось скачать файл", { position: "top-right" })
         } finally {
             setIsDownloading(false)
         }

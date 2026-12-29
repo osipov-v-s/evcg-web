@@ -7,10 +7,9 @@ import { calculateParams, calculateTemperament, getScorebyName } from "./scoring
 import { temeperamentParamLabels, TemperamentFormA, TemperamentFormB, TemperamentOption, TemperamentParam, TemperamentType } from "./data/questions"
 import { useAuth } from "../../../../app/providers/AuthProvider"
 import { testApi } from "../../api/psychologicalTestApi"
-import toast, { Toaster } from "react-hot-toast"
+import toast from "react-hot-toast"
 import { TestResultRequest, TestResultResponse } from "../../../../shared/types/test.types"
 import { TestItem } from "../../config/testCatalog"
-import { getActualTestByDate } from "../../results/testSort"
 import { formatDateRU } from "../../../../shared/lib/formatDate"
 import { EysenckCircle } from "./components/EysenckCircle"
 import { EysenckScales } from "./components/EysenckScales"
@@ -85,10 +84,7 @@ export const TemperamentResult = () => {
 	const neu = psychTest?.psychParams.find(p => p.name === "neirotizm_score")?.param || 0
 
 	if (!psychTest || !temperamentType)
-		return <>
-			<p>Загрузка</p>
-			<Toaster />
-		</>
+		return <p>Загрузка</p>
 
 	return (
 		<div className="result-wrapper">

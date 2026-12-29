@@ -5,7 +5,7 @@ import {type AccountApiRegisterDTO} from '../../../pupils/types/pupilAccount.typ
 import { authApi } from "../../../auth/api/legacyAuthApi";
 import style from "./PupilImportForm.module.css"
 import classNames from "classnames"
-import toast, {Toaster} from 'react-hot-toast'
+import toast from 'react-hot-toast'
 import { useAuth } from "../../../../app/providers/AuthProvider";
 export const PupilImportForm = () => {
     const {getToken} = useAuth()
@@ -55,19 +55,19 @@ export const PupilImportForm = () => {
 
   const sendPupils = async (data: AccountApiRegisterDTO[]) => {
     if (rawData.length === 0) {
-      toast.error("Выберите файл", {style : {backgroundColor: "#FF7F7F"}})
+      toast.error("Выберите файл", { position: "top-right", style: { backgroundColor: "#FF7F7F" } })
       return
     }
     try {
       setIsSubmitting(true)
       await authApi.autoRegisterAll(data, getToken())
-      toast.success("Данные успешно загружены")
+      toast.success("Данные успешно загружены", { position: "top-right" })
       resetData()
       if (fileRef.current) {
         fileRef.current.value = ""
       }
     } catch(err) {
-      toast.error("Ошибка, не удалось загрузить данные", {style : {backgroundColor: "#FF7F7F"}})
+      toast.error("Ошибка, не удалось загрузить данные", { position: "top-right", style: { backgroundColor: "#FF7F7F" } })
     } finally {
       setIsSubmitting(false)
     }
@@ -102,7 +102,6 @@ export const PupilImportForm = () => {
           </div>
           
       </div>
-      <Toaster position="top-right" />
     </div>
   )
 }

@@ -6,7 +6,7 @@ import { Button } from "../../../../shared/ui/Button/Button"
 import { Radio, RadioGroup } from "../../../../shared/ui/Radio/Radio"
 import { Gender } from "../../../../shared/types/gender.types"
 import { useAuth } from "../../../../app/providers/AuthProvider"
-import toast, { Toaster } from "react-hot-toast"
+import toast from "react-hot-toast"
 import { Specialist } from "../../../../shared/types/specialist.types"
 import { specialistsAPI } from "../../../../shared/api/specialistApi"
 import { companyApi } from "../../../../shared/api/companyApi"
@@ -256,7 +256,6 @@ export const SpecialistProfileForm: FC = () => {
                 </div>
             </div>
         </div>
-        <Toaster />
     </>
 )
 }

@@ -2,7 +2,7 @@ import { useLocation, useNavigate } from "react-router-dom"
 import { useAuth } from "../../../../app/providers/AuthProvider"
 import { useEffect, useState } from "react"
 import { TestResultResponse } from "../../../../shared/types/test.types"
-import toast, { Toaster } from "react-hot-toast"
+import toast from "react-hot-toast"
 import { Task } from "../../components/SingleChoiceQuestion/SingleChoiceQuestion"
 import { PersonalityTypeProfession, PersonalityTypeTask } from "./types"
 import api, { getBaseUrl } from "../../../../shared/api/api"
@@ -91,7 +91,6 @@ export const PersonalityTypeResult = () => {
                 })}
             </div>
         </TestResultLayout>
-        <Toaster />
     </>)
 
 }

@@ -1,5 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from "react"
-import toast, {Toaster} from "react-hot-toast"
+import toast from "react-hot-toast"
 import { Icon } from "../../../shared/ui/Icon/Icon"
 import { PupilFilters, PupilListResponse } from "../../pupils/types/pupil.types"
 import { Gender } from "../../../shared/types/gender.types"
@@ -34,7 +34,7 @@ export const PupilsPage = () => {
             setResponse(await pupilApi.getAllPupils(currentPage, size, getToken(), filters, signal))
         } catch (error) {
             if (error instanceof DOMException && error.name === "AbortError") return
-            toast.error(getApiErrorMessage(error, "Не удалось загрузить список учеников"))
+            toast.error(getApiErrorMessage(error, "Не удалось загрузить список учеников"), { position: "top-right" })
         } finally {
             setIsLoading(false)
         }
@@ -94,6 +94,5 @@ export const PupilsPage = () => {
             : <div className="cards-container">{response?.content.map(pupil => <PupilCard key={pupil.pupilDTO.id ?? pupil.email} pupil={pupil} />)}</div>}
 
         {response && <Pagination currentPage={currentPage} setCurrentPage={setCurrentPage} total={response.totalPages} />}
-        <Toaster position="top-right" />
     </div>
 }

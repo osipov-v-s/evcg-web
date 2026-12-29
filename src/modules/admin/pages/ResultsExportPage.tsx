@@ -1,7 +1,7 @@
 import { DatePicker } from "../../../shared/ui/DatePicker/DatePicker"
 import { FormEvent, useState } from "react"
 import { Icon } from "../../../shared/ui/Icon/Icon"
-import toast, {Toaster} from "react-hot-toast"
+import toast from "react-hot-toast"
 import { testApi } from "../../tests/api/psychologicalTestApi"
 import { useAuth } from "../../../app/providers/AuthProvider"
 import { getApiErrorMessage } from "../../../shared/api/error"
@@ -86,6 +86,5 @@ export const ResultsExportPage = () => {
             <label>Формат<select value={settings.format} onChange={e => setSettings({...settings, format: e.target.value as ExportFormat})}><option value="xlsx">XLSX</option><option value="json">JSON</option></select></label>
             <button className="primary-action" type="submit" disabled={isSubmitting}><Icon name="download" /> {isSubmitting ? "Готовим файл…" : "Выгрузить"}</button>
         </form>
-        <Toaster />
     </div>
 }

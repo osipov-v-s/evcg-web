@@ -1,7 +1,7 @@
 import "./Select.css"
 
 import { FC, ReactNode, useEffect, useRef, useState, useId } from "react"
-import { Icon } from "../Icon/Icon"
+import { Icon } from "../../Icon/Icon"
 
 export interface DropdownOption {
     value: string | number

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { StoredFileFilters } from "../types/file.types"
 import { useStoredFiles } from "../hooks/useStoredFiles"
-import toast, { Toaster } from "react-hot-toast"
+import toast from "react-hot-toast"
 import { getApiErrorMessage } from "../../../shared/api/error"
 import { PageHeader } from "../../../shared/ui/PageHeader/PageHeader"
 import { StatusMessage } from "../../../shared/ui/StatusMessage/StatusMessage"
@@ -22,7 +22,7 @@ export const FilesPage = () => {
         size: PAGE_SIZE
     })
     useEffect(() => {
-        if (error) toast.error(getApiErrorMessage(error, "Не удалось загрузить файлы"))
+        if (error) toast.error(getApiErrorMessage(error, "Не удалось загрузить файлы"), { position: "top-right" })
     }, [error])
     const applyFilter = (nextFilters: StoredFileFilters) => {
         setPage(0)
@@ -53,7 +53,6 @@ export const FilesPage = () => {
                     total={response.totalPages}
                 />
             )}
-            <Toaster position="top-right" />
         </div>
     )
 }

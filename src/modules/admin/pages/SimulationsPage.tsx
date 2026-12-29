@@ -4,7 +4,7 @@ import { simulationAPI } from "../api/simulationApi"
 import { useAuth } from "../../../app/providers/AuthProvider"
 import { PaginatedSimulationResponse, SimulationRequest, SimulationResponse } from "../types/simulation.types"
 import { SimulationFilterBar } from "../components/simulations/SimulationFilterBar"
-import toast, { Toaster } from "react-hot-toast"
+import toast from "react-hot-toast"
 import { Pagination } from "../../../shared/ui/Pagination/Pagination"
 import { PageHeader } from "../../../shared/ui/PageHeader/PageHeader"
 import { StatusMessage } from "../../../shared/ui/StatusMessage/StatusMessage"
@@ -77,7 +77,6 @@ export const SimulationsPage = () => {
 
 
             <Pagination currentPage={currentPage} setCurrentPage={setCurrentPage} total={totalPages} />
-            <Toaster />
         </div>
     </>)
 }

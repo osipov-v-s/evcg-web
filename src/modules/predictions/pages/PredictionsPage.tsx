@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { MathPrediction, Prediction } from "../types/prediction.types"
 import { useAuth } from "../../../app/providers/AuthProvider"
-import toast, { Toaster } from "react-hot-toast"
+import toast from "react-hot-toast"
 import { StatusMessage } from "../../../shared/ui/StatusMessage/StatusMessage"
 import "./PredictionsPage.css"
 import { predictionAPI } from "../api/predictionApi"
@@ -28,14 +28,14 @@ export const PredictionsPage = () => {
                     predictionAPI.getLatestMathPrediction(token)
                 ])
                 if (!predictionsTemp || !mathPredictionsTemp){
-                    toast.error("Не удалось загрузить один из результатов")
+                    toast.error("Не удалось загрузить один из результатов", { position: "top-right" })
                 }
                 setPrediction(predictionsTemp)
                 setMathPredictions(mathPredictionsTemp.sort((f, s) => s.percentage - f.percentage))
             } catch (err) {
                 setPrediction(null)
                 if (!(axios.isAxiosError(err) && err.response?.status === 404)) {
-                    toast.error(getApiErrorMessage(err, "Не удалось загрузить результат"))
+                    toast.error(getApiErrorMessage(err, "Не удалось загрузить результат"), { position: "top-right" })
                 }
             } finally {
                 setLoading(false)
@@ -55,9 +55,9 @@ export const PredictionsPage = () => {
             ])
             setPrediction(cluster)
             setMathPredictions(math.sort((f, s) => s.percentage - f.percentage))
-            toast.success("Результаты успешно получены!")
+            toast.success("Результаты успешно получены!", { position: "top-right" })
         } catch (err) {
-            toast.error(getApiErrorMessage(err, "Возникла ошибка при подсчете результатов"))
+            toast.error(getApiErrorMessage(err, "Возникла ошибка при подсчете результатов"), { position: "top-right" })
         } finally {
             setIsPredicting(false)
         }
@@ -92,8 +92,6 @@ export const PredictionsPage = () => {
                 ))
                 
             )}
-
-            <Toaster position="top-right" />
         </div>
     )
 }

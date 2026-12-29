@@ -91,9 +91,7 @@ navigate(item.pathResults, {
 | [LegacyVrTestsPage](../legacy/vr/LegacyVrTestsPage.tsx) и [LegacyVrTestCard](../legacy/vr/LegacyVrTestCard.tsx) | Вкладка VR в [TestCatalogPage](../pages/TestCatalogPage.tsx) и общая [TestCard](../catalog/TestCard/TestCard.tsx) |
 | [LegacyVrTestIntro](../legacy/vr/LegacyVrTestIntro.tsx) и [LegacyVrTest](../legacy/vr/LegacyVrTest.tsx) | [VrTestIntroPage](../vr/VrTestIntroPage.tsx) и [VrTestPage](../vr/VrTestPage.tsx) |
 | [LegacyVrTestResults](../legacy/vr/LegacyVrTestResults.tsx) | [VrTestResultPage](../vr/VrTestResultPage.tsx) с данными двух частей |
-
-Вне `legacy/` есть ещё три файла, которые легко принять за часть основного сценария.
-
-- [TestProvider и useTestContext](../engine/TestProvider.tsx) предоставляют отдельный счётчик. Текущий `TestSession` получает позицию через свойства.
-- [useClientTestResult](../results/useClientTestResult.ts) считает локально без отправки. В нескольких страницах есть его импорт, но вызывается `useTestResult`.
-- [getActualTestByDate](../results/testSort.ts) выбирает последнюю запись с датой из массива. Каталог уже получает последние результаты по типу от сервера.
+| [TestProvider и useTestContext](../legacy/engine/TestProvider.tsx) | [TestSession](../engine/TestSession.tsx) получает номер вопроса и ответы через свойства |
+| [useClientTestResult](../legacy/results/useClientTestResult.ts) | [useTestResult](../results/useTestResult.ts) обрабатывает новые попытки и повторный просмотр результатов |
+| [getActualTestByDate](../legacy/results/testSort.ts) | [Каталог](../catalog/loadCatalog.ts) получает последние результаты по типу теста с сервера |
+| [Расчёт для инженерного мышления](../legacy/psychological/engineering-thinking/scoring.ts) | [EngineeringThinkingResult](../psychological/engineering-thinking/EngineeringThinkingResult.tsx) считает верные ответы и учитывает время прохождения |

@@ -42,7 +42,7 @@
 
 Тексты и ключи лежат в [questions.json](../psychological/engineering-thinking/data/questions.json). Номер в имени [рисунка](../../../assets/images/tests/engineering-thinking/) соответствует `task.id`. При замене схемы проверьте, что направление стрелок и правильный вариант по-прежнему совпадают.
 
-[EngineeringThinkingResult](../psychological/engineering-thinking/EngineeringThinkingResult.tsx) считает совпадения `answer` и `userAnswer` прямо в компоненте. Отдельный [scoring.ts](../psychological/engineering-thinking/scoring.ts) с похожей функцией на этой странице не вызывается. Для пояснения результата страница подбирает [диапазон баллов](../psychological/engineering-thinking/types.ts) с учётом пола из профиля. В [levels.json](../psychological/engineering-thinking/data/levels.json) обе таблицы помечены «18+», возраст при выборе таблицы не учитывается.
+[EngineeringThinkingResult](../psychological/engineering-thinking/EngineeringThinkingResult.tsx) считает совпадения `answer` и `userAnswer` прямо в компоненте. Прежняя [функция расчёта](../legacy/psychological/engineering-thinking/scoring.ts) хранится в архиве. Для пояснения результата страница подбирает [диапазон баллов](../psychological/engineering-thinking/types.ts) с учётом пола из профиля. В [levels.json](../psychological/engineering-thinking/data/levels.json) обе таблицы помечены «18+», возраст при выборе таблицы не учитывается.
 
 ## Профориентация
 

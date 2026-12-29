@@ -4,7 +4,9 @@
 
 ## Как найти экран
 
-[main.tsx](src/main.tsx) подключает провайдеры, роутер и `AppToaster`. Маршруты — [App.tsx](src/app/App.tsx), заголовки по пути и роли — [routeTitles.ts](src/app/router/routeTitles.ts), пункты меню — [menuItems.ts](src/app/navigation/menuItems.ts) и [adminMenuItems.ts](src/modules/admin/config/adminMenuItems.ts).
+[main.tsx](src/main.tsx) подключает провайдеры, роутер и общий [AppToaster](src/shared/ui/AppToaster/AppToaster.tsx). Маршруты — [App.tsx](src/app/App.tsx), заголовки по пути и роли — [routeTitles.ts](src/app/router/routeTitles.ts), пункты меню — [menuItems.ts](src/app/navigation/menuItems.ts) и [adminMenuItems.ts](src/modules/admin/config/adminMenuItems.ts).
+
+Для уведомлений вызывай `toast.success` или `toast.error` из `react-hot-toast`. Позицию можно задать в параметрах вызова. Второй `Toaster` на странице при уходе с неё может отключить общий показ уведомлений.
 
 | Адрес | Экран и связанные файлы |
 |---|---|
@@ -82,16 +84,17 @@
 Только для `PUPIL` [ProfileProvider](src/app/providers/ProfileProvider.tsx) проверяет сохранённые данные по [правилам профиля](src/modules/profile/model/pupilProfile.ts). До заполнения доступны главная, профиль и выход. Ограничение действует в [useMenuAccess](src/app/navigation/menuStore.ts) и при прямом переходе через [ProtectedRoute](src/app/router/ProtectedRoute.tsx).
 
 - [PupilProfileForm](src/modules/profile/components/PupilProfileForm/PupilProfileForm.tsx) показывает напоминание `.notice`. В [pupilProfile.module.css](src/modules/profile/styles/pupilProfile.module.css) от 983 px сетка, ниже одна колонка. До 640 px школа над классом и буквой. [ProfileIdentity](src/modules/profile/components/ProfileIdentity/ProfileIdentity.tsx) выбирает аватар по полу, [PersonalDetails](src/modules/profile/components/PersonalDetails/PersonalDetails.tsx) содержит ФИО и дату рождения.
-- [EducationDetails](src/modules/profile/components/EducationDetails/EducationDetails.tsx) определяет тип учреждения по `classNumber`. Школа — `school`, `schoolId`, класс 5–11, `classLabel`. `SchoolField` добавляет отсутствующую сохранённую школу и ставит «Не определено» первым, если есть. Колледж — название вручную в `school`, курсы 1–4 соответствуют 12–15, буква не нужна. Смена типа очищает поля и меняет `key` списка между `grade` и `course`.
+- [EducationDetails](src/modules/profile/components/EducationDetails/EducationDetails.tsx) показывает «Школа», «Колледж» и «Вуз». Пока выбрать можно только школу. Если в профиле уже сохранён колледж, название и курс видны только для чтения. Черновики школы и колледжа хранятся отдельно, при сохранении используются данные выбранного типа.
+- Для школы сохраняются `school`, `schoolId`, класс 5–11 и `classLabel`. `SchoolField` добавляет отсутствующую сохранённую школу и ставит «Не определено» первым, если есть. Для колледжа название передаётся в `school`, курсы 1–4 соответствуют `classNumber` 12–15, буква не нужна.
 - [PasswordDialog](src/modules/profile/components/PasswordDialog/PasswordDialog.tsx) открывает [ChangePasswordForm](src/modules/profile/components/ChangePasswordForm/ChangePasswordForm.tsx) независимо от сохранения профиля.
 
 ## Учёба
 
 - [subjects.ts](src/modules/study/model/subjects.ts) группирует только ответ `GET /api/pupil-subjects`. `subjectKey` нужен для группы и иконки, исходное название сохраняется. `groupOrder` задаёт порядок групп, внутри действует порядок сервера. Неизвестные предметы идут в «Другие предметы», пустые группы скрыты.
-- [SubjectsPanel](src/modules/study/components/SubjectsPanel/SubjectsPanel.tsx) управляет выбором. В [SubjectList](src/modules/study/components/SubjectsPanel/SubjectList.tsx) одна карточка на группу, галочка означает хотя бы один ответ. [SubjectForm](src/modules/study/components/SubjectsPanel/SubjectForm.tsx) объединяет оценки за 5–10 классы и планы без вкладок. Варианты — [subjectOptions.ts](src/modules/study/components/SubjectsPanel/subjectOptions.ts).
+- [SubjectsPanel](src/modules/study/components/SubjectsPanel/SubjectsPanel.tsx) управляет выбором. В [SubjectList](src/modules/study/components/SubjectsPanel/SubjectList.tsx) одна карточка на группу, галочка означает хотя бы один ответ. [SubjectForm](src/modules/study/components/SubjectsPanel/SubjectForm.tsx) объединяет оценки за 5–11 классы и планы без вкладок. Варианты — [subjectOptions.ts](src/modules/study/components/SubjectsPanel/subjectOptions.ts).
 - `StudyPage` хранит черновики при смене предмета и ошибке. «Сохранить изменения» проверяет `pupilDTO.id` и отправляет все предметы через [pupilSubjectsApi.ts](src/modules/study/api/pupilSubjectsApi.ts) (`POST /api/pupil-subjects/add-subjects-info`). `toPayload` восстанавливает порядок по `serverIndex`, исключает пустые оценки, оставляет «н/а» и заменяет пропуски в планах на `-`. Автосохранения нет.
 - [SubjectsPanel.css](src/modules/study/components/SubjectsPanel/SubjectsPanel.css). От 983 px прокручивается вся страница, в том числе над формой. Справа `.pv-study-editor` закреплён под шапкой через `sticky`. Под карточкой слева «Следующий предмет» с переходом от последнего к первому, справа «Сохранить изменения».
-- До 982 px кнопки идут столбцом. «Выбрать предмет» заменяет форму и действия списком с фокусом на текущем предмете. Escape отменяет выбор, после выбора фокус возвращается к началу формы. До 760 px оценки идут по три в ряд, планы в одну колонку.
+- До 982 px кнопки идут столбцом. «Выбрать предмет» заменяет форму и действия списком с фокусом на текущем предмете. Escape отменяет выбор, после выбора фокус возвращается к началу формы. До 760 px оценки идут по четыре в ряд, до 390 px — по три. В обоих случаях планы идут в одну колонку.
 
 ## Цветовые темы
 
@@ -111,6 +114,8 @@
 [shared/ui](src/shared/ui/) · [Диалоги](#диалоговые-окна) · [Варианты](#переключатель-вариантов) · [Switch](#переключатель-switch) · [Прогресс](#шкала-прогресса) · [Документы](#список-документов) · [Списки](#выпадающие-списки) · [Дата](#выбор-даты) · [Ввод](#поля-ввода) · [Кнопки](#кнопки) · [Иконки](#иконки)
 
 Стили лежат рядом с компонентами. Обычный CSS действует глобально, CSS Modules изолируют классы. Размеры ниже указаны в px для `size` в порядке `sm / md / lg`. `hideLabel` скрывает подпись визуально, оставляя её экранному диктору.
+
+В [архиве общих компонентов](src/shared/ui/legacy/) лежат `Carousel`, `Scroll`, `Select` и заготовки `FileInput`, `Slider`, `Timer`, `Tooltip`. Приложение их не подключает.
 
 ### Диалоговые окна
 
@@ -165,7 +170,7 @@ Alt+↓ открывает [календарь](src/shared/ui/DatePicker/Calenda
 | `PUPIL` | Профиль, тесты, VR, результаты, «Учёба» и подбор профессий |
 | `SPECIALIST` | Тесты, VR, результаты и [профиль](src/modules/profile/components/SpecialistProfileForm/SpecialistProfileForm.tsx) с профессией, опытом и удовлетворённостью работой |
 | `CURATOR` | Ученики своей школы, фильтры, подтверждаемый сброс пароля, выгрузка JSON/XLSX за период. Школу определяет сервер |
-| `ADMIN` | Ученики, специалисты, школы, кураторы, компании, [справочники](src/modules/admin/config/directoryRoutes.ts), симуляции, файлы и [экспорт](src/modules/admin/pages/ResultsExportPage.tsx) |
+| `ADMIN` | Ученики, специалисты, школы, кураторы, компании, [справочники](src/modules/admin/config/directoryRoutes.ts), симуляции, файлы и экспорт [за период](src/modules/admin/pages/ResultsExportPage.tsx) или [по аккаунту](src/modules/admin/pages/ResultsByAccountPage.tsx) |
 
 [PupilCard](src/modules/pupils/components/PupilCard/PupilCard.tsx) общий для куратора и администратора. `/admin/test-types` открывает [TestSettingsPage](src/modules/admin/pages/TestSettingsPage.tsx), пункт меню скрыт. Компании — справочник мест работы. Отдельных кабинетов HR и приглашений нет.
 
@@ -181,8 +186,10 @@ Alt+↓ открывает [календарь](src/shared/ui/DatePicker/Calenda
 | Подбор профессий | [predictionApi.ts](src/modules/predictions/api/predictionApi.ts) запрашивает сохранённые рекомендации и их обновление |
 | Специалисты и компании | [specialistApi.ts](src/shared/api/specialistApi.ts) · [companyApi.ts](src/shared/api/companyApi.ts) |
 | Симуляции и файлы | [simulationApi.ts](src/modules/admin/api/simulationApi.ts) · [storedFileApi.ts](src/modules/admin/api/storedFileApi.ts) |
-| Экспорт | [Общие функции](src/shared/lib/export/) · [transformVrTests.ts](src/modules/admin/lib/transformVrTests.ts) |
+| Экспорт | [Общие функции](src/shared/lib/export/) · [подготовка данных](src/modules/admin/lib/) · [выгрузка в один файл](src/shared/lib/export/exportWorkbook.ts) |
 | Ошибки | [error.ts](src/shared/api/error.ts) · [apiError.ts](src/modules/auth/lib/apiError.ts) |
+
+На странице `/admin/results/account` администратор находит профиль по логину. В XLSX профиль, оценки, психологические тесты и VR-тесты попадают на четыре листа. В JSON им соответствуют четыре раздела.
 
 ## Что сохранено отдельно
 

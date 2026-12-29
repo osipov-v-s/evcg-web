@@ -5,7 +5,7 @@ import "./TestResultsPage.css";
 import { TestResultResponse, TestTypeName } from "../../../shared/types/test.types";
 import { testApi } from "../api/psychologicalTestApi";
 import { useNavigate } from "react-router-dom";
-import toast, { Toaster } from "react-hot-toast";
+import toast from "react-hot-toast";
 import { StatusMessage } from "../../../shared/ui/StatusMessage/StatusMessage";
 import { PageHeader } from "../../../shared/ui/PageHeader/PageHeader";
 
@@ -69,8 +69,6 @@ export const TestResultsPage: FC = () => {
 					</button>
 				))}
 			</div>
-
-			<Toaster />
 		</div>
 	);
 };

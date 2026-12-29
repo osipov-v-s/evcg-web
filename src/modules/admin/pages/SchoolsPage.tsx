@@ -1,5 +1,5 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react"
-import toast, { Toaster } from "react-hot-toast"
+import toast from "react-hot-toast"
 import { Icon } from "../../../shared/ui/Icon/Icon"
 import { useAuth } from "../../../app/providers/AuthProvider"
 import { educationApi } from "../../pupils/api/educationApi"
@@ -224,6 +224,5 @@ export const SchoolsPage = () => {
                 )}
             </Modal>
         )}
-        <Toaster />
     </div>
 }

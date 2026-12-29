@@ -35,6 +35,7 @@ import { SpecialistsPage } from "../modules/admin/pages/SpecialistsPage"
 // Outlet для тестов
 import { TestLayout } from "../modules/tests/engine/TestLayout"
 
+import { ResultsByAccountPage } from "../modules/admin/pages/ResultsByAccountPage"
 import { ResultsExportPage } from "../modules/admin/pages/ResultsExportPage"
 import { crudRoutes } from "../modules/admin/config/directoryRoutes"
 import { DirectoriesPage } from "../modules/admin/pages/DirectoriesPage"
@@ -80,6 +81,7 @@ export default function App() {
 							<Route path="specialists-upload" element={<Navigate to="/admin/specialists" replace />} />
 
 							<Route path="results" element={<ResultsExportPage />} />
+							<Route path="results/account" element={<ResultsByAccountPage />} />
 							{/* Admin CRUD routes from the existing templates */}
 							<Route path="forms" element={<DirectoriesPage />} />
 							{crudRoutes.map(route => (

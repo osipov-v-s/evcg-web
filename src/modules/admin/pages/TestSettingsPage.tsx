@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import toast, { Toaster } from "react-hot-toast"
+import toast from "react-hot-toast"
 import { useAuth } from "../../../app/providers/AuthProvider"
 import api from "../../../shared/api/api"
 
@@ -53,6 +53,5 @@ export const TestSettingsPage = () => {
     return <div className="admin-list-wrapper scroll-y">
         {section('Психодиагностические тесты', 'psych-tests', psychTypes)}
         {section('VR-тесты', 'vr-tests', vrTypes)}
-        <Toaster />
     </div>
 }

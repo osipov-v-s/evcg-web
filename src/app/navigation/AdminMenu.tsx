@@ -19,7 +19,7 @@ export function AdminMenu() {
                             <NavLink
                                 key={item.id}
                                 to={item.path}
-                                end={item.path === "/"}
+                                end={item.path === "/" || item.path === "/admin/results"}
                                 className={({ isActive }) => `admin-menu-item-container${isActive ? " active" : ""}`}>
                                 <span className="admin-menu-item-icon"><Icon name={item.icon} /></span>
                                 <span className="admin-menu-item-label">{item.label}</span>

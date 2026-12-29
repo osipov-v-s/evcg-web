@@ -17,6 +17,7 @@ export const routeTitles: Record<string, string> = {
     "/admin/simulations": "Симуляции и внешние данные",
     "/admin/specialists": "Специалисты",
     "/admin/results": "Выгрузка результатов",
+    "/admin/results/account": "Выгрузка по аккаунту",
     "/admin/forms": "Управление формами",
     "/admin/companies": "Организации специалистов",
     "/admin/schools": "Школы и кураторы",

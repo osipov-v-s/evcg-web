@@ -1,5 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from "react"
-import toast, {Toaster} from "react-hot-toast"
+import toast from "react-hot-toast"
 import { Icon } from "../../../shared/ui/Icon/Icon"
 import { profession, Specialist, SpecialistsFilter } from "../../../shared/types/specialist.types"
 import { specialistsAPI } from "../../../shared/api/specialistApi"
@@ -87,6 +87,5 @@ export const SpecialistsPage = () => {
             : <div className="cards-container">{specialists.map(specialist => <SpecialistCard key={specialist.id ?? specialist.email} specialist={specialist} />)}</div>}
 
         <Pagination currentPage={currentPage} setCurrentPage={setCurrentPage} total={totalPages} />
-        <Toaster />
     </div>
 }

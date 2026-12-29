@@ -9,10 +9,14 @@ export const courseOffset = 11
 export type ProfileDraft = Omit<PupilDTO, "gender"> & {
     gender: Gender | ""
     college: boolean
+    // У колледжа свой черновик, поэтому смена типа не затирает школу, класс и букву.
+    collegeName: string
+    course: number
 }
 
 export function createDraft(pupil?: Partial<PupilDTO> | null): ProfileDraft {
     const classNumber = pupil?.classNumber ?? 0
+    const college = classNumber > courseOffset
     return {
         ...pupil,
         name: pupil?.name ?? "",
@@ -20,10 +24,13 @@ export function createDraft(pupil?: Partial<PupilDTO> | null): ProfileDraft {
         patronymic: pupil?.patronymic ?? "",
         gender: pupil?.gender ?? "",
         birthday: pupil?.birthday?.slice(0, 10) ?? "",
-        school: pupil?.school ?? "",
-        classNumber,
-        classLabel: pupil?.classLabel?.trim().toUpperCase() ?? "",
-        college: classNumber > courseOffset,
+        school: college ? "" : pupil?.school ?? "",
+        schoolId: college ? undefined : pupil?.schoolId,
+        classNumber: college ? 0 : classNumber,
+        classLabel: college ? "" : pupil?.classLabel?.trim().toUpperCase() ?? "",
+        college,
+        collegeName: college ? pupil?.school ?? "" : "",
+        course: college ? classNumber - courseOffset : 0,
         healthCondition: pupil?.healthCondition ?? "",
         nationality: pupil?.nationality ?? "",
         extraActivities: pupil?.extraActivities ?? "",
@@ -36,7 +43,7 @@ export function latestBirthday() {
 
 // Одни и те же правила для входа в разделы и для сохранения формы.
 export function validateProfile(draft: ProfileDraft): { error: string } | { data: PupilDTO } {
-    const { college, gender, classNumber, birthday, ...rest } = draft
+    const { college, collegeName, course, gender, birthday, ...rest } = draft
 
     if (gender !== Gender.MALE && gender !== Gender.FEMALE) return { error: "Выбери пол" }
 
@@ -61,14 +68,16 @@ export function validateProfile(draft: ProfileDraft): { error: string } | { data
         return { error: "Укажи дату рождения" }
     }
 
-    const school = draft.school.trim()
+    // Сервер хранит оба типа в одних полях. В запрос попадают только данные выбранного типа.
+    const school = (college ? collegeName : draft.school).trim()
 
     if (!school) return { error: college ? "Введи название колледжа" : "Выбери школу" }
 
+    const classNumber = college ? courseOffset + course : draft.classNumber
     const classLabel = college ? "" : draft.classLabel.trim().toUpperCase()
 
     if (college) {
-        if (!courses.includes(classNumber - courseOffset)) return { error: "Выбери курс" }
+        if (!courses.includes(course)) return { error: "Выбери курс" }
     } else {
         if (!grades.includes(classNumber)) return { error: "Выбери класс" }
         if (!classLabel) return { error: "Выбери букву класса" }

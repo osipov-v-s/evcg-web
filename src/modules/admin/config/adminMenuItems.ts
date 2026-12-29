@@ -64,6 +64,13 @@ export const adminButtons: AdminMenuItemProps[] = [
         path: "/admin/results",
         group: "Результаты"
     },
+    {
+        id: "results-by-account",
+        label: "По аккаунту",
+        icon: "profile",
+        path: "/admin/results/account",
+        group: "Результаты"
+    },
 
     {
         id: "forms",

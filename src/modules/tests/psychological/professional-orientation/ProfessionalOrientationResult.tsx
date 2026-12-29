@@ -2,7 +2,6 @@ import { useEffect, useState } from "react"
 import { TestResultResponse } from "../../../../shared/types/test.types"
 import { useLocation, useNavigate } from "react-router-dom"
 import { useAuth } from "../../../../app/providers/AuthProvider"
-import toast, { Toaster } from "react-hot-toast"
 import { testApi } from "../../api/psychologicalTestApi"
 import { calculateResults } from "./scoring"
 import { ProfessionalOrientationProfession, professionalOrientationTypeLabels } from "./types"
@@ -34,10 +33,7 @@ export const ProfessionalOrientationResult = () => {
     const professionalOrientationProfessions = professionalOrientationProfessionsData as ProfessionalOrientationProfession[]
 
 
-    if (!result) return <>
-        <p>Загрузка...</p>
-        <Toaster />
-    </>
+    if (!result) return <p>Загрузка...</p>
     return (<>
         <div className="result-wrapper">
             <h3>Склонности к профессиям результат: </h3>

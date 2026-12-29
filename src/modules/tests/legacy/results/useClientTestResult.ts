@@ -1,5 +1,5 @@
 import { useLocation } from "react-router-dom"
-import { TestResultResponse } from "../../../shared/types/test.types"
+import type { TestResultResponse } from "../../../../shared/types/test.types"
 import { useEffect, useState } from "react"
 import toast from "react-hot-toast"
 

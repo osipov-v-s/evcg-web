@@ -7,9 +7,10 @@ import { useAuth } from "../../../../app/providers/AuthProvider"
 import { Icon } from "../../../../shared/ui/Icon/Icon"
 import { educationApi } from "../../../pupils/api/educationApi"
 import type { School } from "../../../pupils/types/education.types"
-import { grades, courses, courseOffset, type ProfileFieldsProps } from "../../model/pupilProfile"
+import { grades, courses, type ProfileFieldsProps } from "../../model/pupilProfile"
 import styles from "../../styles/pupilProfile.module.css"
 
+const collegeDisabled = true
 const letters = Array.from("АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ")
 
 function SchoolField({ draft, update, disabled }: ProfileFieldsProps) {
@@ -80,10 +81,9 @@ function SchoolField({ draft, update, disabled }: ProfileFieldsProps) {
 }
 
 export function EducationDetails({ draft, update, disabled }: ProfileFieldsProps) {
-    const { college, classNumber, classLabel } = draft
-    function switchType(college: boolean) {
-        update({ college, school: "", schoolId: undefined, classNumber: 0, classLabel: "" })
-    }
+    const { college, collegeName, course, classNumber, classLabel } = draft
+    // Ранее сохранённый колледж остаётся виден, даже пока его выбор закрыт.
+    const fieldsDisabled = disabled || (college && collegeDisabled)
 
     return (
         <section className={styles.education} aria-labelledby="study-title">
@@ -97,31 +97,32 @@ export function EducationDetails({ draft, update, disabled }: ProfileFieldsProps
                     size="sm"
                     options={[
                         { value: "school", label: "Школа" },
-                        { value: "college", label: "Колледж" },
+                        { value: "college", label: "Колледж", disabled: collegeDisabled },
+                        { value: "university", label: "Вуз", disabled: true },
                     ]}
                     value={college ? "college" : "school"}
-                    onChange={value => switchType(value === "college")}
+                    onChange={value => {
+                        if (value === "school") update({ college: false })
+                        if (value === "college" && !collegeDisabled) update({ college: true })
+                    }}
                     disabled={disabled}
                 />
             </div>
-            <fieldset disabled={disabled}
+            <fieldset disabled={fieldsDisabled}
                 className={[styles.fields, college ? styles.college : styles.school].join(" ")}>
                 {college ? (
                     <InputField required name="college" label="Название колледжа" placeholder="Введи название"
-                        value={draft.school} onChange={event => update({ school: event.target.value })} />
+                        disabled={fieldsDisabled} value={collegeName} onChange={event => update({ collegeName: event.target.value })} />
                 ) : <SchoolField draft={draft} update={update} disabled={disabled} />}
                 <DropdownField<number>
                     key={college ? "course" : "grade"}
                     name="classNumber"
                     label={college ? "Курс" : "Класс"}
                     required
-                    disabled={disabled}
-                    value={classNumber || ""}
-                    options={(college ? courses : grades).map(number => ({
-                        value: college ? number + courseOffset : number,
-                        label: String(number),
-                    }))}
-                    onChange={number => update({ classNumber: number })}
+                    disabled={fieldsDisabled}
+                    value={(college ? course : classNumber) || ""}
+                    options={(college ? courses : grades).map(number => ({ value: number, label: String(number) }))}
+                    onChange={number => update(college ? { course: number } : { classNumber: number })}
                 />
                 {!college && (
                     <DropdownField<string>

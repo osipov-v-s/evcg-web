@@ -1,7 +1,7 @@
 import { DatePicker } from "../../../shared/ui/DatePicker/DatePicker"
 import { FormEvent, useCallback, useEffect, useState } from "react"
 import { Icon } from "../../../shared/ui/Icon/Icon"
-import toast, {Toaster} from "react-hot-toast"
+import toast from "react-hot-toast"
 import { useNavigate } from "react-router-dom"
 import { useAuth } from "../../../app/providers/AuthProvider"
 import { educationApi } from "../../pupils/api/educationApi"
@@ -173,6 +173,5 @@ export const CuratorDashboardPage = () => {
             busy={isResetting}
             onConfirm={resetPassword}
             onClose={() => setResetTarget(undefined)} />
-        <Toaster />
     </div>
 }

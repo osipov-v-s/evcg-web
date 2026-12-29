@@ -3,7 +3,7 @@ import "./Carousel.css"
 import React, { useCallback, useEffect, useState } from "react"
 import { EmblaCarouselType } from "embla-carousel"
 import useEmblaCarousel from "embla-carousel-react"
-import { Icon } from "../Icon/Icon"
+import { Icon } from "../../Icon/Icon"
 
 interface Slide {
     id: string | number

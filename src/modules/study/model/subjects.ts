@@ -47,7 +47,7 @@ export interface StudySubject {
     data: PupilSubject
 }
 
-const levels = [5, 6, 7, 8, 9, 10]
+const levels = [5, 6, 7, 8, 9, 10, 11]
 
 /** Нормализует название для подбора группы и иконки, сохраняя исходное имя для показа и отправки. */
 function subjectKey(name: string) {

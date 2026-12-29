@@ -1,13 +1,11 @@
 import { useNavigate } from "react-router-dom"
 import { calculatePreferenceScores, PreferenceQuestion } from "./scoring"
 import { sortByParam } from "../../lib/sortByParams"
-import { Toaster } from "react-hot-toast"
 import { interpretationsDescriptions, interpretationsTranslate } from "./data/interpretations"
 import { formatDateRU } from "../../../../shared/lib/formatDate"
 import { formatTime } from "../../lib/formatTime"
 import { Button } from "../../../../shared/ui/Button/Button"
 import { Icon } from "../../../../shared/ui/Icon/Icon"
-import { useClientTestResult } from "../../results/useClientTestResult"
 import { useTestResult } from "../../results/useTestResult"
 
 export const ProfessionalPreferencesResult = () => {
@@ -29,7 +27,6 @@ export const ProfessionalPreferencesResult = () => {
         return (
             <div className="result-wrapper">
                 <p>Загрузка результатов...</p>
-                <Toaster />
             </div>
         )
     }
@@ -74,8 +71,6 @@ export const ProfessionalPreferencesResult = () => {
                     <Button label="Назад к тестам" icon={<Icon name="arrow-left" />} onClick={() => navigate("/tests")} />
                 </div>
             </div>
-
-            <Toaster />
         </div>
     )
 }
