@@ -30,7 +30,7 @@
 - `startAction` ведёт гостя на вход, ученика с незаполненным профилем — в профиль. Для куратора и администратора открывается только описание. При наличии доступа загружаются результаты. Ошибка загрузки не мешает старту.
 - Задание с шестерёнками и образец результата работают без API. В [ProfessionsSection](src/modules/home/sections/ProfessionsSection/ProfessionsSection.tsx) пять профессий стоят в ряд при ширине контейнера от 1760 px.
 - После FAQ в [ResearchSection](src/modules/home/sections/ResearchSection/ResearchSection.tsx) массив `groups` задаёт «Свидетельства о регистрации» и «Научные публикации». В каждом [списке документов](#список-документов) по три [PDF-шаблона](public/documents/research/). Для новых PDF обновить `groups` и убрать подсказку «Шаблон» в `researchPdf`.
-- [HomeFooter](src/modules/home/sections/HomeFooter/HomeFooter.tsx) — четыре столбца, `companyInfo` и соцсети без ссылок. [Соглашение](public/documents/user-agreement.pdf) и [политика](public/documents/privacy-policy.pdf) открываются в новой вкладке. Оба PDF шаблонные. Регистрация ссылается на DOCX отдельно.
+- [HomeFooter](src/modules/home/sections/HomeFooter/HomeFooter.tsx) — четыре столбца с текстами `companyInfo` и соцсетями без ссылок. Над документами в трёх колонках размещены название организации, регистрационные и банковские реквизиты. Перед публикацией замените шаблоны в `companyDetails`. [Соглашение](public/documents/user-agreement.pdf) и [политика](public/documents/privacy-policy.pdf) открываются в новой вкладке. Оба PDF шаблонные. Регистрация ссылается на DOCX отдельно.
 
 ## Каталог тестов
 
@@ -101,6 +101,8 @@
 [ThemeToggle](src/app/theme/ThemeToggle.tsx) временно слева внизу. По умолчанию тема светлая. Выбор хранится в `localStorage` под ключом `profivector.theme`, без хранилища действует до перезагрузки. Переключение через `html[data-theme]`. Обе палитры — [colors.css](src/app/styles/colors.css), ссылки — `--accent-text`, основные кнопки — `--action-bg`.
 
 ## Навигация и общие элементы
+
+[CookieNotice](src/app/layouts/CookieNotice.tsx) показывает уведомление о cookie слева внизу, кроме времени прохождения теста. Кнопка «Понятно» сохраняет в `localStorage` ключ `profivector.cookieNoticeDismissed`. Если хранилище недоступно, окно остаётся закрытым до перезагрузки. Ссылка ведёт на тот же PDF политики конфиденциальности, что и в подвале.
 
 [MainLayout](src/app/layouts/MainLayout.tsx) общий для всех страниц. В закреплённой шапке [AppHeader](src/app/layouts/AppHeader.tsx) — «ПрофиВектор // Раздел» и [AccountEmail](src/app/layouts/AccountEmail.tsx) без иконки либо «Войти». На главной `h1` в баннере, на внутренних страницах — в шапке. [PageHeader](src/shared/ui/PageHeader/PageHeader.tsx) добавляет `h2` через `title`. После входа внизу [DesktopMenu](src/app/navigation/DesktopMenu.tsx), до 982 px — [MobileMenu](src/app/navigation/MobileMenu.tsx), в админке своё меню.
 

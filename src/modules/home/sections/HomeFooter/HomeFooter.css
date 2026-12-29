@@ -10,7 +10,7 @@
     padding-bottom: clamp(32px, 3.5vw, 64px);
 }
 
-.pv-home .pv-footer-columns h2 {
+.pv-home .pv-footer h2 {
     margin-bottom: 16px;
     font-size: 1.2em;
     font-weight: 690;
@@ -74,6 +74,31 @@
     color: var(--blue);
 }
 
+.pv-footer-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px clamp(24px, 3.2vw, 68px);
+    padding-block: clamp(24px, 2.4vw, 40px);
+    border-top: 1px solid var(--hair);
+    font-size: clamp(14px, .8vw, 17px);
+    overflow-wrap: anywhere;
+}
+
+.pv-footer-details dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 6px 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.pv-footer-details dt {
+    font-weight: 650;
+}
+
+.pv-footer-details dd {
+    color: var(--body);
+}
+
 .pv-footer-documents {
     display: flex;
     flex-wrap: wrap;
@@ -111,8 +136,13 @@
 }
 
 @media (max-width: 980px) {
-    .pv-footer-columns {
+    .pv-footer-columns,
+    .pv-footer-details {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pv-footer-details > :first-child {
+        grid-column: 1 / -1;
     }
 
     .pv-footer-bar {
@@ -122,6 +152,10 @@
 }
 
 @media (max-width: 760px) {
+    .pv-footer-details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .pv-footer-documents {
         flex-direction: column;
         align-items: flex-start;
@@ -148,7 +182,7 @@
         padding-bottom: 26px;
     }
 
-    .pv-home .pv-footer-columns h2 {
+    .pv-home .pv-footer h2 {
         margin-bottom: 10px;
     }
 

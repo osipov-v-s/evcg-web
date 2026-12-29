@@ -8,6 +8,7 @@ import { useProfile } from "../providers/ProfileProvider"
 import { getPageTitle } from "../router/routeTitles"
 import { ROLES } from "../../shared/types/role.types"
 import { AppHeader } from "./AppHeader"
+import { CookieNotice } from "./CookieNotice"
 import { ActiveTestContext, ConfirmLeaveContext, useTestNavigation } from "./ActiveTest"
 import "./MainLayout.css"
 
@@ -50,6 +51,7 @@ export function MainLayout() {
                     data-session={test ? (test.compact ? "compact" : "normal") : undefined}>
                     <a className="app-skip" href="#content">Перейти к содержанию</a>
                     <AppHeader title={title} signedIn={signedIn} mobileMenu={mode === "mobile" ? <MobileMenu /> : null} />
+                    <CookieNotice />
                     <main className="app-width app-content" id="content" tabIndex={-1}>
                         <Outlet />
                     </main>
