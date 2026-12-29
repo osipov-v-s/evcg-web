@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>ПрофиВектор — найди своё направление</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+</head>
+<body id="top">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="enter" viewBox="0 0 24 24"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M3 12h12m-5-5 5 5-5 5"/></symbol>
+  <symbol id="study" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9Zm4 2v6q6 5 12 0v-6m4-2v7"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="vr" viewBox="0 0 24 24"><path d="M5 5h14q3 0 3 3v8q0 3-3 3h-3l-3-4h-2l-3 4H5q-3 0-3-3V8q0-3 3-3Z"/><circle cx="7.5" cy="11" r="1.5"/><circle cx="16.5" cy="11" r="1.5"/></symbol>
+  <symbol id="test" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="white"/><path d="m9 13 2 2 4-5"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></symbol>
+  <symbol id="team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1m0-16q6 3.5 0 7m2 3q4 1 4 6"/></symbol>
+  <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9H9Zm1 4h4"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V9m8 11V4m8 16v-6"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="m10 2-.6 2.7-2 .9-2.3-1.3L2.5 8l2.1 2v4l-2.1 2 2.6 3.7 2.3-1.3 2 .9L10 22h4l.6-2.7 2-.9 2.3 1.3 2.6-3.7-2.1-2v-4l2.1-2-2.6-3.7-2.3 1.3-2-.9L14 2Z"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 4 13c-6-7 3-14 8-7 5-7 14 0 8 7Z"/></symbol>
+  <symbol id="puzzle" viewBox="0 0 24 24"><path d="M3 3h6a3 3 0 0 0 6 0h6v6a3 3 0 0 0 0 6v6h-6a3 3 0 0 0-6 0H3v-6a3 3 0 0 0 0-6Z"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h8v3M2 12q10 5 20 0m-10 2v2"/></symbol>
+</svg>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header class="wrap header">
+  <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="42" height="42">Профи<span>Вектор</span></a>
+  <button class="login" popovertarget="login-help"><svg><use href="#enter"/></svg>Войти</button>
+</header>
+<main id="content" class="wrap">
+  <section class="hero" aria-labelledby="headline">
+    <div class="hero-art"><img src="assets/banner.webp" width="1280" height="720" alt="Школьник в VR-очках знакомится с работой карьерного самосвала" fetchpriority="high"></div>
+    <div class="intro">
+      <div class="eyebrow"><svg><use href="#study"/></svg>Профориентация для школьников</div>
+      <h1 id="headline">Найди своё<br><span>направление</span></h1>
+      <p>Узнай, что тебе интересно, в чём твои сильные стороны и какие инженерные профессии стоит изучить поближе.</p>
+      <div class="actions"><a class="button" href="#tests">Начать бесплатно <svg><use href="#right"/></svg></a>
+        <a class="button white" href="#how">Как это работает <svg><use href="#down"/></svg></a></div>
+    </div>
+    <img class="fund-logo" src="assets/fasie-logo-image.webp" width="592" height="359" alt="Фонд содействия инновациям">
+    <div class="stats"><span><svg><use href="#test"/></svg>9 тестов</span><span><svg><use href="#timer"/></svg>5–25 минут</span></div>
+  </section>
+
+  <section id="about">
+    <h2>О проекте и победах</h2>
+    <div class="about-grid">
+      <article class="about-main">
+        <h3>Что такое <br>ПрофиВектор?</h3>
+        <p>Это место, где можно узнать себя лучше через тесты и задания из мира инженерии.</p>
+        <a href="#sample">Попробовать задание <svg><use href="#right"/></svg></a>
+        <svg class="flight" viewBox="0 0 210 250" aria-hidden="true">
+          <defs><linearGradient id="wing" x2="0.8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d5e9ff"/></linearGradient></defs>
+          <path d="M-5 260C89 259 193 197 163 168C132 138 61 199 110 208C148 214 149 148 111 122" fill="none" stroke="#fff" opacity=".77" stroke-dasharray="6 7" stroke-width="2.4" stroke-linecap="round"/>
+          <g transform="rotate(-9 115 79)"><path fill="#87baff" d="m27 67 54 28 16 48 30-42 61-81Z"/><path fill="#badcff" d="m97 143 37-27-32-14Z"/>
+          <path fill="url(#wing)" d="m27 67 161-47L81 95Z"/><path fill="#fff" d="m102 102 86-82-30 123Z"/><path fill="#397fef" d="m81 95 107-75-86 82-5 41z" opacity=".5"/></g>
+          <path fill="#ffe36f" d="M38 104q0 13 13 14-13 1-13 15-2-14-14-15 12-1 14-14"/><path fill="#fff" d="M98 8q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11"/>
+        </svg>
+      </article>
+      <article class="award">
+        <img src="assets/trophy.svg" width="124" height="102" alt="">
+        <h3>Победа в конкурсе</h3>
+        <p>Наш проект получил поддержку Фонда содействия инновациям.</p>
+      </article>
+      <article class="school">
+        <img src="assets/cap.svg" width="132" height="102" alt="">
+        <h3>Уже в школах</h3>
+        <p>С ПрофиВектором школьники проходят тесты и узнают, какие профессии им интересны.</p>
+      </article>
+    </div>
+    <details class="more"><summary>Ещё о проекте <svg><use href="#plus"/></svg></summary>
+      <div><p>Команда ПрофиВектора представляет исследования на конференциях и публикует результаты в научных изданиях. Разработки проекта зарегистрированы.</p>
+      <p>ПрофиВектор используют и в учебных центрах. На дополнительных занятиях ребята узнают, чем занимаются инженеры.</p></div>
+    </details>
+  </section>
+
+  <section id="diagnostics" aria-labelledby="formats-title">
+    <h2 id="formats-title">Два формата диагностики</h2>
+    <div class="formats">
+      <article class="format">
+        <div class="format-cover">
+          <img src="assets/diagnostics-online.webp" width="1280" height="720" alt="" loading="lazy">
+          <span><svg aria-hidden="true"><use href="#screen"/></svg>На сайте</span>
+          <h3>Бесплатная<br>диагностика</h3>
+        </div>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#check"/></svg>Пройди психологические тесты в своём профиле.</li>
+          <li><svg aria-hidden="true"><use href="#check"/></svg>Узнай, что тебе интересно и в чём твои сильные стороны.</li>
+          <li><svg aria-hidden="true"><use href="#check"/></svg>Получи первые рекомендации по выбору профессии.</li>
+        </ul>
+        <a class="button" href="#tests">Выбрать тест <svg aria-hidden="true"><use href="#right"/></svg></a>
+      </article>
+      <article class="format immersive">
+        <div class="format-cover">
+          <img src="assets/diagnostics-vr.webp" width="1280" height="720" alt="" loading="lazy">
+          <span><svg aria-hidden="true"><use href="#vr"/></svg>С VR-очками</span>
+          <h3>Углублённая<br>диагностика</h3>
+        </div>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#check"/></svg>Попробуй себя в профессии в виртуальной реальности.</li>
+          <li><svg aria-hidden="true"><use href="#check"/></svg>Узнай, на что ты обращаешь внимание во время задания.</li>
+          <li><svg aria-hidden="true"><use href="#check"/></svg>Получи подробный разбор и рекомендации.</li>
+        </ul>
+        <button class="button soft" popovertarget="vr-info">Как проходит диагностика <svg aria-hidden="true"><use href="#right"/></svg></button>
+      </article>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>Как это работает?</h2>
+    <div class="steps">
+      <article><span>01</span><h3>Создай профиль</h3><p>При регистрации выбери «Школьник». После входа укажи свою школу и класс.</p></article>
+      <article><span>02</span><h3>Выбери тест</h3><p>Начни с интересной темы. Перед стартом ты увидишь инструкцию и узнаешь, сколько времени займут задания.</p></article>
+      <article><span>03</span><h3>Изучи результат</h3><p>Прочитай разбор и подумай, что хочется попробовать. К разбору можно вернуться в разделе «Результаты».</p></article>
+    </div>
+  </section>
+  <section id="tests">
+    <div class="heading"><h2>Что ты узнаешь о себе?</h2><p>Выбери карточку, чтобы познакомиться с тестом.</p></div>
+    <div class="test-grid">
+      <button class="test" popovertarget="info-0"><span class="tile"><svg aria-hidden="true"><use href="#compass"/></svg></span><strong>Карта интересов</strong><span>Какие занятия хочется изучить глубже?</span><span class="meta"><svg aria-hidden="true"><use href="#timer"/></svg>15 минут <svg aria-hidden="true"><use href="#arrow"/></svg></span></button>
+      <button class="test" popovertarget="info-1"><span class="tile"><svg aria-hidden="true"><use href="#team"/></svg></span><strong>Групповые роли</strong><span>Какую роль ты берёшь на себя в команде?</span><span class="meta"><svg aria-hidden="true"><use href="#timer"/></svg>10 минут <svg aria-hidden="true"><use href="#arrow"/></svg></span></button>
+      <button class="test" popovertarget="info-2"><span class="tile"><svg aria-hidden="true"><use href="#gear"/></svg></span><strong>Инженерное мышление</strong><span>Как ты разбираешься в работе механизмов?</span><span class="meta"><svg aria-hidden="true"><use href="#timer"/></svg>25 минут <svg aria-hidden="true"><use href="#arrow"/></svg></span></button>
+    </div>
+    <details class="all-tests">
+      <summary class="button soft"><span class="closed">Все 9 тестов</span><span class="opened">Свернуть список</span><svg><use href="#down"/></svg></summary>
+      <div class="test-grid"><button class="test" popovertarget="info-3"><span class="tile"><svg aria-hidden="true"><use href="#person"/></svg></span><strong>Темперамент</strong><span>Как ты реагируешь на перемены?</span><span class="meta"><svg aria-hidden="true"><use href="#timer"/></svg>10 минут <svg aria-hidden="true"><use href="#arrow"/></svg></span></button>
+      <button class="test" popovertarget="info-4"><span class="tile"><svg aria-hidden="true"><use href="#bag"/></svg></span><strong>Профориентация</strong><span>Тебе ближе люди, природа или техника?</span><span class="meta"><svg aria-hidden="true"><use href="#timer"/></svg>20 минут <svg aria-hidden="true"><use href="#arrow"/></svg></span></button>
+      <button class="test" popovertarget="info-5"><span class="tile"><svg aria-hidden="true"><use href="#puzzle"/></svg></span><strong>Интеллектуальный потенциал</strong><span>Как ты находишь закономерности?</span><span class="meta"><svg aria-hidden="true"><use href="#timer"/></svg>12 минут <svg aria-hidden="true"><use href="#arrow"/></svg></span></button>
+      <button class="test" popovertarget="info-6"><span class="tile"><svg aria-hidden="true"><use href="#heart"/></svg></span><strong>Тип личности</strong><span>Какая рабочая обстановка тебе подходит?</span><span class="meta"><svg aria-hidden="true"><use href="#timer"/></svg>15 минут <svg aria-hidden="true"><use href="#arrow"/></svg></span></button>
+      <button class="test" popovertarget="info-7"><span class="tile"><svg aria-hidden="true"><use href="#bulb"/></svg></span><strong>Профессиональные предпочтения</strong><span>Придумывать, исследовать или делать руками?</span><span class="meta"><svg aria-hidden="true"><use href="#timer"/></svg>15 минут <svg aria-hidden="true"><use href="#arrow"/></svg></span></button>
+      <button class="test" popovertarget="info-8"><span class="tile"><svg aria-hidden="true"><use href="#chart"/></svg></span><strong>Якоря карьеры</strong><span>Что для тебя важно в будущей работе?</span><span class="meta"><svg aria-hidden="true"><use href="#timer"/></svg>5 минут <svg aria-hidden="true"><use href="#arrow"/></svg></span></button></div>
+    </details>
+  </section>
+
+  <section id="sample" class="try">
+    <div class="try-art">
+      <svg viewBox="0 0 410 294" role="img" aria-label="Две сцепленные шестерёнки. Стрелка над левой направлена вправо.">
+        <defs>
+          <linearGradient id="cog-blue" x1="0" x2=".8" y2="1"><stop stop-color="#588bfe"/><stop offset="1" stop-color="#1746cd"/></linearGradient>
+          <linearGradient id="cog-turquoise" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#45cbe1"/><stop offset="1" stop-color="var(--turquoise)"/></linearGradient>
+        </defs>
+        <circle cx="205" cy="153" r="142" fill="none" stroke="#a5c2f9" stroke-dasharray="4 7"/>
+        <circle cx="205" cy="153" r="113" fill="#eaf3ff"/>
+        <g transform="translate(134 160)"><path fill="url(#cog-blue)" d="M59.89 -16.05L61.24 -9.70L78.57 -8.26L78.57 8.26L61.24 9.70L59.89 16.05L57.88 22.22L72.17 32.13L63.91 46.44L48.18 39.02L43.84 43.84L39.02 48.18L46.44 63.91L32.13 72.17L22.22 57.88L16.05 59.89L9.70 61.24L8.26 78.57L-8.26 78.57L-9.70 61.24L-16.05 59.89L-22.22 57.88L-32.13 72.17L-46.44 63.91L-39.02 48.18L-43.84 43.84L-48.18 39.02L-63.91 46.44L-72.17 32.13L-57.88 22.22L-59.89 16.05L-61.24 9.70L-78.57 8.26L-78.57 -8.26L-61.24 -9.70L-59.89 -16.05L-57.88 -22.22L-72.17 -32.13L-63.91 -46.44L-48.18 -39.02L-43.84 -43.84L-39.02 -48.18L-46.44 -63.91L-32.13 -72.17L-22.22 -57.88L-16.05 -59.89L-9.70 -61.24L-8.26 -78.57L8.26 -78.57L9.70 -61.24L16.05 -59.89L22.22 -57.88L32.13 -72.17L46.44 -63.91L39.02 -48.18L43.84 -43.84L48.18 -39.02L63.91 -46.44L72.17 -32.13L57.88 -22.22Z"/><circle r="49" fill="#1448cd"/><circle r="23" fill="white"/><circle r="11" fill="#c6defc"/></g>
+        <g transform="translate(276 160) rotate(15)"><path fill="url(#cog-turquoise)" d="M59.89 -16.05L61.24 -9.70L78.57 -8.26L78.57 8.26L61.24 9.70L59.89 16.05L57.88 22.22L72.17 32.13L63.91 46.44L48.18 39.02L43.84 43.84L39.02 48.18L46.44 63.91L32.13 72.17L22.22 57.88L16.05 59.89L9.70 61.24L8.26 78.57L-8.26 78.57L-9.70 61.24L-16.05 59.89L-22.22 57.88L-32.13 72.17L-46.44 63.91L-39.02 48.18L-43.84 43.84L-48.18 39.02L-63.91 46.44L-72.17 32.13L-57.88 22.22L-59.89 16.05L-61.24 9.70L-78.57 8.26L-78.57 -8.26L-61.24 -9.70L-59.89 -16.05L-57.88 -22.22L-72.17 -32.13L-63.91 -46.44L-48.18 -39.02L-43.84 -43.84L-39.02 -48.18L-46.44 -63.91L-32.13 -72.17L-22.22 -57.88L-16.05 -59.89L-9.70 -61.24L-8.26 -78.57L8.26 -78.57L9.70 -61.24L16.05 -59.89L22.22 -57.88L32.13 -72.17L46.44 -63.91L39.02 -48.18L43.84 -43.84L48.18 -39.02L63.91 -46.44L72.17 -32.13L57.88 -22.22Z"/><circle r="49" fill="var(--turquoise)"/><circle r="23" fill="#fff"/><circle r="11" fill="#96dfed"/></g>
+        <path d="M62 88a102 102 0 0 1 144 0m-20 1 21-1-1-21" fill="none" stroke="#174aba" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="275" y="72" font-size="44" font-weight="700" fill="#153776" text-anchor="middle">?</text>
+      </svg>
+    </div>
+    <div class="try-body">
+      <div class="eyebrow"><svg><use href="#gear"/></svg>Пример задания</div>
+      <h2>Попробуй решить</h2>
+      <p>Левая шестерёнка вращается по часовой стрелке. Куда повернётся правая?</p>
+      <fieldset><legend class="sr">Выбери направление</legend>
+        <label><input type="radio" name="answer" value="cw">По часовой стрелке</label>
+        <label><input type="radio" name="answer" value="ccw">Против часовой стрелки</label>
+        <p class="feedback" aria-live="polite"><span class="hint">Выбери ответ, чтобы увидеть объяснение.</span><span class="wrong"><b>Попробуй ещё раз.</b> Проследи за зубцами в точке, где они соприкасаются.</span><span class="correct"><b>Верно!</b> Зубцы первой шестерёнки толкают зубцы второй. Поэтому колёса вращаются в разные стороны.</span></p>
+      </fieldset>
+    </div>
+  </section>
+  <section class="outcome" id="results">
+    <div><h2>Что будет в результате?</h2>
+      <p>Например, тест «Групповые роли» покажет, что ты чаще делаешь в команде. Одни придумывают идеи, другие помогают договориться или доводят дело до конца.</p>
+      <aside><svg><use href="#bulb"/></svg><p><strong>Выбор за тобой.</strong> Результат подсказывает, что можно попробовать. Со временем твои интересы могут измениться.</p></aside>
+    </div>
+    <div class="report">
+      <small>Пример результата</small>
+      <h3>Твоя роль в команде</h3>
+      <div class="bar">Мыслитель <span>16 баллов</span></div><div class="track"><i style="width:89%"></i></div>
+      <div class="bar">Координатор <span>12 баллов</span></div><div class="track"><i style="width:67%"></i></div>
+      <div class="bar">Исполнитель <span>9 баллов</span></div><div class="track"><i style="width:50%"></i></div>
+      <p>Ты часто предлагаешь новые идеи. В следующем школьном проекте попробуй придумать несколько способов решить одну задачу.</p>
+    </div>
+  </section>
+  <section id="jobs">
+    <div class="heading"><h2>Профессии в горном деле</h2><p>Кто работает в карьере и чем занимается?</p></div>
+    <div class="jobs">
+      <article><img src="assets/engineer.webp" alt="" loading="lazy"><div><h3>Горный инженер</h3><p>Планирует добычу и выбирает технику для работы в карьере.</p></div></article>
+      <article><img src="assets/master.webp" alt="" loading="lazy"><div><h3>Горный мастер</h3><p>Распределяет задачи в смене и следит за безопасностью команды.</p></div></article>
+      <article><img src="assets/rescuer.webp" alt="" loading="lazy"><div><h3>Горноспасатель</h3><p>Приходит на помощь людям во время аварий на шахтах и в карьерах.</p></div></article>
+      <article><img src="assets/driver.webp" alt="" loading="lazy"><div><h3>Водитель карьерного самосвала</h3><p>Перевозит горную породу на огромном грузовике.</p></div></article>
+      <article><img src="assets/explosives.webp" alt="" loading="lazy"><div><h3>Специалист буровзрывных работ</h3><p>Планирует, как безопасно раздробить твёрдую породу перед выемкой.</p></div></article>
+    </div>
+    <details class="more"><summary>Как знакомятся с профессиями в VR? <svg><use href="#plus"/></svg></summary>
+    <div><p>В очках виртуальной реальности можно оказаться на рабочем месте специалиста и увидеть технику в действии. Такая симуляция проходит отдельно от сайта.</p><p>До и после погружения ты отвечаешь на вопросы. Затем можешь сравнить, что узнал и как изменился твой интерес к профессии.</p></div></details>
+  </section>
+  <section id="faq" class="faq"><div><h2>Частые вопросы</h2><p>О тестах и результатах</p></div>
+    <div><details><summary>Какой тест выбрать первым?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Если пока не знаешь, что тебе нравится, начни с «Карты интересов». Если любишь задачи с рисунками, попробуй «Инженерное мышление».</p></details>
+    <details><summary>Сколько времени нужно?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>На один тест уходит примерно от 5 до 25 минут. У каждого теста есть своя инструкция. В некоторых заданиях время ограничено.</p></details>
+    <details><summary>А если я ошибусь?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>В вопросах о твоих предпочтениях нет правильных и неправильных ответов. В заданиях на знания ошибки помогают понять, что ещё стоит изучить.</p></details>
+    <details><summary>Где посмотреть свои результаты?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Войди в свой аккаунт и открой «Результаты» в меню. Результаты опросов до и после VR находятся на карточке профессии во вкладке VR.</p></details>
+    <details><summary>Нужно ли выбирать профессию сразу?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Нет. Сравни разные занятия, попробуй небольшой проект или обсуди результаты с куратором. Решить, какое направление выбрать, можно позже.</p></details></div>
+  </section>
+  <section id="science-base" aria-labelledby="science-title">
+    <h2 id="science-title">Научная и технологическая база</h2>
+    <div class="research">
+      <article>
+        <img src="assets/certificate.svg" width="168" height="164" loading="lazy" alt="">
+        <div><h3>Свидетельства о&nbsp;регистрации</h3>
+          <p>Команда ПрофиВектора зарегистрировала свои разработки и получила свидетельства.</p>
+        </div>
+      </article>
+      <article>
+        <img src="assets/publications.svg" width="168" height="164" loading="lazy" alt="">
+        <div><h3>Научные публикации</h3>
+          <p>Команда рассказывает о результатах исследований в научных статьях и на конференциях.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <div class="finish"><div><h2>С чего хочешь начать?</h2><p>Выбери тест, который тебе интересен.</p></div><a class="button white" href="#tests">Выбрать тест <svg><use href="#right"/></svg></a></div>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="42" height="42">Профи<span>Вектор</span></a><a href="#about">О проекте</a><a href="#tests">Тесты</a><a href="#faq">Вопросы</a><a href="#science-base">Научная база</a><a class="up" href="#top">Наверх <svg><use href="#up"/></svg></a></footer>
+<div id="vr-info" class="modal" popover role="dialog" aria-labelledby="vr-title">
+  <button class="x" popovertarget="vr-info" popovertargetaction="hide" aria-label="Закрыть"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+  <div class="tile"><svg aria-hidden="true"><use href="#vr"/></svg></div>
+  <h2 id="vr-title">Что происходит в VR?</h2>
+  <p>Ты надеваешь VR-очки и оказываешься на рабочем месте специалиста. Например, можешь осмотреть карьер и увидеть, как работает техника.</p>
+  <p>Пока ты выполняешь задание, оборудование отслеживает твой взгляд (айтрекинг) и мимику (фейстрекинг). Датчики ЭЭГ записывают электрическую активность мозга.</p>
+  <p>После занятия ты получаешь разбор своих реакций и рекомендации.</p>
+  <small>Это платное занятие со специальным оборудованием. Для бесплатных тестов на сайте VR-очки не нужны.</small>
+  <button class="button soft" popovertarget="vr-info" popovertargetaction="hide">Понятно</button>
+</div>
+<div id="login-help" class="modal" popover>
+  <button class="x" popovertarget="login-help" popovertargetaction="hide" aria-label="Закрыть"><svg><use href="#plus"/></svg></button>
+  <div class="tile"><svg><use href="#person"/></svg></div>
+  <h2>Вход в ПрофиВектор</h2>
+  <p>В полной версии сайта ты можешь войти по логину или почте и сохранить результаты в профиле.</p>
+  <p>В этом макете вход отключён. Попробовать задание можно без аккаунта.</p>
+  <form action="index.html#sample"><button class="button">Попробовать задание <svg><use href="#right"/></svg></button></form>
+</div>
+<div class="modal" id="info-0" popover>
+  <button class="x" popovertarget="info-0" popovertargetaction="hide" aria-label="Закрыть"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+  <div class="tile"><svg aria-hidden="true"><use href="#compass"/></svg></div><h2>Карта интересов</h2><div class="meta">50 вопросов · 15 минут</div>
+  <p>Выбирай занятия, которые тебе нравятся. В результате увидишь, какие области вызывают у тебя больше всего интереса.</p><small>Для полного теста нужен аккаунт. В макете доступен пример задания.</small>
+  <form action="index.html#results"><button class="button">Как выглядит результат <svg aria-hidden="true"><use href="#right"/></svg></button></form>
+</div>
+<div class="modal" id="info-1" popover>
+  <button class="x" popovertarget="info-1" popovertargetaction="hide" aria-label="Закрыть"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+  <div class="tile"><svg aria-hidden="true"><use href="#team"/></svg></div><h2>Групповые роли</h2><div class="meta">7 групп вопросов · 10 минут</div>
+  <p>Распредели 10 баллов между восемью вариантами поведения в каждой группе. Подумай, как ты обычно работаешь над общим проектом.</p><small>Для полного теста нужен аккаунт. В макете доступен пример задания.</small>
+  <form action="index.html#results"><button class="button">Как выглядит результат <svg aria-hidden="true"><use href="#right"/></svg></button></form>
+</div>
+<div class="modal" id="info-2" popover>
+  <button class="x" popovertarget="info-2" popovertargetaction="hide" aria-label="Закрыть"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+  <div class="tile"><svg aria-hidden="true"><use href="#gear"/></svg></div><h2>Инженерное мышление</h2><div class="meta">70 заданий · 25 минут</div>
+  <p>Посмотри на рисунок и выбери один из трёх ответов. Попробуй представить, как движутся детали и что произойдёт дальше.</p><small>Для полного теста нужен аккаунт. В макете доступен пример задания.</small>
+  <form action="index.html#sample"><button class="button">Решить пример <svg aria-hidden="true"><use href="#right"/></svg></button></form>
+</div>
+<div class="modal" id="info-3" popover>
+  <button class="x" popovertarget="info-3" popovertargetaction="hide" aria-label="Закрыть"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+  <div class="tile"><svg aria-hidden="true"><use href="#person"/></svg></div><h2>Темперамент</h2><div class="meta">57 вопросов · 10 минут</div>
+  <p>Ответь «да» или «нет» на вопросы о привычках и общении. Ты узнаешь, какие черты темперамента проявляются в твоих ответах.</p><small>Для полного теста нужен аккаунт. В макете доступен пример задания.</small>
+  <form action="index.html#results"><button class="button">Как выглядит результат <svg aria-hidden="true"><use href="#right"/></svg></button></form>
+</div>
+<div class="modal" id="info-4" popover>
+  <button class="x" popovertarget="info-4" popovertargetaction="hide" aria-label="Закрыть"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+  <div class="tile"><svg aria-hidden="true"><use href="#bag"/></svg></div><h2>Профориентация</h2><div class="meta">20 вопросов · 20 минут</div>
+  <p>Из двух занятий выбирай то, которое привлекает больше. В разборе ты увидишь, с чем тебе интереснее работать.</p><small>Для полного теста нужен аккаунт. В макете доступен пример задания.</small>
+  <form action="index.html#results"><button class="button">Как выглядит результат <svg aria-hidden="true"><use href="#right"/></svg></button></form>
+</div>
+<div class="modal" id="info-5" popover>
+  <button class="x" popovertarget="info-5" popovertargetaction="hide" aria-label="Закрыть"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+  <div class="tile"><svg aria-hidden="true"><use href="#puzzle"/></svg></div><h2>Интеллектуальный потенциал</h2><div class="meta">29 заданий · 12 минут</div>
+  <p>В каждом задании найди закономерность и выбери одну из шести фигур, которая займёт пустое место.</p><small>Для полного теста нужен аккаунт. В макете доступен пример задания.</small>
+  <form action="index.html#results"><button class="button">Как выглядит результат <svg aria-hidden="true"><use href="#right"/></svg></button></form>
+</div>
+<div class="modal" id="info-6" popover>
+  <button class="x" popovertarget="info-6" popovertargetaction="hide" aria-label="Закрыть"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+  <div class="tile"><svg aria-hidden="true"><use href="#heart"/></svg></div><h2>Тип личности</h2><div class="meta">42 вопроса · 15 минут</div>
+  <p>Вспомни, от каких занятий ты получаешь удовольствие. Результат покажет, какие профессиональные интересы чаще встречаются в твоих ответах.</p><small>Для полного теста нужен аккаунт. В макете доступен пример задания.</small>
+  <form action="index.html#results"><button class="button">Как выглядит результат <svg aria-hidden="true"><use href="#right"/></svg></button></form>
+</div>
+<div class="modal" id="info-7" popover>
+  <button class="x" popovertarget="info-7" popovertargetaction="hide" aria-label="Закрыть"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+  <div class="tile"><svg aria-hidden="true"><use href="#bulb"/></svg></div><h2>Профессиональные предпочтения</h2><div class="meta">24 вопроса · 15 минут</div>
+  <p>Выбирай более интересное для себя занятие. В результате сможешь сравнить свои предпочтения в разных видах деятельности.</p><small>Для полного теста нужен аккаунт. В макете доступен пример задания.</small>
+  <form action="index.html#results"><button class="button">Как выглядит результат <svg aria-hidden="true"><use href="#right"/></svg></button></form>
+</div>
+<div class="modal" id="info-8" popover>
+  <button class="x" popovertarget="info-8" popovertargetaction="hide" aria-label="Закрыть"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+  <div class="tile"><svg aria-hidden="true"><use href="#chart"/></svg></div><h2>Якоря карьеры</h2><div class="meta">41 вопрос · 5 минут</div>
+  <p>Оцени каждое утверждение по шкале от 1 до 10. Попробуй понять, насколько тебе важны самостоятельность, стабильность или профессиональный рост.</p><small>Для полного теста нужен аккаунт. В макете доступен пример задания.</small>
+  <form action="index.html#results"><button class="button">Как выглядит результат <svg aria-hidden="true"><use href="#right"/></svg></button></form>
+</div>
+</body>
+</html>

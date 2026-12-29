@@ -1,0 +1,15 @@
+import { Route } from "react-router-dom"
+import { TestIntroPage } from "../pages/TestIntroPage"
+import { TEST_CONFIGS } from "../config/testConfigs"
+
+export const TestRoutes = () => (<>
+    {TEST_CONFIGS.map((config) => (
+        <Route key={config.id} path={`${config.path}`}>
+            <Route index element={<config.testComponent />} />
+
+            <Route path="results" element={<config.resultsComponent />} />
+
+            <Route path="intro" element={<TestIntroPage testDescriptionPath={config.descriptionPath} testNavigation={`/tests/${config.path}`} />} />
+        </Route>
+    ))} </>
+)

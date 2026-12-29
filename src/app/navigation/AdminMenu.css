@@ -1,0 +1,91 @@
+.admin-menu {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    position: fixed;
+    inset-inline: 0;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 10;
+    padding-inline: 12px;
+    width: 100%;
+    overflow-x: auto;
+    justify-content: safe center;
+    scrollbar-width: thin;
+}
+
+.admin-menu-group-section {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-menu-group-items {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    background-color: var(--primary-color-50);
+    padding: 3px;
+    height: 60px;
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    border-radius: 1000px;
+}
+
+.admin-menu-item-container {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+    height: 100%;
+    border-radius: 100px;
+    transition: all .4s cubic-bezier(.4, 0, .2, 1);
+}
+
+.admin-menu-item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-menu-item-icon svg {
+    color: var(--text-primary-color);
+}
+
+.admin-menu-item-label,
+.admin-menu-group-title {
+    font-size: clamp(var(--font-size-xs), 0.683rem + 0.77vw, var(--font-size-sm));
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary-color);
+    transition: all .4s cubic-bezier(.4, 0, .2, 1);
+}
+
+.admin-menu-item-container:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+}
+
+.admin-menu-item-container:hover {
+    background-color: var(--accent-color-200);
+}
+
+.admin-menu-item-container.active {
+    background-color: var(--accent-color-500);
+}
+
+.admin-menu-item-container.active .admin-menu-item-icon svg,
+.admin-menu-item-container.active .admin-menu-item-label {
+    color: var(--text-accent-color) !important;
+}
