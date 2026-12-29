@@ -2,6 +2,7 @@ import { Icon } from "../../../../shared/ui/Icon/Icon"
 import type { CatalogEntry } from "../loadCatalog"
 import { TestCard } from "../TestCard/TestCard"
 
+// Инструкция видна и при пустом отфильтрованном списке. В число этапов она не входит.
 export function VrTestList({ entries }: { entries: CatalogEntry[] }) {
     return (
         <>

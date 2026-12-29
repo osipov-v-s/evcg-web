@@ -1,10 +1,9 @@
-import toast, { Toaster } from "react-hot-toast"
-import { ChangeEvent, Dispatch, SetStateAction, useEffect, useRef, useState } from "react"
-import { WheelEvent } from "react"
-import { Button } from "../../../../shared/ui/Button/Button"
-import { TestProgressBar } from "../TestProgressBar/TestProgressBar"
-import { Icon } from "../../../../shared/ui/Icon/Icon"
+import { useState, type KeyboardEvent } from "react"
+import { ActionButton } from "../../../../shared/ui/ActionButton/ActionButton"
+import type { BaseTestComponentProps } from "../../engine/baseTest"
+import { TestSession } from "../../engine/TestSession"
 import "./ConstantSumSlider.css"
+
 export interface SliderData {
     id: number
     text: string
@@ -13,191 +12,85 @@ export interface SliderData {
     max: number
 }
 
-interface ConstantSumSliderProps {
-    sliders: SliderData[]
-    setSliders: Dispatch<SetStateAction<SliderData[]>>
-    currentGroupNumber: number
-    maxValue: number
-    totalQuestions: number
-    description?: string
-    timerString?: string
-    nextPage: (step: number) => void
-}
+const budget = 10
+const sum = (items: SliderData[]) => items.reduce((total, item) => total + item.value, 0)
 
-export const ConstantSumSlider = ({
-    sliders,
-    setSliders,
-    currentGroupNumber,
-    maxValue,
-    totalQuestions,
-    description,
-    timerString,
-    nextPage
-}: ConstantSumSliderProps) => {
-    const [totalValue, setTotalValue] = useState(0)
-    const [isLocked, setIsLocked] = useState(false)
+export function ConstantSumSlider<T extends SliderData>({
+    tasks, setTasks, navigateToResults, timerString, countdown,
+}: BaseTestComponentProps<T[]>) {
+    const [index, setIndex] = useState(0)
+    const group = tasks[index]
+    // Отрицательный остаток показывает величину превышения. Сохраняем его для подсказки «Убери …».
+    const remaining = budget - sum(group)
+    const last = index === tasks.length - 1
+    const balance = remaining > 0 ? "Осталось " + remaining : remaining < 0 ? "Убери " + -remaining : "Готово"
 
-    const gridRef = useRef<HTMLDivElement>(null)
-
-    useEffect(() => {
-        if (gridRef.current) {
-            gridRef.current.scrollTop = 0
-        }
-    }, [currentGroupNumber])
-
-    //При переходе назад помогает показать заполненные очки (в новых 0)
-    useEffect(() => {
-        setTotalValue(sliders.reduce((value, slider) => {
-
-            return value + slider.value
-        }, 0))
-    }, [sliders])
-
-    const handleWheel = (e: WheelEvent<HTMLInputElement>) => {
-        if (isLocked) {
-            e.preventDefault()
-            toast.error("Выбрано максимальное кол-во баллов")
-            setIsLocked(false)
-        }
+    function change(target: T, points: number) {
+        // Ограничиваем отдельный ответ. Сумма ограничивает только переход дальше.
+        const value = Math.max(target.min, Math.min(target.max, points))
+        const updated = group.map(item => item.id === target.id ? { ...item, value } : item)
+        setTasks(tasks.map((items, i) => i === index ? updated : items))
     }
 
-    const handleSliderScroll = (value: number, sliderScrolled: SliderData) => {
-        const totalValueCurrent = sliders.reduce((total, slider) => total + slider.value, 0)
-        const totalValueNew = totalValueCurrent + value - sliderScrolled.value
-
-        if (totalValueNew > maxValue) {
-            //setIsLocked(true)
-            //return
+    // End отдаёт варианту только свободные баллы и сохраняет значения остальных утверждений.
+    function onKey(event: KeyboardEvent, item: T) {
+        if (event.ctrlKey || event.metaKey || event.altKey) return
+        const { value } = item
+        const keys: Record<string, number> = {
+            ArrowUp: value + 1, ArrowRight: value + 1, "+": value + 1,
+            ArrowDown: value - 1, ArrowLeft: value - 1, "-": value - 1,
+            Home: item.min, End: value + Math.max(0, remaining),
         }
-
-        const slidersTemp = sliders.map(slider => {
-            if (slider.id === sliderScrolled.id) {
-                return { ...sliderScrolled, value: value }
-            }
-
-            return slider
-        })
-
-        setSliders(slidersTemp)
-        //setIsLocked(false)
-
+        const next = /^[0-9]$/.test(event.key) ? Number(event.key) : keys[event.key]
+        if (typeof next !== "number") return
+        event.preventDefault()
+        change(item, next)
     }
 
-    const nextPageHandler = () => {
-        if (totalValue !== maxValue) {
-            toast(`Наберите ровно ${maxValue} баллов`)
-            return
-        }
-        setTotalValue(0)
-        nextPage(1)
-    }
-
-    const currentTotal = sliders.reduce((sum, s) => sum + s.value, 0)
     return (
-        <div className="test-layout">
-            <div className="test-wrapper">
-                <div className="test-card-info">
-                    <div className="test-card-count">
-                        <div className="test-card-count-left">
-                            <div className="test-card-questions">
-                                Вопрос {currentGroupNumber + 1} из {totalQuestions}
-                            </div>
-
-                            <div className={`test-card-questions ${currentTotal > maxValue ? "count-danger" : currentTotal === maxValue ? "count-good" : ""}`}>
-                                Сумма {totalValue}, должно быть {maxValue}
-                            </div>
-                        </div>
-
-                        {timerString && (
-                            <div className="test-card-timer">
-                                {timerString}
-                            </div>
-                        )}
-                    </div>
-
-                    {description && (
-                        <div className="test-card-description">
-                            <span>Как отвечать: </span>{description}
-                        </div>
-                    )}
+        <TestSession layout="roles" index={index} countdown={countdown} timerString={timerString}
+            answered={tasks.map(items => sum(items) === budget)} dirty={tasks.some(items => sum(items) > 0)}
+            back={index > 0 ? () => setIndex(index - 1) : undefined}
+            next={{
+                label: last ? "Завершить" : "Дальше", disabled: remaining !== 0,
+                run: () => last ? navigateToResults() : setIndex(index + 1)
+            }}>
+            <div id="ts-prompt">
+                <div>
+                    <h2 id="ts-question" tabIndex={-1}>Распредели {budget} баллов</h2>
+                    <p>Чем чаще ты так поступаешь в команде, тем больше баллов отдай этому варианту.</p>
                 </div>
-
-                <div className="test-card constant-sum-slider">
-                    <div className="test-slider-container" ref={gridRef}>
-                        {sliders.map(slider =>
-
-                        (<div className="slider-wrapper">
-                            <span className="slider-text-content">
-                                {slider?.text || "Загрузка..."}
-                            </span>
-                            <div className="options-wrapper">
-                                {Array.from({ length: slider.max + 1 }, (_, num) => (
-                                    <>
-                                        <button
-                                            className={`option ${slider.value === num ? "picked" : ""}`}
-                                            onClick={(e) => handleSliderScroll(num, slider)}>
-                                            {num.toString()}
-                                        </button>
-                                    </>
-                                ))}
-                            </div>
-                            {/*
-                            //const range = slider.max - slider.min
-                            //const progress = ((slider.value - slider.min) / range) * 100
-                            <div key={slider.id} className="slider-wrapper" style={{ '--progress': `${progress}%` } as React.CSSProperties}>
-                                <div className="slider-track-zone">
-
-                                    <div className="slider-progress-fill" />
-
-                                    <div className="slider-inner-text">
-                                        <span className="slider-text-content">
-                                            {slider?.text || "Загрузка..."}
-                                        </span>
-
-                                        <span className="slider-text-content">
-                                            {slider?.value}
-                                        </span>
-                                    </div>
-
-                                    <div className="slider-custom-thumb" style={{ left: `calc(${progress}% - 1px)` }} />
-
-                                    <input
-                                        className="input-slider"
-                                        type="range"
-                                        min={slider.min}
-                                        max={slider.max}
-                                        value={slider.value}
-                                        onChange={(e: ChangeEvent<HTMLInputElement>) => handleSliderScroll(parseInt(e.target.value), slider)}
-                                        onWheel={handleWheel} />
-                                </div>
-                            </div>
-                            */}
-                        </div>
-                        )
-                        )}
+                <div className={"ts-balance" + (remaining === 0 ? " ts-ready" : remaining < 0 ? " ts-over" : "")}>
+                    <span role="status">{balance}</span>
+                    <div id="ts-tokens" aria-hidden="true">
+                        {Array.from({ length: budget }, (_, i) =>
+                            <span key={i} className={i < budget - remaining ? "ts-used" : undefined} />)}
                     </div>
-
-                    <div className="test-card-options">
-                        <Button label={"Назад"} variant="secondary" icon={<Icon name="arrow-left" />} disabled={currentGroupNumber === 0} onClick={() => { nextPage(-1) }} />
-
-                        {currentGroupNumber === 6 ? (
-                            <Button label={"Завершить"}
-                                icon={<Icon name="double-check" />} onClick={nextPageHandler}
-                                style={{ backgroundColor: `var(${currentTotal > maxValue ? "--error-color-500" : currentTotal === maxValue ? "--scfly-color-500" : "--accent-color-500"})` }} />
-                        ) : (
-                            <Button label={"Далее"}
-                                style={{ backgroundColor: `var(${currentTotal > maxValue ? "--error-color-500" : currentTotal === maxValue ? "--scfly-color-500" : "--accent-color-500"})` }}
-                                icon={<Icon name="arrow-right" />}
-                                onClick={nextPageHandler} />
-                        )}
-                    </div>
-
-                    {/* TODO: Вместо 7 здесь надо подсасывать кол-во вопросов */}
-                    <TestProgressBar currentTaskNumber={currentGroupNumber} total={7} />
-
-                    <Toaster />
-                </div >
+                </div>
             </div>
-        </div>
+            <ol id="ts-choices" aria-labelledby="ts-question">
+                {group.map(item => {
+                    const label = "ts-statement-" + item.id
+                    return (
+                        <li key={item.id} className={"ts-statement" + (item.value > 0 ? " ts-allocated" : "")}>
+                            <span id={label} className="ts-statement-text">{item.text}</span>
+                            <div className="ts-stepper">
+                                <ActionButton aria-label="Убрать балл" aria-describedby={label} tabIndex={-1}
+                                    disabled={item.value === item.min} onClick={() => change(item, item.value - 1)}>
+                                    <span aria-hidden="true">−</span>
+                                </ActionButton>
+                                <span className="ts-points" role="spinbutton" tabIndex={0}
+                                    aria-labelledby={label} aria-describedby="ts-keys"
+                                    aria-valuemin={item.min} aria-valuemax={item.max} aria-valuenow={item.value}
+                                    onKeyDown={event => onKey(event, item)}>{item.value}</span>
+                                <ActionButton iconOnly icon="plus" aria-label="Добавить балл" aria-describedby={label}
+                                    tabIndex={-1} disabled={item.value === item.max} onClick={() => change(item, item.value + 1)} />
+                            </div>
+                        </li>
+                    )
+                })}
+            </ol>
+            <span className="sr-only" id="ts-keys">Меняй баллы стрелками или цифрами. Home обнуляет ответ, End отдаёт ему остаток.</span>
+        </TestSession>
     )
 }

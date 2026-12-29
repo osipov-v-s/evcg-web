@@ -17,6 +17,7 @@ export const CareerAnchorsResult = () => {
         testType: "Career-Anchors",
         extractInputData: (state) => state?.careerAnchorsTasks,
         calculateResult: (tasks, time) => calculateOrientationScores(tasks, time),
+        // Сортируем уже рассчитанные средние. Самое выраженное направление идёт первым.
         transformResponse: (response) => ({
             ...response,
             psychParams: sortByParam(response.psychParams)

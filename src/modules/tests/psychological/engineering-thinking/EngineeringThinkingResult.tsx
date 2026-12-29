@@ -1,3 +1,4 @@
+import type { Task } from "../../components/SingleChoiceQuestion/SingleChoiceQuestion"
 import { useAuth } from "../../../../app/providers/AuthProvider"
 import { pupilApi } from "../../../pupils/api/pupilApi"
 import { useTestResult } from "../../results/useTestResult"
@@ -16,7 +17,7 @@ export const EngineeringThinkingResult = () => {
     const {result, loading} = useTestResult({
         testType: "Engineering-Thinking",
         extractInputData: (state) => state?.tasks,
-        calculateResult: (tasks, time) => ({
+        calculateResult: (tasks: Task[], time) => ({
             completionTimeSeconds: time || 0,
             testTypeName: "Engineering-Thinking",
             psychParams: [{
@@ -25,7 +26,8 @@ export const EngineeringThinkingResult = () => {
             }]
         })
     })
-    // Fetch pupil data and calculate level when result is ready
+    // Сохраняем число верных ответов. Для пояснения подбираем диапазон баллов по полу из профиля.
+    // В levels.json обе таблицы помечены «18+», возраст в этом поиске не учитывается.
     useEffect(() => {
         const getEngineerLevel = async () => {
             if (!result) return

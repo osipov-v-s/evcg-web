@@ -13,10 +13,12 @@ import professionalOrientationSheynImage from "../../../assets/images/tests/cata
 
 export type Stage = 0 | 1 | 2
 
+// label виден пользователю. По name каталог находит последний результат, а по id главная сопоставляет карточки.
 export interface TestItem {
     id: string
     author?: string
     label: string
+    // Время на карточке дано в минутах. Лимит попытки задаётся отдельно в initialSeconds.
     time: number
     questionscount: number
     icon: IconName
@@ -30,6 +32,7 @@ export interface TestItem {
     pathResults: string
     isAvailable?: boolean
     name: string
+    // Только у VR. Число полностью пройденных этапов по этой профессии.
     stage?: Stage
 }
 
@@ -136,7 +139,7 @@ export const testsList: TestItem[] = [
         description: "В результате ты увидишь, какие области тебе особенно интересны и с какими из них стоит познакомиться поближе.",
         instruction: "Оцени, насколько тебе интересно каждое занятие. Если ты ещё его не пробовал, подумай, хочется ли тебе узнать о нём больше.",
         time: 15,
-        questionscount: 50,
+        questionscount: 175,
         icon: "map",
         image: professionalOrientationGlomshtokImage,
         path: "/tests/interests-map/intro",

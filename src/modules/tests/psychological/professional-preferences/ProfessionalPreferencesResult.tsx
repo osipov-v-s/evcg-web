@@ -16,6 +16,7 @@ export const ProfessionalPreferencesResult = () => {
     const { result, loading } = useTestResult({
         testType: "Professional-Preferences",
         extractInputData: (state) => state?.professionalPreferencesTask,
+        // Баллы группируются по interpretation выбранного продолжения фразы. По тому же справочнику подписываем результат.
         calculateResult: (tasks, time) =>
             calculatePreferenceScores(tasks as PreferenceQuestion[], time),
         transformResponse: (response) => ({

@@ -1,14 +1,14 @@
 import { useState } from "react"
-import toast, { Toaster } from "react-hot-toast"
-import { Button } from "../../../../shared/ui/Button/Button"
-import { TestProgressBar } from "../TestProgressBar/TestProgressBar"
 import { Icon } from "../../../../shared/ui/Icon/Icon"
+import { TestSession } from "../../engine/TestSession"
+import type { BaseTestComponentProps } from "../../engine/baseTest"
+import "./MultipleChoiceQuestion.css"
 
 export interface MultipleOption {
     id: number
     text: string
-    correct?: boolean // Флаг правильности ответа (для подсчета результатов)
-    isChecked?: boolean // Флаг выбора пользователем в UI
+    correct?: boolean
+    isChecked?: boolean
 }
 
 export interface MultipleTask {
@@ -21,168 +21,58 @@ export interface MultipleTask {
     userAnswers?: number[]
 }
 
-interface MultipleOptionPickerProps {
-    tasks: MultipleTask[]
-    setTasks: (tasks: MultipleTask[]) => void
-    navigateToResults: () => void
-    description?: string
-    timerString?: string
-    hideSkipButton?: boolean
-    checkRequired?: number
-}
+export function MultipleChoiceQuestion({
+    tasks, setTasks, navigateToResults, timerString, countdown,
+    edition, profession, description, checkRequired = 2,
+}: BaseTestComponentProps<MultipleTask>) {
+    const [index, setIndex] = useState(0)
+    const task = tasks[index]
+    const count = task.options.filter(option => option.isChecked).length
+    const ready = count === checkRequired
+    const last = index === tasks.length - 1
 
-export const MultipleChoiceQuestion = ({
-    tasks,
-    setTasks,
-    navigateToResults,
-    description,
-    timerString,
-    hideSkipButton = false,
-    checkRequired = 2
-}: MultipleOptionPickerProps) => {
-    const [currentTaskNumber, setCurrentTaskNumber] = useState<number>(0)
-
-    const currentTask = tasks[currentTaskNumber]
-
-    // Считаем выбранные варианты
-    const selectedOptions = currentTask?.options.filter(op => op.isChecked) || []
-    const selectedCount = selectedOptions.length
-    const isAnswerValid = selectedCount === checkRequired
-
-    const handleOptionToggle = (optionId: number) => {
-        if (!currentTask) return
-
-        const targetOption = currentTask.options.find(op => op.id === optionId)
-        if (!targetOption) return
-
-        // Блокируем выбор нового варианта, если уже выбран максимум
-        if (!targetOption.isChecked && selectedCount >= checkRequired) {
-            toast.error(`Вы можете выбрать не более ${checkRequired} вариантов`)
-            return
-        }
-
-        // Обновляем состояние isChecked для опций
-        const updatedOptions = currentTask.options.map(op =>
-            op.id === optionId ? { ...op, isChecked: !op.isChecked } : op
-        )
-
-        const selectedIds = updatedOptions.filter(op => op.isChecked).map(op => op.id)
-
-        const updatedTask: MultipleTask = {
-            ...currentTask,
-            options: updatedOptions,
-            userAnswers: selectedIds,
-            userAnswer: selectedIds
-        }
-
-        const updatedTasks = tasks.map((task, idx) =>
-            idx === currentTaskNumber ? updatedTask : task
-        )
-
-        setTasks(updatedTasks)
+    function toggle(target: MultipleOption) {
+        // После двух отметок разрешаем снять одну из них, чтобы ученик мог поменять ответ.
+        if (!target.isChecked && count >= checkRequired) return
+        const options = task.options.map(option => option.id === target.id
+            ? { ...option, isChecked: !option.isChecked } : option)
+        // Для расчёта знаний нужны id отмеченных вариантов. Берём их из нового списка, включая только что изменённый флажок.
+        const selected = options.filter(option => option.isChecked).map(option => option.id)
+        setTasks(tasks.map((item, i) => i === index
+            ? { ...task, options, userAnswer: selected, userAnswers: selected } : item))
     }
-
-    const changeTask = (step: number) => {
-        const newNumber = currentTaskNumber + step
-
-        if (newNumber < 0 || newNumber >= tasks.length) {
-            toast("Дальше некуда идти")
-            return
-        }
-
-        setCurrentTaskNumber(newNumber)
-    }
-
-    if (!currentTask) return null
 
     return (
-        <div className="test-layout">
-            <div className="test-wrapper">
-                <div className="test-card-info">
-                    <div className="test-card-count">
-                        <div className="test-card-questions">
-                            Вопрос {currentTaskNumber + 1} из {tasks.length}
-                        </div>
-
-                        {timerString && (
-                            <div className="test-card-timer">
-                                {timerString}
-                            </div>
-                        )}
-                    </div>
-
-                    <div className="test-card-description">
-                        <span>Как отвечать: </span>
-                        {description || `Выберите ${checkRequired} правильных варианта ответа.`}
-                    </div>
-                </div>
-
-                <div className="test-card multiple-options-picker">
-                    {currentTask.text && (
-                        <div className="test-card-text">
-                            {currentTask.text}
-                        </div>
-                    )}
-
-                    <div className="test-card-image-text-wrapper">
-                        {currentTask.imageUrl && (
-                            <div className="test-card-img">
-                                <img src={currentTask.imageUrl} alt="" />
-                            </div>
-                        )}
-
-                        <div className="test-card-list column">
-                            {currentTask.options.map(option => (
-                                <div
-                                    key={option.id}
-                                    onClick={() => handleOptionToggle(option.id)}
-                                    className={`test-card-selectable checkbox ${option.isChecked ? "active" : ""}`}
-                                >
-                                    <span>{option.text}</span>
-                                    <input
-                                        type="checkbox"
-                                        checked={!!option.isChecked}
-                                        readOnly
-                                        className="mr-2 pointer-events-none"
-                                    />
-
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    <div className="test-card-options">
-                        <Button
-                            label="Назад"
-                            variant="secondary"
-                            icon={<Icon name="arrow-left" />}
-                            disabled={currentTaskNumber === 0}
-                            onClick={() => changeTask(-1)}
-                        />
-
-                        {currentTaskNumber < tasks.length - 1 ? (
-                            !hideSkipButton && (
-                                <Button
-                                    label="Далее"
-                                    icon={<Icon name="arrow-right" />}
-                                    disabled={!isAnswerValid}
-                                    onClick={() => changeTask(1)}
-                                />
-                            )
-                        ) : (
-                            <Button
-                                label="Завершить"
-                                icon={<Icon name="double-check" />}
-                                disabled={!isAnswerValid}
-                                onClick={navigateToResults}
-                            />
-                        )}
-                    </div>
-
-                    <TestProgressBar currentTaskNumber={currentTaskNumber} total={tasks.length} />
-                    <Toaster />
+        <TestSession layout="knowledge" index={index} profession={profession} edition={edition}
+            countdown={countdown} timerString={timerString} description={description}
+            answered={tasks.map(item => item.userAnswers?.length === checkRequired)}
+            dirty={!!profession || tasks.some(item => item.userAnswers?.length)}
+            back={index > 0 ? () => setIndex(index - 1) : undefined}
+            next={{
+                label: last ? "Завершить" : "Дальше", disabled: !ready,
+                run: () => last ? navigateToResults() : setIndex(index + 1)
+            }}>
+            <div id="ts-prompt">
+                <h2 id="ts-question" tabIndex={-1}>{task.text}</h2>
+                <div className={"ts-balance" + (ready ? " ts-ready" : "")}>
+                    <span id="ts-selection" role="status">Выбрано {count} из {checkRequired}</span>
                 </div>
             </div>
-        </div>
+            <div id="ts-choices" role="group" aria-labelledby="ts-question" aria-describedby="ts-limit">
+                {task.options.map((option, i) => {
+                    const key = String((i + 1) % 10)
+                    return (
+                        <label key={option.id} className={"ts-statement" + (option.isChecked ? " ts-allocated" : "")}>
+                            <input type="checkbox" checked={!!option.isChecked} disabled={ready && !option.isChecked}
+                                aria-keyshortcuts={key} onChange={() => toggle(option)} />
+                            <span className="ts-mark" aria-hidden="true"><Icon name="check" /></span>
+                            <span className="ts-statement-text">{option.text}</span>
+                            <kbd aria-hidden="true">{key}</kbd>
+                        </label>
+                    )
+                })}
+            </div>
+            <span className="sr-only" id="ts-limit">Выбери {checkRequired} варианта. Чтобы заменить ответ, сначала сними отметку.</span>
+        </TestSession>
     )
 }

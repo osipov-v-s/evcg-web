@@ -15,7 +15,7 @@ export const GroupRolesResult = () => {
     const location = useLocation()
     const isViewMode = location.state?.isViewMode || false
     
-    // ✅ Use the hook for ALL result handling
+    // Время относится ко всему тесту, а функция расчёта получает только семь групп с баллами.
     const { result, loading } = useTestResult({
         testType: "Group-Roles",
         extractInputData: (state) => state?.groupQuestionsResult,
@@ -23,24 +23,22 @@ export const GroupRolesResult = () => {
             ...calculateGroupRolesParams(groupQuestionsResult),
             completionTimeSeconds: time || 0
         }),
-        // ✅ Transform response - sort params by value
         transformResponse: (response) => ({
             ...response,
             psychParams: sortByParam(response.psychParams)
         })
     })
 
-    // Helper function for readable names
+    // Для подписи восстанавливаем русское название по серверному ключу роли.
     const getReadableParamName = (paramName: string, paramsMap: Record<string, groupRolesDataRoleEn>) => {
         return Object.keys(paramsMap).find(key => paramsMap[key] === paramName)
     }
 
-    // ✅ Single loading state
     if (loading || !result) return <StatusMessage />
 
     return (
         <TestResultLayout title="Роли в команде. Ваши результаты:">
-            {/* Dominant Roles Card */}
+            {/* При равном максимуме показываем все ведущие роли. */}
             <ResultCard title="Доминантные роли" highlight={true}>
                 {calculateGroupRolesDominantRoles(result).map((param, index) => (
                     <p key={index}>
@@ -50,7 +48,7 @@ export const GroupRolesResult = () => {
                 ))}
             </ResultCard>
 
-            {/* All Results Card */}
+            {/* Полный список включает и роли с нулевым баллом. */}
             <ResultCard title="Все результаты">
                 {result.psychParams.map((param, index) => (
                     <p key={index}>
@@ -60,7 +58,6 @@ export const GroupRolesResult = () => {
                 ))}
             </ResultCard>
 
-            {/* ✅ Metadata - automatically handles conditional display */}
             <ResultMetadata 
                 createdAt={result.createdAt}
                 completionTimeSeconds={result.completionTimeSeconds}

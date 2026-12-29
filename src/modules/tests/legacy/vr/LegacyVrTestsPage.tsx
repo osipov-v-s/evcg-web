@@ -13,6 +13,7 @@ import { StatusMessage } from "../../../../shared/ui/StatusMessage/StatusMessage
 
 export type Status = "not started" | "first stage" | "second stage"
 
+// Прежний отдельный список профессий. Теперь вкладкой VR управляет pages/TestCatalogPage.tsx.
 export const LegacyVrTestsPage = () => {
     const [professions, setProfessions] = useState<ProfessionWithStatus[]>([]);
     const [professionsOriginal, setProfessionsOriginal] = useState<ProfessionWithStatus[]>([]);

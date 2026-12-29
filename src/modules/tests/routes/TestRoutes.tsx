@@ -2,6 +2,7 @@ import { Route } from "react-router-dom"
 import { TestIntroPage } from "../pages/TestIntroPage"
 import { TEST_CONFIGS } from "../config/testConfigs"
 
+// Здесь собраны психологические методики. Ветка VR с параметром professionId объявлена отдельно в App.tsx.
 export const TestRoutes = () => (<>
     {TEST_CONFIGS.map((config) => (
         <Route key={config.id} path={`${config.path}`}>

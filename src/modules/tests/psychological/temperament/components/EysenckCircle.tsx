@@ -10,6 +10,7 @@ export const EysenckCircle: FC<EysenckCircleProps> = ({ extraversion, neuroticis
     const center = size / 2
     const padding = 50
     const scale = (center - padding) / 12
+    // Точка (12, 12) лежит в центре. В SVG ось Y направлена вниз, поэтому рост нейротизма уменьшает координату Y.
     const dotX = center + (extraversion - 12) * scale
     const dotY = center - (neuroticism - 12) * scale
 

@@ -17,7 +17,7 @@ export const calculateResults = (testData: ProfessionalOrientationTask[]): TestR
     testData.forEach(task => {
         const pickedOption = task.options.find(op => op.isPicked === true)
         if (!pickedOption) return
-        //use type to param mapping to get param
+        // Короткий код занятия переводим в имя одного из пяти показателей результата.
         result.psychParams.forEach(option => {
             if (option.name === professionalOrientationTypeParam[pickedOption?.type])
                 option.param += 1

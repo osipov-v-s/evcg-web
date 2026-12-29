@@ -47,6 +47,7 @@ export const PersonalityTypeResult = () => {
     }, [])
 
 
+    // Каждый выбор добавляет балл типу выбранной профессии. Код типа служит ключом для описания из profHollandTypes.json.
     const calculateResults = (answers: PersonalityTypeTask[]) => {
         const stats = answers.reduce<Record<string, number>>((acc, question) => {
             const selectedOption = question.options.find(opt => opt.id === question.userAnswer)
@@ -57,7 +58,7 @@ export const PersonalityTypeResult = () => {
         }, {})
         const resultsArray = Object.entries(stats).map(([name, param]) => ({ name, param }))
         return {
-            testTypeName: "Professional-Orientation-Holland",
+            testTypeName: "Professional-Orientation-Holland" as const,
             psychParams: resultsArray
         }
     }

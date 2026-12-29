@@ -24,6 +24,7 @@ const statusColors: Record<VRTestStatus, string> = {
     'completed': 'var(--scfly-color-400)'
 };
 
+// Карточка прежнего каталога /vr-tests. В /tests обе вкладки используют catalog/TestCard.
 export const LegacyVrTestCard = ({ item, onStart, onReset }: LegacyVrTestCardProps) => {
     const navigate = useNavigate()
     const status = item.status

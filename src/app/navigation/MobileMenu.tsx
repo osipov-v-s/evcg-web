@@ -1,7 +1,8 @@
+import { ConfirmLeaveContext } from "../layouts/ActiveTest"
 import * as Dialog from "@radix-ui/react-dialog"
 import { useLocation, useNavigate } from "react-router-dom"
 import { useAuth } from "../providers/AuthProvider"
-import { FC, useCallback, useMemo, useState } from "react"
+import { FC, useCallback, useContext, useMemo, useState } from "react"
 import { logoutButton, menuButtons, MenuItemProps } from "./menuItems"
 import { useMenuAccess } from "./menuStore"
 import { Icon } from "../../shared/ui/Icon/Icon"
@@ -96,6 +97,7 @@ const BurgerMenuItem: FC<ItemProps> = ({
 
 export const MobileMenu = () => {
     const navigate = useNavigate()
+    const confirmLeave = useContext(ConfirmLeaveContext)
     const { pathname, search } = useLocation()
     const { logout, checkRole } = useAuth()
     const canOpen = useMenuAccess()
@@ -115,10 +117,12 @@ export const MobileMenu = () => {
     }, [pathname, search])
 
     const handleAction = useCallback((item: MenuItemProps) => {
-        if (item.isLogout) logout?.()
-        navigate(item.path)
+        confirmLeave(() => {
+            if (item.isLogout) logout?.()
+            navigate(item.path)
+        })
         setIsMenuOpen(false)
-    }, [logout, navigate])
+    }, [confirmLeave, logout, navigate])
 
     const { regularItems, logoutItem } = useMemo(() => {
         const filtered = [...menuButtons, logoutButton]

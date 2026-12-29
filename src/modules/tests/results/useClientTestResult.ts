@@ -9,6 +9,7 @@ interface UseClientTestResultOptions<TInput> {
     transformResponse?: (response: TestResultResponse) => TestResultResponse
 }
 
+// Вариант для локального расчёта без сохранения. Готовые данные psychTest имеют приоритет перед ответами.
 export const useClientTestResult = <TInput>({
     calculateResult,
     extractInputData,

@@ -23,13 +23,13 @@ const MAX_LENGTH = 100
 const MAX_TEST_SCORE = 12
 
 export interface ChainedResults {
-  testFirstStep: { tasks: any[]; completionTimeSeconds: number };
-  testSecondStep: { tasks: any[]; completionTimeSeconds: number };
+    testFirstStep: { tasks: any[]; completionTimeSeconds: number };
+    testSecondStep: { tasks: any[]; completionTimeSeconds: number };
 }
 
 export const VrTestResultPage = () => {
     const { professionId } = useParams<{ professionId: string }>();
-    const {getToken} = useAuth()
+    const { getToken } = useAuth()
     const location = useLocation();
     const navigate = useNavigate();
 
@@ -39,17 +39,16 @@ export const VrTestResultPage = () => {
     const chained = (location.state?.chainedResults ??
         null) as ChainedResults | null;
 
-    // Placeholder for saving — enable when format is decided
+    // Только после прохождения в состоянии маршрута есть ответы обеих частей.
     useEffect(() => {
-        //if there is no chained or no professionId then return
-        if (!chained || !professionId ) return;
+        if (!chained || !professionId) return;
         const saveTests = async () => {
             try {
                 const results = calcResults(chained, Number(professionId))
-                //Send tests data to the server
+                // Мотивация и знания сохраняются отдельными запросами. Один из них может завершиться раньше другого.
                 await Promise.all(results.map(result => vrTestApi.createTest(getToken(), result)))
                 setVrTestsResults(results)
-            } catch(err) {
+            } catch (err) {
                 console.log(err)
             }
         }
@@ -57,18 +56,18 @@ export const VrTestResultPage = () => {
 
     }, [chained, professionId]);
     useEffect(() => {
-        //if there is a chained (results from tests) or no professionId then return
+        // При открытии из каталога читаем историю профессии без повторной отправки ответов.
         if (chained || !professionId) return
         const loadResults = async () => {
             try {
                 const results = await vrTestApi.getMyTestsByProfessionId(getToken(), professionId)
                 setVrTestsResults(results)
-            } catch(err) {
+            } catch (err) {
                 console.log(err)
             }
         }
         loadResults()
-    },[])
+    }, [])
 
     if (!professionId) {
         return (<div>
@@ -78,25 +77,26 @@ export const VrTestResultPage = () => {
 
     if (!chained && !vrTestsResults) {
         return (
-        <div className="result-wrapper">
-            <StatusMessage
-                variant="empty"
-                title="Результатов нет"
-                message="Сначала пройдите VR-тест."
-            />
-            <Button
-                label="Назад к тестам"
-                icon={<Icon name="arrow-left" />}
-                onClick={() => navigate("/tests")}
-            />
-        </div>
+            <div className="result-wrapper">
+                <StatusMessage
+                    variant="empty"
+                    title="Результатов нет"
+                    message="Сначала пройдите VR-тест."
+                />
+                <Button
+                    label="Назад к тестам"
+                    icon={<Icon name="arrow-left" />}
+                    onClick={() => navigate("/tests")}
+                />
+            </div>
         );
     }
+    // Удаляются результаты по профессии, включая оба этапа, если они уже пройдены.
     const resetTestResult = async (professionId: number | string) => {
         try {
             await vrTestApi.resetTests(getToken(), professionId)
             navigate("/tests?view=vr")
-        } catch(err) {
+        } catch (err) {
             console.log(err)
         }
     }
@@ -105,7 +105,7 @@ export const VrTestResultPage = () => {
         else if (score >= 5) return "orange"
         else return "red"
     }
-    
+
     const sessions = toSession(vrTestsResults ?? [])
     return (
         <div className="result-wrapper">
@@ -114,7 +114,7 @@ export const VrTestResultPage = () => {
                     <Icon name="trash" color="red" />
                 </button>
             </div>
-            
+
             {sessions.map((session) => (
                 <section className="session" key={session[0]?.id}>
                     <div className="session__grid">
@@ -122,7 +122,7 @@ export const VrTestResultPage = () => {
                             <ResultCard
                                 key={result.id}
                                 title={TYPE_LABELS[result.typeName] ?? result.typeName}>
-                                <p className="result-score" style={{color: `${renderScoreColor(result.score || 0)}`}}>
+                                <p className="result-score" style={{ color: `${renderScoreColor(result.score || 0)}` }}>
                                     Результат: {result.score} {TYPE_LABELS[result.typeName] === "Знания" ? `/ ${MAX_TEST_SCORE}` : ""}
                                 </p>
 
@@ -149,7 +149,7 @@ export const VrTestResultPage = () => {
                     </div>
                 </section>
             ))}
-            <Button label="Назад" onClick={() => navigate('/tests?view=vr')}/>
+            <Button label="Назад" onClick={() => navigate('/tests?view=vr')} />
         </div>
     )
 };

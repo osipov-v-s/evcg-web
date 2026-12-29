@@ -1,7 +1,7 @@
-import { PsychParam, TestResultRequest, TestResultResponse } from "../../../../shared/types/test.types"
+import { PsychParam, TestResultResponse } from "../../../../shared/types/test.types"
 import { GroupRolesQuestion, groupRolesDataRoleMapping } from "./data/questions"
 
-export const calculateGroupRolesParams = (groupQuestionsResult: GroupRolesQuestion[][]): TestResultRequest => {
+export const calculateGroupRolesParams = (groupQuestionsResult: GroupRolesQuestion[][]): TestResultResponse => {
     const rolesOccurs = {
         company_worker: 0,
         chairman: 0,
@@ -13,7 +13,7 @@ export const calculateGroupRolesParams = (groupQuestionsResult: GroupRolesQuesti
         completer_finisher: 0
     }
 
-    //Берем значение из маппинга (загоняем ру -> анг, затем получаем нужное совпадение)
+    // Одна и та же роль встречается на разных позициях. Складываем баллы по ключу роли во всех семи группах.
     groupQuestionsResult.forEach(questions => {
         questions.forEach(question => {
             if (question.value > 0)
@@ -21,7 +21,7 @@ export const calculateGroupRolesParams = (groupQuestionsResult: GroupRolesQuesti
         })
     })
 
-    const testResultRequest: TestResultRequest = {
+    const testResultRequest: TestResultResponse = {
         completionTimeSeconds: 0,
         testTypeName: "Group-Roles",
         psychParams: Object.entries(rolesOccurs).map(([name, param]) => ({ name, param }))
@@ -32,5 +32,6 @@ export const calculateGroupRolesParams = (groupQuestionsResult: GroupRolesQuesti
 export const calculateGroupRolesDominantRoles = (results: TestResultResponse): PsychParam[] => {
     const maxParam = Math.max(...results.psychParams.map(param => param.param))
 
+    // При равенстве баллов у ученика может оказаться несколько ведущих ролей.
     return results.psychParams.filter(param => param.param === maxParam)
 }

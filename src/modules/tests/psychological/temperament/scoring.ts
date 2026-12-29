@@ -39,6 +39,7 @@ export const calculateTemperament = (test: TestResultResponse): TemperamentType 
 
     let result
 
+    // Сначала проверяем достоверность. При превышении порога тип по двум остальным шкалам не присваиваем.
     if (sincerity > 4) {
         return temperamentTypes.unreliable as TemperamentType
     }

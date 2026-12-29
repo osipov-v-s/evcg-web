@@ -71,5 +71,8 @@
     .result-wrapper {
         padding: 0 12px 24px;
     }
-    .session__grid { flex-direction: column; }
+
+    .session__grid {
+        flex-direction: column;
+    }
 }

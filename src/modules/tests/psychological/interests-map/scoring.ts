@@ -7,6 +7,7 @@ export interface InterestQuestion {
     userAnswer?: number
 }
 
+// Число в userAnswer — идентификатор варианта. Первому соответствует +2, нейтральному третьему — 0.
 const SCORE_MAP: Record<number, number> = {
     1: 2,
     2: 1,

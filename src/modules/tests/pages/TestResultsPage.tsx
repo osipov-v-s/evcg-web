@@ -10,7 +10,7 @@ import { StatusMessage } from "../../../shared/ui/StatusMessage/StatusMessage";
 import { PageHeader } from "../../../shared/ui/PageHeader/PageHeader";
 
 export const TestResultsPage: FC = () => {
-	//const [psychTest, setPsychTest] = useState<TestResultResponse | null>(null)
+	// Сервер отдаёт по одной последней работе на методику. Порядок карточек задаёт каталог.
 	const { getToken } = useAuth()
 	const navigate = useNavigate()
 	const [completedTests, setCompletedTests] = useState<TestItem[]>([])
@@ -40,6 +40,7 @@ export const TestResultsPage: FC = () => {
 				toast.error(`Путь к тесту ${selectedTest.name} не найден`)
 				return
 			}
+			// Для просмотра нужны оба поля. По ним страница результата узнаёт уже сохранённую попытку.
 			navigate(selectedTest.pathResults, {
 				state: {
 					isViewMode: true,

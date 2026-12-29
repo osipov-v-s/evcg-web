@@ -37,6 +37,8 @@ export interface TestConfig {
     descriptionPath: string
 }
 
+// Из каждой записи TestRoutes создаёт маршруты задания, инструкции и результата.
+// Поле path хранит только часть адреса после /tests/.
 export const TEST_CONFIGS: TestConfig[] = [
     {
         id: "temperament",

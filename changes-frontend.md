@@ -57,10 +57,15 @@
 
 ### Общие элементы и стили
 
-- [TestLayout](src/modules/tests/engine/TestLayout.tsx) выводит `Outlet` и подключает [TestLayout.css](src/modules/tests/engine/TestLayout.css). Инструкции — [TestIntroPage.css](src/modules/tests/pages/TestIntroPage.css). В [components](src/modules/tests/components/) находятся варианты ответа, `ConstantSumSlider`, `TestFormSelector` и `TestProgressBar` для заданий.
-- В [engine](src/modules/tests/engine/) — `createStandardTest`, `createFormSelectionTest`, `createChainedTest` и [useTestTimer.ts](src/modules/tests/engine/useTestTimer.ts). Список работ — [TestResultsPage.css](src/modules/tests/pages/TestResultsPage.css). Шаблон разбора, карточки и стили — [results](src/modules/tests/results/).
+- [TestLayout](src/modules/tests/engine/TestLayout.tsx) выводит `Outlet`. Только во время прохождения [ActiveTest](src/app/layouts/ActiveTest.tsx) переключает раскладку [MainLayout](src/app/layouts/MainLayout.tsx) и запрашивает подтверждение выхода через меню или логотип, если есть ответы.
+- [TestRunner](src/modules/tests/engine/TestRunner.tsx) загружает задания, даёт повторить загрузку при ошибке, хранит ответы и передаёт их при завершении. [Таймер](src/modules/tests/engine/useTestTimer.ts) запускается после загрузки. У «Инженерного мышления» 25 минут, у «Интеллектуального потенциала» 12. По истечении времени на страницу результатов передаются уже принятые ответы.
+- [TestSession](src/modules/tests/engine/TestSession.tsx) отвечает за прогресс, [текстовые подсказки](src/modules/tests/engine/instructions.ts), клавиши с цифрами и навигацию. [useQuestionFit](src/modules/tests/engine/useQuestionFit.ts) подбирает отступы и размер текста с учётом шапки и меню при смене задания, загрузке шрифта, рисунка и изменении окна. [Общие стили](src/modules/tests/engine/TestLayout.css) и [сетка для 8–10 вариантов](src/modules/tests/engine/QuestionGrid.css).
+- В [components](src/modules/tests/components/) находятся `YesNoQuestion`, `SingleChoiceQuestion`, `ConstantSumSlider` и `MultipleChoiceQuestion`. После последнего ответа «Да» или «Нет» сразу открывается результат. В заданиях с одним вариантом последний выбор можно изменить до завершения. [Возврат к пропускам](src/modules/tests/components/SingleChoiceQuestion/choiceNavigation.ts) доступен в профориентации, типе личности, инженерном мышлении и интеллектуальном потенциале. [Рисунки](src/assets/images/tests/) открываются в [увеличенном виде](src/modules/tests/components/SingleChoiceQuestion/Diagram.tsx).
+- «Групповые роли» сохраняют черновики семи групп по восемь утверждений в рамках попытки. Баллы меняются кнопками, стрелками и цифрами. Каждому утверждению можно дать от 0 до 10 независимо от остальных. Сумма должна равняться 10 для «Дальше» и «Завершить».
 
 ### Как сохраняется работа
+
+[createStandardTest](src/modules/tests/engine/createStandardTest.tsx) передаёт ответы по ключу `stateKey` и время `completionTimeSeconds` в состояние маршрута результата. [createFormSelectionTest](src/modules/tests/engine/createFormSelectionTest.tsx) учитывает `testFormId` из диалога запуска, при прямом входе показывает выбор формы и передаёт её идентификатор вместе с ответами.
 
 [useTestResult.ts](src/modules/tests/results/useTestResult.ts) получает ответы и время из состояния маршрута, запускает расчёт и `testApi.createTest`. [TemperamentResult](src/modules/tests/psychological/temperament/TemperamentResult.tsx) и [IntellectualPotentialResult](src/modules/tests/psychological/intellectual-potential/IntellectualPotentialResult.tsx) сохраняют самостоятельно. Для повторного просмотра передавать `isViewMode: true` и `psychTest`, чтобы не создавать попытку.
 
@@ -70,7 +75,7 @@
 
 Ветка `/tests/vr/:professionId` включает [VrTestIntroPage](src/modules/tests/vr/VrTestIntroPage.tsx), [VrTestPage](src/modules/tests/vr/VrTestPage.tsx) и [VrTestResultPage](src/modules/tests/vr/VrTestResultPage.tsx). Каталог и прохождение используют [getVrStage.ts](src/modules/tests/vr/getVrStage.ts). Пара `motivation` и `knowledge` по профессии даёт один этап, максимум два. После первого этапа доступен «Итог до VR». После второго появляется «Сравнить» и фильтр может скрыть профессию.
 
-[createVrTest.ts](src/modules/tests/vr/createVrTest.ts) объединяет вопросы из `before.json` или `after.json`. При ошибке загрузки результатов доступен повтор. Без `chainedResults` открывается сохранённая работа. Формулы — [vr/scoring.ts](src/modules/tests/vr/scoring.ts), оформление — [VrTestResultPage.css](src/modules/tests/vr/VrTestResultPage.css).
+[createVrTest.ts](src/modules/tests/vr/createVrTest.ts) подключает шесть вопросов об отношении к профессии из `generic_questions.json` и шесть заданий на знания из `before.json` или `after.json`. Во второй части (`?step=1`) нужно отметить два из десяти вариантов. [createChainedTest](src/modules/tests/engine/createChainedTest.tsx) передаёт обе части с отдельным временем в `chainedResults.testFirstStep` и `chainedResults.testSecondStep`. Прямая ссылка на вторую часть без ответов первой возвращает к началу. При ошибке загрузки результатов доступен повтор. Без `chainedResults` открывается сохранённая работа. Формулы — [vr/scoring.ts](src/modules/tests/vr/scoring.ts), оформление — [VrTestResultPage.css](src/modules/tests/vr/VrTestResultPage.css).
 
 ## Профиль ученика
 
@@ -109,7 +114,7 @@
 
 ### Диалоговые окна
 
-[Modal](src/shared/ui/Modal/Modal.tsx) на Radix Dialog принимает `trigger` или `open` с `onOpenChange`, `title`, `icon`, `description` и `initialFocusRef`. `busy` блокирует закрытие крестиком, Escape и кликом по подложке. Внутренние кнопки блокировать отдельно. Для закрытия по ссылке — `ModalClose asChild`. В [Modal.css](src/shared/ui/Modal/Modal.css) — `pv-modal-form`, `pv-modal-fields`, `pv-modal-actions` и `--dialog-overlay`.
+[Modal](src/shared/ui/Modal/Modal.tsx) на Radix Dialog принимает `trigger` или `open` с `onOpenChange`, `title`, необязательные `icon`, `description`, `className` и `initialFocusRef`. `busy` блокирует закрытие крестиком, Escape и кликом по подложке. Внутренние кнопки блокировать отдельно. Для закрытия по ссылке — `ModalClose asChild`. В [Modal.css](src/shared/ui/Modal/Modal.css) — `pv-modal-form`, `pv-modal-fields`, `pv-modal-actions` и `--dialog-overlay`.
 
 [ConfirmDialog](src/shared/ui/ConfirmDialog/ConfirmDialog.tsx) ставит фокус на кнопку отмены. В [SchoolsPage](src/modules/admin/pages/SchoolsPage.tsx) список кураторов и редактор сменяются в одном окне. Отмена возвращает к списку, при создании из карточки школы закрывает окно. После сохранения список обновляется.
 

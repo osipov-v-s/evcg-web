@@ -1,3 +1,4 @@
+// id передаётся при запуске. Для интеллектуального потенциала он также задаёт имя файла и ключ в JSON.
 export interface TestForm {
     id: string
     label: string

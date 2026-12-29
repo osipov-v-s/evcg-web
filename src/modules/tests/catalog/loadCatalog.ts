@@ -38,8 +38,10 @@ export async function loadCatalog(view: CatalogView, token: string): Promise<Cat
         vrTestApi.getAvailableTests(token),
         vrTestApi.getMyTests(token),
     ])
+    // Список доступных тестов содержит строки, а справочник профессий возвращает числовые id.
     const ids = new Set(available.map(Number))
     return professions.filter(profession => ids.has(profession.id)).map<CatalogEntry>(({ id, name }) => {
+        // Каждая профессия проходит этапы независимо. Сначала отделяем её записи от остальных.
         const stage = getVrStage(results.filter(result => result.professionId === id))
         return {
             item: {

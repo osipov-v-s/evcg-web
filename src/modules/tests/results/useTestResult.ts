@@ -13,6 +13,7 @@ interface UseTestResultOption<TInput, TResult> {
     transformResponse?: (response: TestResultResponse) => TestResultResponse
 }
 
+// Страница методики решает, как извлечь ответы и посчитать баллы. Здесь выбираем между сохранением и просмотром.
 export const useTestResult = <TInput, TResult> ({
     testType,
     calculateResult,
@@ -28,12 +29,13 @@ export const useTestResult = <TInput, TResult> ({
     useEffect(()=> {
         const processResult = async () => {
             try {
+                // При повторном просмотре используем сохранённые баллы и выходим до вызова createTest.
                 if (isViewMode && location.state?.psychTest){
                     setResult(transformResponse(location.state?.psychTest))
                     return
                 }
                 const token = getToken()
-                 //Обычно extractInputData возвращает неизмененные данные, работает в опр. сценариях
+                // Ключ массива ответов в state зависит от методики и задаётся при создании теста.
                 const inputData = extractInputData(location.state)
                 if (!inputData) {
                     toast.error("Нет данных для обработки")
@@ -44,7 +46,7 @@ export const useTestResult = <TInput, TResult> ({
                     location.state?.completionTimeSeconds
                 )
                 const saveResult = await testApi.createTest(token, calculatedResult)
-                //Тут функция как то меняет запрос (зачем ?)
+                // Например, для показа самых сильных сторон первыми сортируем уже сохранённые баллы.
                 setResult(transformResponse(saveResult))
 
             } catch(err) {

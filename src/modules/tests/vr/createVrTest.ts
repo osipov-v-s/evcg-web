@@ -1,6 +1,6 @@
 import { SingleChoiceQuestion, Task } from "../components/SingleChoiceQuestion/SingleChoiceQuestion"
 import { MultipleChoiceQuestion, MultipleTask } from "../components/MultipleChoiceQuestion/MultipleChoiceQuestion"
-import { createChainedTest } from "../engine/createChainedTest"
+import { createChainedTest, testStep } from "../engine/createChainedTest"
 
 export type RawOption = {
     id: number
@@ -21,21 +21,22 @@ export interface VrTestOptions {
     fetchSingleChoice: () => Promise<RawTask[]>
     fetchMultipleChoice: () => Promise<RawTask[]>
     resultPath: string
+    profession: string
+    stage: "До VR" | "После VR"
     firstStepDescription?: string
     secondStepDescription?: string
     checkRequired?: number
 }
 
-// Универсальная фабрика для создания двухэтапных VR-тестов (Single Choice -> Multiple Choice)
-//Принимает функции для подтягивания данных для 1ого и 2ого теста
-//путь к результату и описание каждого теста
-//Приводит данные к нужному виду и полноценно настраивает каждый тест
+// Собираем обе части одного этапа. Ключи testFirstStep и testSecondStep читает расчёт результата VR.
 export const createVrTest = ({
     fetchSingleChoice,
     fetchMultipleChoice,
-    resultPath ,
-    firstStepDescription= "Первый этап: выбери то, что нравится или ближе именно тебе.",
-    secondStepDescription = "Второй этап: выберите ровно 2 правильных варианта ответа.",
+    resultPath,
+    profession,
+    stage,
+    firstStepDescription,
+    secondStepDescription,
     checkRequired = 2
 }: VrTestOptions) => {
 
@@ -52,6 +53,7 @@ export const createVrTest = ({
         }))
     }
 
+    // При подготовке флажков сохраняем correct из исходных вариантов. Он нужен только при расчёте знаний.
     const loadMultipleChoiceTasks = async (): Promise<MultipleTask[]> => {
         const data = await fetchMultipleChoice()
         return (data || []).map((task) => ({
@@ -68,25 +70,25 @@ export const createVrTest = ({
     return createChainedTest({
         resultPath,
         steps: [
-            {
+            testStep<Task>({
                 id: "testFirstStep",
                 Component: SingleChoiceQuestion,
                 fetchData: loadSingleChoiceTasks,
                 description: firstStepDescription,
-                autoStartTimer: true,
-                pickerStyle: "squeezed",
-                optionStyle: "column",
+                layout: "rating",
+                profession,
+                edition: stage + " · Часть 1",
                 hideSkipButton: true,
-            },
-            {
+            }),
+            testStep<MultipleTask>({
                 id: "testSecondStep",
                 Component: MultipleChoiceQuestion,
                 fetchData: loadMultipleChoiceTasks,
                 description: secondStepDescription,
-                autoStartTimer: true,
-                hideSkipButton: false,
-                componentProps: {checkRequired}
-            },
+                profession,
+                edition: stage + " · Часть 2",
+                checkRequired,
+            }),
         ],
     })
 }

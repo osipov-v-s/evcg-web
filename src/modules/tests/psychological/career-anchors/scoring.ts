@@ -20,6 +20,7 @@ export const calculateOrientationScores = (
             return sum + score
         }, 0)
 
+        // Среднее использует все вопросы направления. Отсутствующий ответ даёт ноль и остаётся в знаменателе.
         const count = anchorTasks.length
         const avgScore = count > 0 ? Number((totalScore / count).toFixed(2)) : 0
 

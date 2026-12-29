@@ -9,6 +9,7 @@ interface ScaleProps {
 
 export const ProgressBar: FC<ScaleProps> = ({ name, label, value }) => {
     const isSincerity = name === "sincerity_score"
+    // Длина полосы показывает долю от максимума своей шкалы. У искренности всего девять вопросов.
     const max = isSincerity ? 9 : 24
 
     const getStatus = (val: number) => {
@@ -51,6 +52,7 @@ export const ProgressBar: FC<ScaleProps> = ({ name, label, value }) => {
 }
 
 export const EysenckScales = ({ params }: { params: { name: string, param: number }[] }) => {
+    // Показываем две оси диаграммы первыми, независимо от порядка параметров в ответе сервера.
     const order: TemperamentParam[] = [
         "extrav_introver_score",
         "neirotizm_score",

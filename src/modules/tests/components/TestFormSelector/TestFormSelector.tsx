@@ -68,6 +68,7 @@ const FormItem = <T,>({ form, onSelect }: { form: TestFormConfig<T>, onSelect: (
     )
 }
 
+// Этот выбор появляется при входе без формы. Из каталога обычно приходим с уже выбранным testFormId.
 export const TestFormSelector = <T,>({ forms, onSelect }: Props<T>) => {
     return (
         <div className="test-form-selection">

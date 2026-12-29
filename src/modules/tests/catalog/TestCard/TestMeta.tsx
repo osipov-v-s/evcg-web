@@ -3,6 +3,7 @@ import type { TestItem } from "../../config/testCatalog"
 
 const plural = new Intl.PluralRules("ru")
 
+// Для групп и заданий карточка задаёт unit явно. Здесь склоняем только слово «вопрос».
 function questionUnit(count: number) {
     switch (plural.select(count)) {
         case "one": return "вопрос"

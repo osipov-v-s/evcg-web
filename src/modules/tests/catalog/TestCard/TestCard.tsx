@@ -14,6 +14,8 @@ interface TestCardProps extends CatalogEntry {
 
 const success = { color: "var(--success-bg)", textColor: "var(--correct-text)" }
 
+// Для психологического теста передаём готовую работу в состояние маршрута.
+// Страница VR сама загружает историю по профессии из адреса.
 function TestActions({ item, result, startAction }: TestCardProps) {
     const navigate = useNavigate()
 

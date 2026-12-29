@@ -17,6 +17,7 @@ interface FormSelectionTestConfig<T> {
     autoNavigateOnTimeout?: boolean
 }
 
+// Прежний выбор формы внутри теста. Запуск из каталога с testFormId обрабатывает engine/createFormSelectionTest.tsx.
 export const createLegacyFormSelectionTest = <T,>(config: FormSelectionTestConfig<T>) => {
     return () => {
         const navigate = useNavigate()

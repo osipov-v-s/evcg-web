@@ -8,7 +8,6 @@ import { getVrStage } from "./getVrStage"
 import { vrTestApi } from "../api/vrTestApi"
 import { useAuth } from "../../../app/providers/AuthProvider"
 
-
 export const VrTestPage = () => {
     const { professionId } = useParams<{ professionId: string }>()
     const [professionName, setProfessionName] = useState<string>("")
@@ -37,6 +36,7 @@ export const VrTestPage = () => {
                     return
                 }
                 setProfessionName(profession.name)
+                // Файл заданий на знания зависит от завершённых этапов по профессии. Параметр step выбирает часть текущего опроса.
                 setQuestionFile(getVrStage(tests) === 0 ? "before.json" : "after.json")
             } catch {
                 if (!cancelled) setError(true)
@@ -48,9 +48,12 @@ export const VrTestPage = () => {
         }
     }, [professionId, token, attempt])
 
+    // Сохраняем один тип компонента для текущей профессии и этапа, чтобы рендер страницы не сбросил ответы.
     const Component = useMemo(() => {
         if (!professionId || !professionName || !questionFile) return null
         return createVrTest({
+            profession: professionName,
+            stage: questionFile === "before.json" ? "До VR" : "После VR",
             resultPath: `/tests/vr/${professionId}/results`,
             fetchSingleChoice: async () => {
                 const { data } = await api.get<{ tasks: RawTask[] }>(

@@ -3,19 +3,8 @@ import { SingleChoiceQuestion, Task } from "../../components/SingleChoiceQuestio
 import { useEffect, useState } from "react"
 import { useTestTimer } from "../../engine/useTestTimer"
 import { formatTime } from "../../lib/formatTime"
-/**
- * 
- * params 
- * fetchData: асинхронная функция для загрузки задач
- * resultPath: путь до результатов теста
- * stateKey: уникальное наименование передаваемого state для результатов (легаси)
- * hasTimer: использует ли тест таймер
- * initialSeconds: начальное значение таймера
- * autoStartTimer: нужно ли начать отчет сразу же
- * autoNavigateOnTimeout: нужно ли закончить тест по истечению времени
- * pickerStyle: ?
- * optionStyle: как отобразить опции столбцом или строкой
- */
+
+// Прежняя конфигурация одного теста. Текущие методики используют engine/createStandardTest.tsx и TestRunner.
 interface LegacyStandardTestConfig {
     fetchData: () => Promise<Task[]>
     resultPath: string
@@ -74,8 +63,8 @@ export const createLegacyStandardTest = (config: LegacyStandardTestConfig) => {
                     tasks={tasks}
                     setTasks={setTasks}
                     navigateToResults={handleComplete}
-                    pickerStyleType={config.pickerStyle || 'squeezed'}
-                    optionStyleType={config.optionStyle || 'column'}
+                    layout={config.optionStyle === 'row' ? 'range' : 'pair'}
+                    countdown={!!config.initialSeconds}
                 />
             </div>
         )

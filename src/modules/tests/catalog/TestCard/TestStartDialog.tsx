@@ -14,7 +14,9 @@ export function TestStartDialog({ item, startAction }: TestStartDialogProps) {
     const navigate = useNavigate()
     const [choosingForm, setChoosingForm] = useState(false)
     const label = item.stage === undefined ? "К тесту" : item.stage === 0 ? "До VR" : "После VR"
+    // На главной вместо запуска может быть предложен вход или переход в профиль.
     const showForms = choosingForm && !startAction
+    // Описание уже показано в окне. Из него идём сразу к заданию, сохраняя /intro для прямых ссылок.
     const testPath = item.path.replace(/\/intro$/, "")
 
     const start = () => {

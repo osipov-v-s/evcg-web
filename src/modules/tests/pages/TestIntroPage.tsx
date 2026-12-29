@@ -20,6 +20,7 @@ interface TestDescription {
     timeHint: string
 }
 
+// Отдельная инструкция нужна для прямого входа по /intro. Из каталога открывается TestStartDialog.
 export const TestIntroPage = ({ testDescriptionPath, testNavigation }: TestIntroPageProps) => {
     const navigate = useNavigate()
     const location = useLocation()

@@ -5,6 +5,7 @@ import { Button } from "../../../shared/ui/Button/Button"
 import { Icon } from "../../../shared/ui/Icon/Icon"
 import api from "../../../shared/api/api"
 
+// По прямой ссылке показываем общее описание VR, а выбранную профессию сохраняем в адресе.
 export const VrTestIntroPage = () => {
     const { professionId } = useParams<{ professionId: string }>()
     const navigate = useNavigate()
@@ -31,7 +32,7 @@ export const VrTestIntroPage = () => {
     if (error) return (
         <StatusMessage variant="error" message="Не удалось загрузить описание теста" />
     )
-    if (description === null) return  <StatusMessage variant="loading" message="Загружаем описание…" />
+    if (description === null) return <StatusMessage variant="loading" message="Загружаем описание…" />
     return (
         <div className="intro-wrapper">
             <div className="intro-container">

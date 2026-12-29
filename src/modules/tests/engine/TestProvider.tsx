@@ -10,6 +10,7 @@ interface TestContextType {
 
 const TestContext = createContext<TestContextType | undefined>(undefined)
 
+// Отдельный контекст счётчика. В текущих маршрутах TestSession получает номер и ответы через свойства.
 export const TestProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const [currentNumber, setCurrentNumber] = useState(0)
     const [totalNumber, setTotalNumber] = useState(0)

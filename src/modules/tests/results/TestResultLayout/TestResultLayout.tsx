@@ -8,6 +8,7 @@ interface TestResultLayoutProps {
     title?: string
 }
 
+// Кнопка «Назад» ведёт прямо в каталог. Переход на предыдущий адрес мог бы снова открыть задание.
 export const TestResultLayout = ({children, title} : TestResultLayoutProps) => {
     const navigate = useNavigate()
     return(

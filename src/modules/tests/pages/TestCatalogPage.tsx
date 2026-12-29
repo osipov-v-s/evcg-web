@@ -53,6 +53,7 @@ export function TestCatalogPage() {
     }
     const hideCompleted = (checked: boolean) => setHidden(previous => ({ ...previous, [view]: checked }))
     const entries = catalog.view === view && catalog.status === "ready" ? catalog.entries : []
+    // Считаем по всему списку. Переключатель «Скрыть пройденное» меняет только видимые карточки.
     const units = view === "vr" ? 2 : 1
     const completed = entries.reduce((sum, entry) => sum + completedUnits(entry), 0)
     const total = entries.length * units

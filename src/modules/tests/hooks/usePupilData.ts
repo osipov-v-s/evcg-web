@@ -3,6 +3,7 @@ import { PupilResponse } from "../../pupils/types/pupil.types"
 import { pupilApi } from "../../pupils/api/pupilApi"
 import { useAuth } from "../../../app/providers/AuthProvider"
 
+// Для перевода числа верных ответов в IQ страница результата запрашивает дату рождения из профиля.
 export const usePupilData = () => {
     const [pupilData, setPupilData] = useState<PupilResponse>()
     const [isLoading, setIsLoading] = useState(false)

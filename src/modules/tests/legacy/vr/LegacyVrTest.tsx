@@ -11,6 +11,7 @@ interface VRQuestionnaireData {
     description?: string
 }
 
+// Прежняя анкета об отношении к профессии. Обе части текущего опроса подключены в vr/VrTestPage.tsx.
 export const LegacyVrTest = () => {
     const [testData, setTestData] = useState<VRQuestionnaireData>()
     const {profession, professionId} = useParams<{profession: string, professionId: string}>()
@@ -43,8 +44,7 @@ export const LegacyVrTest = () => {
         stateKey: "results",
         description: testData.description || "Оцените профессию по различным критериям",
         autoStartTimer: true,
-        pickerStyle: "extended",
-        optionStyle: "column",
+        layout: "rating",
     });
 
     return <DynamicTest />;

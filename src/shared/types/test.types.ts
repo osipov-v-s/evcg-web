@@ -31,6 +31,7 @@ export type TestTypeName =
   | "Engineering-Thinking"
   | "Intellectual-Potential"
   | "Professional-Orientation-Klimov"
+  | "Professional-Orientation-Holland"
   | "Career-Anchors"
   | "Interests-Map"
   | "Professional-Preferences";

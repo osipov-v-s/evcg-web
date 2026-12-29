@@ -21,6 +21,7 @@ export const ProfessionalOrientationResult = () => {
     const {result, loading} = useTestResult({
         testType: "Professional-Orientation-Klimov", 
         extractInputData: (state) => state?.klimovTasks,
+        // Сейчас calculateResults возвращает время 0. Полученное от таймера значение time здесь не подставляется.
         calculateResult: (tasks, time) => ({
             ...calculateResults(tasks)
         }),
@@ -29,7 +30,7 @@ export const ProfessionalOrientationResult = () => {
             psychParams: sortByParam(response.psychParams)
         })
     })
-    //Описание профессий
+    // Ключ каждого направления связывает полученные баллы с пояснением из локального справочника.
     const professionalOrientationProfessions = professionalOrientationProfessionsData as ProfessionalOrientationProfession[]
 
 

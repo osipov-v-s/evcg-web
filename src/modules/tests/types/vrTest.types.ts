@@ -1,4 +1,3 @@
-
 export interface VRTest {
     id?: number,
     professionId: number,
@@ -9,7 +8,7 @@ export interface VRTest {
     pupilId?: number
     specialistId?: number
     completionTimeSeconds: number
-    answers: Answer []
+    answers: Answer[]
     createdAt?: string
 }
 export interface Answer {

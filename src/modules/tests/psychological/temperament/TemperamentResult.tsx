@@ -18,13 +18,6 @@ import { Button } from "../../../../shared/ui/Button/Button"
 import { formatTime } from "../../lib/formatTime"
 import { Icon } from "../../../../shared/ui/Icon/Icon"
 
-/**
- * TODO
- * 1. Запросить с сервака данные о темперамента пользователя
- * 2. Вызвать функцию подсчета результатов с данных сервера
- * 3. Отобразить то, что подсчиталось пользователю
- *
- */
 interface TemperamentResultProps {
 	testInfo?: TestItem
 	isViewMode: boolean
@@ -40,6 +33,7 @@ export const TemperamentResult = () => {
 	const [temperamentType, setTemperamentType] = useState<TemperamentType>()
 
 	const navigationOptions: TemperamentOption[] = location.state?.options || []
+	// У форм A и B свои ключи. Для новой попытки берём ключ именно той формы, которую проходил ученик.
 	const temperamentFormData: TemperamentOption[] = location.state?.temperamentForm === "A" ? TemperamentFormA : TemperamentFormB
 
 	const isViewMode = location.state?.isViewMode ? location.state?.isViewMode : false
@@ -54,6 +48,7 @@ export const TemperamentResult = () => {
 	}, [])
 
 	useEffect(() => {
+		// При повторном просмотре первый эффект уже взял готовые баллы из psychTest.
 		if (isViewMode) return
 
 		if (!navigationOptions || navigationOptions.length <= 0) return

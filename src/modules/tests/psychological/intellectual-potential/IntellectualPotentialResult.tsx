@@ -23,7 +23,6 @@ export const IntellectualPotentialResult = () => {
     const { getToken } = useAuth()
     const { pupilData, getBirthdayDate } = usePupilData()
     
-    // State
     const [result, setResult] = useState<TestResultResponse>()
     const [loading, setLoading] = useState(true)
     const [allResults, setAllResults] = useState<TestResultResponse[]>()
@@ -33,12 +32,11 @@ export const IntellectualPotentialResult = () => {
     const isViewMode = location.state?.isViewMode || false
 
 
-    // Вывод state в консоль браузера при монтировании компонента
     useEffect(() => {
         console.log("Данные из location.state:", location.state)
     }, [location.state])
 
-    //  STEP 1: Load IQ table data
+    // Таблица переводит число верных ответов в итоговый показатель для возрастной группы.
     useEffect(() => {
         const loadIqTable = async () => {
             try {
@@ -52,7 +50,7 @@ export const IntellectualPotentialResult = () => {
         loadIqTable()
     }, [])
 
-    //  STEP 2: Handle view mode (show existing result)
+    // В истории уже есть рассчитанный показатель. При просмотре берём его из psychTest.
     useEffect(() => {
         if (!isViewMode) return
         
@@ -63,13 +61,8 @@ export const IntellectualPotentialResult = () => {
         }
     }, [isViewMode, location.state?.psychTest])
 
-    //  STEP 3: Calculate result (only when ALL data is ready)
+    // Для новой попытки нужны ответы, дата рождения и таблица перевода баллов.
     useEffect(() => {
-        // Skip if:
-        // - View mode (already handled above)
-        // - No pupil data
-        // - No IQ table data
-        // - No tasks to calculate
         if (isViewMode) return
         if (!pupilData) return
         if (!iqTableData) return
@@ -83,27 +76,24 @@ export const IntellectualPotentialResult = () => {
 
         const calculateAndSave = async () => {
             try {
-                // 3a: Calculate age
+                // Сейчас проверяем год рождения. Например, для 2012 года условие ложно и берётся строка 16.
                 const birthday = getBirthdayDate(pupilData)
                 const age = birthday !== undefined && birthday.getFullYear() <= 16 
                     ? new Date().getFullYear() - birthday.getFullYear() 
                     : 16
                 
-                // 3b: Calculate test score
                 const testScore = calcIqTestScore(iqTasks)
                 
-                // 3c: Get IQ score from table
+                // Сначала выбираем строку возраста, затем столбец с числом верных ответов.
                 const iqScore = iqTableData.iqTable[age]?.[testScore] || 0
                 console.log(location.state)
                 
-                // 3d: Prepare result data
                 const resultData = {
                     completionTimeSeconds: location.state?.completionTimeSeconds || 0,
                     testTypeName: "Intellectual-Potential",
                     psychParams: [{ name: "iq_score", param: iqScore }]
                 }
 
-                // 3e: Save to API
                 const savedResult = await testApi.createTest(getToken(), resultData)
                 setResult(savedResult)
                 
@@ -118,7 +108,7 @@ export const IntellectualPotentialResult = () => {
         calculateAndSave()
     }, [pupilData, iqTableData, isViewMode, location.state?.tasks])
 
-    //  STEP 4: Load history (separate from main result)
+    // Загружаем историю при первом раскрытии. Дальше используем данные, уже полученные для этой страницы.
     const loadTestResults = async () => {
         if (showHistory) {
             setShowHistory(false)
@@ -140,7 +130,6 @@ export const IntellectualPotentialResult = () => {
         }
     }
 
-    //  STEP 5: Loading state
     if (loading || !result || !pupilData || !iqTableData) {
         return <StatusMessage message="Загрузка данных..." />
     }
@@ -150,14 +139,12 @@ export const IntellectualPotentialResult = () => {
         ? Math.round(allResults.reduce((total, res) => total + res.psychParams[0].param, 0) / allResults.length)
         : null
 
-    //  STEP 6: Render using custom components
     return (
         <TestResultLayout title="Результаты теста интеллектуального потенциала">
-            {/* Main Score Card */}
             <ResultCard title="Ваш результат">
                 <p>Балл с последнего прохождения: <b>{score}</b></p>
                 
-                {/* History Section */}
+                {/* Среднее считается по истории попыток этого теста. */}
                 <div className="history-content-wrapper">
                     <div className="detailed-title">
                         <p>Подробнее</p>
@@ -184,7 +171,6 @@ export const IntellectualPotentialResult = () => {
                 </div>
             </ResultCard>
 
-            {/* Note Card */}
             <ResultCard>
                 <div className="detailed-title">
                     <h3>На заметку</h3>
@@ -198,7 +184,6 @@ export const IntellectualPotentialResult = () => {
                 </p>
             </ResultCard>
 
-            {/* Tips Grid */}
             <div className="test-result-grid">
                 <ResultCard>
                     <Icon name="moon" />
@@ -233,7 +218,6 @@ export const IntellectualPotentialResult = () => {
                 </ResultCard>
             </div>
 
-            {/* Metadata */}
             <ResultMetadata 
                 createdAt={result.createdAt}
                 completionTimeSeconds={result.completionTimeSeconds}

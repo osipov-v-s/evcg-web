@@ -3,6 +3,7 @@ import { YesNoQuestion } from "../../components/YesNoQuestion/YesNoQuestion"
 import { TemperamentFormA, TemperamentFormB, TemperamentOption } from "./data/questions"
 import { createFormSelectionTest } from "../../engine/createFormSelectionTest"
 
+// В исходной форме answer хранит ключ для подсчёта. В копии для прохождения это поле заполняет сам ученик.
 const resetAnswers = (data: TemperamentOption[]) => {
     return data.map(({answer, ...rest}) => rest)
 }
@@ -18,19 +19,4 @@ export const TemperamentTest = createFormSelectionTest<TemperamentOption>({
     resultPath: "/tests/temperament/results",
     stateKey: "options",
     stateKeyForm: "temperamentForm",
-    description: 'Честно отвечай "Да" или "Нет", не думая долго над вопросами.',
-    hasTimer: true,
-    initialSeconds: 0,
 })
-
-{/*
-export const TemperamentTest = createFormSelectionTest({
-    forms: TEMPERAMENT_FORMS,
-    resultPath: "/tests/temperament-results",
-    stateKey: "options",
-    stateKeyForm: "temperamentForm",
-    Component: PositiveNegative,
-    hasTimer: true,
-    initialSeconds: 0
-})
-*/}

@@ -9,6 +9,7 @@ import { StatusMessage } from "../../../../shared/ui/StatusMessage/StatusMessage
 import { formatDateRU } from "../../../../shared/lib/formatDate"
 import { formatTime } from "../../lib/formatTime"
 const defaultTestType = "profession-evaluation"
+// Эта страница читает старое поле results. Две части из chainedResults обрабатывает vr/VrTestResultPage.tsx.
 export const LegacyVrTestResults = () => {
     const {profession, professionId} = useParams<{profession: string, professionId:string}>()
     const location = useLocation()

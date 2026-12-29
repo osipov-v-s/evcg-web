@@ -6,7 +6,8 @@ import "./Modal.css"
 
 interface ModalProps {
     title: string
-    icon: IconName
+    icon?: IconName
+    className?: string
     children: ReactNode
     description?: string
     trigger?: ReactElement
@@ -19,7 +20,7 @@ interface ModalProps {
 export const ModalClose = Dialog.Close
 
 export function Modal({
-    title, icon, children, description, trigger, open, onOpenChange, busy = false, initialFocusRef,
+    title, icon, className, children, description, trigger, open, onOpenChange, busy = false, initialFocusRef,
 }: ModalProps) {
     const returnFocus = useRef<HTMLElement | null>(null)
 
@@ -29,7 +30,7 @@ export function Modal({
             <Dialog.Portal>
                 <Dialog.Overlay className="pv-modal-overlay" />
                 <Dialog.Content
-                    className="pv-modal"
+                    className={["pv-modal", className].filter(Boolean).join(" ")}
                     {...(!description && { "aria-describedby": undefined })}
                     aria-busy={busy || undefined}
                     onEscapeKeyDown={event => { if (busy) event.preventDefault() }}
@@ -52,7 +53,7 @@ export function Modal({
                 >
                     <div className="pv-modal-header">
                         <Dialog.Title className="pv-modal-title">
-                            <Icon name={icon} />{title}
+                            {icon && <Icon name={icon} />}{title}
                         </Dialog.Title>
                         <Dialog.Close asChild>
                             <ActionButton iconOnly icon="close" aria-label="Закрыть" size="sm" tone="soft" disabled={busy} />

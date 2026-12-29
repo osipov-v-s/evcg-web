@@ -1,35 +1,178 @@
-.slider-wrapper {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-}
-.options-wrapper {
-    display: flex;
-    flex-direction: row;
-    gap: 15px;
-}
+.ts-roles {
 
-.option {
-    padding: 10px 15px;
-    border-radius: 5px;
-    min-width: 50px;
-    background-color: var(--grey-color-300);
-}
-.option.picked {
-    background-color: var(--scfly-color-400);
-}
-@media (max-width: 768px) {
-    .slider-wrapper {
-        display: flex;
-        flex-direction: column;
+  /* На десктопе пояснение уже есть в карточке справа. */
+  @media (min-width: 983px) {
+    #ts-prompt p {
+      display: none
     }
-    .options-wrapper{
-        gap: 10px;
-        flex-wrap: wrap;
+  }
+
+  .ts-balance.ts-over {
+    color: var(--incorrect-text);
+    background: color-mix(in srgb, var(--incorrect-text) 10%, var(--primary-color));
+  }
+
+  #ts-tokens {
+    display: flex;
+    gap: .26em
+  }
+
+  #ts-tokens span {
+    width: .56em;
+    height: .56em;
+    background: currentColor;
+    border-radius: 50%;
+  }
+
+  .ts-balance:not(.ts-ready, .ts-over) #ts-tokens .ts-used {
+    opacity: .16
+  }
+
+  /* Одинаковое место под счётчик от 0 до 10. Числа не сдвигают текст. */
+  .ts-stepper {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    color: var(--blue);
+  }
+
+  .ts-stepper .pv-button {
+    min-height: 0;
+    padding: 0;
+    font-size: 20px;
+    display: grid;
+    place-items: center;
+    width: var(--control);
+    height: var(--control);
+    border-radius: 34%;
+    background: var(--soft-hover);
+    color: inherit;
+  }
+
+  .ts-stepper .pv-icon {
+    width: calc(var(--control) * .58);
+    height: auto;
+    stroke-width: 2.4
+  }
+
+  .ts-stepper button:disabled {
+    background: var(--segment-track);
+    color: var(--field-muted);
+    opacity: .6
+  }
+
+  .ts-points {
+    min-width: var(--control-number);
+    line-height: var(--control);
+    text-align: center;
+    font-size: clamp(15px, 1.1vw, 18px);
+    font-weight: 680;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    user-select: none;
+    border-radius: 8px;
+    outline-offset: -1px;
+  }
+
+  .ts-allocated .ts-points,
+  .ts-allocated .ts-stepper {
+    color: var(--correct-text)
+  }
+
+  .ts-allocated button:enabled {
+    background: color-mix(in srgb, var(--correct-text) 12%, var(--success-bg))
+  }
+
+  @media (hover: hover) {
+    .ts-stepper .pv-button:enabled:hover {
+      color: white;
+      background: var(--action-bg)
     }
-    .option {
-        flex: 0 0 calc(20% - 12px);
-        padding: 8px 12px;
+
+    .ts-allocated button:enabled:hover {
+      color: var(--success-bg);
+      background: var(--correct-text)
     }
+  }
+
+  .ts-stepper button:enabled:active {
+    transform: scale(.93)
+  }
+
+  @container test-session (width < 1020px) {
+    #ts-tokens {
+      display: none
+    }
+  }
+
+  .ts-sheet[data-fit="minimal"] .ts-points {
+    font-size: 13px
+  }
+
+  /* В невысоком альбомном окне прогресс и задание делят одну строку. */
+  @container test-session (width >=432px) and (height < 350px) {
+    .ts-sheet {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 14px;
+    }
+
+    #ts-choices,
+    #ts-actions {
+      grid-column: 1 / -1
+    }
+
+    #ts-prompt p,
+    #ts-tokens {
+      display: none
+    }
+
+    .ts-status {
+      gap: 8px
+    }
+
+    #ts-prompt #ts-question {
+      font-size: 14px
+    }
+
+    .ts-sheet[data-fit="minimal"] {
+      --control: 25px;
+      --control-number: 20px;
+      --space: 4px;
+      --line: 1.16;
+      padding-block: 4px;
+    }
+
+    .ts-sheet[data-fit="minimal"] .ts-statement {
+      padding-block: 2px
+    }
+  }
+
+  @media (min-width: 450px) and (max-width: 550px) and (max-height: 390px) {
+    #ts-progress {
+      display: none
+    }
+
+    #ts-prompt #ts-question {
+      font-size: 13px
+    }
+
+    .ts-sheet[data-fit="minimal"] #ts-choices {
+      font-family: "Segoe UI", sans-serif;
+      column-gap: 6px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ts-allocated {
+      outline: 2px solid Highlight;
+      outline-offset: -2px
+    }
+
+    .ts-stepper button {
+      border: 1px solid ButtonText
+    }
+  }
 }

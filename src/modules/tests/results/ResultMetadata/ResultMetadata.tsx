@@ -1,6 +1,7 @@
 import { formatDateRU } from "../../../../shared/lib/formatDate"
 import { formatTime } from "../../lib/formatTime"
 
+// createdAt приходит от сервера, а completionTimeSeconds содержит длительность попытки, даже при обратном отсчёте.
 interface ResultMetadataProps {
     createdAt?: string
     completionTimeSeconds?: number

@@ -4,26 +4,14 @@ import { createStandardTest } from "../../engine/createStandardTest"
 
 export const EngineeringThinkingTest = createStandardTest<Task>({
     Component: SingleChoiceQuestion,
-    fetchData: async () => tasksData as Task[],
+    layout: "mechanics",
+    // Схему связываем с заданием по id. Порядок вопросов в массиве на имя файла не влияет.
+    fetchData: async () => tasksData.map(task => ({
+        ...task,
+        imageUrl: new URL(`../../../../assets/images/tests/engineering-thinking/image${task.id}.jpg`, import.meta.url).href,
+    })),
     resultPath: "/tests/engineering-thinking/results",
     stateKey: "tasks",
-    description: "Представляй механизмы в движении и опирайся на законы физики. Выбери 1 из 3 вариантов который кажется тебе верным.",
     initialSeconds: 1500,
-    autoStartTimer: true,
     autoNavigationOnTimeout: true,
-    pickerStyle: "extended",
-    optionStyle: "column",
 })
-
-{/* 
-export const EngineeringThinkingTest = createStandartTest({
-    fetchData: async () => tasksData as Task[],
-    resultPath: "/tests/engineering-thinking-results",
-    stateKey: "tasks",
-    initialSeconds: 1500,
-    autoStartTimer: true,
-    autoNavigateOnTimeout: true,
-    pickerStyle: "extended",
-    optionStyle: "column"
-})
-*/}

@@ -17,6 +17,7 @@ export const InterestsMapResult = () => {
         testType: "Interests-Map",
         extractInputData: (state) => state?.interestsMapTasks,
         calculateResult: (tasks, time) => calculateInterestScores(tasks, time),
+        // В список попадают и отрицательные значения. Сначала показываем наиболее выраженные интересы.
         transformResponse: (response) => ({
             ...response,
             psychParams: sortByParam(response.psychParams)
