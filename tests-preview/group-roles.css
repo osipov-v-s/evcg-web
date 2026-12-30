@@ -1,0 +1,92 @@
+/* На десктопе пояснение уже есть в карточке справа. */
+@media (min-width: 983px) {
+  #prompt p { display: none }
+}
+.balance.over {
+  color: var(--incorrect-text);
+  background: color-mix(in srgb, var(--incorrect-text) 10%, var(--primary-color));
+}
+#tokens { display: flex; gap: .26em }
+#tokens span {
+  width: .56em;
+  height: .56em;
+  background: currentColor;
+  border-radius: 50%;
+}
+.balance:not(.ready,.over) #tokens .used { opacity: .16 }
+
+/* Одинаковое место под счётчик от 0 до 10. Числа не сдвигают текст. */
+.stepper {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue);
+}
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  border-radius: 34%;
+  background: var(--soft-hover);
+  color: inherit;
+}
+.stepper .icon { width: 54%; height: 54%; stroke-width: 2.4 }
+.stepper button:disabled { background: var(--segment-track); color: var(--field-muted); opacity: .6 }
+.points {
+  min-width: var(--control-number);
+  line-height: var(--control);
+  text-align: center;
+  font-size: clamp(15px, 1.1vw, 18px);
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  user-select: none;
+  border-radius: 8px;
+  outline-offset: -1px;
+}
+.allocated .points, .allocated .stepper { color: var(--correct-text) }
+.allocated button:enabled { background: color-mix(in srgb, var(--correct-text) 12%, var(--success-bg)) }
+@media (hover: hover) {
+  .stepper button:enabled:hover { color: white; background: var(--action-bg) }
+  .allocated button:enabled:hover { color: var(--success-bg); background: var(--correct-text) }
+}
+.stepper button:enabled:active { transform: scale(.93) }
+@container session (width < 1020px) {
+  #tokens { display: none }
+}
+.sheet[data-fit="minimal"] .points { font-size: 13px }
+/* В невысоком альбомном окне прогресс и задание делят одну строку. */
+@container session (width >= 432px) and (height < 350px) {
+  .sheet:has(#finish[hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 14px;
+  }
+  #choices, #actions { grid-column: 1 / -1 }
+  #prompt p, #tokens { display: none }
+  .status { gap: 8px }
+  #prompt #question { font-size: 14px }
+  .roles .sheet[data-fit="minimal"] {
+    --control: 25px;
+    --control-number: 20px;
+    --space: 4px;
+    --line: 1.16;
+    padding-block: 4px;
+  }
+  .sheet[data-fit="minimal"] .statement { padding-block: 2px }
+}
+@media (min-width: 450px) and (max-width: 550px) and (max-height: 390px) {
+  #progress { display: none }
+  #prompt #question { font-size: 13px }
+  .sheet[data-fit="minimal"] #choices {
+    font-family: "Segoe UI", sans-serif;
+    column-gap: 6px;
+  }
+}
+@media (forced-colors: active) {
+  .allocated { outline: 2px solid Highlight; outline-offset: -2px }
+  .stepper button { border: 1px solid ButtonText }
+}

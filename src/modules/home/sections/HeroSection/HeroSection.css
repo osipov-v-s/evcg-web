@@ -1,0 +1,315 @@
+.pv-home h1 {
+    margin: 23px 0 32px;
+    line-height: 1.055;
+    letter-spacing: -.055em;
+    font-size: clamp(54px, 5.25vw, 76px);
+    font-weight: 770;
+}
+
+.pv-home .pv-actions, .pv-home .pv-stats, .pv-home .pv-stats span {
+    display: flex;
+    align-items: center;
+}
+
+.pv-home .pv-hero {
+    border-radius: var(--bento-radius);
+    background: var(--hero-bg);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: clamp(495px, 39vw, 557px);
+}
+
+.pv-home .pv-hero-art {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 72%;
+    mask-image: linear-gradient(90deg, transparent 2%, #0001 16%, #0003 23%, #000 38%);
+    z-index: -1;
+}
+
+.pv-home .pv-hero-art img {
+    opacity: var(--cover-image-opacity);
+    height: 100%;
+    width: 100%;
+    object-position: center center;
+}
+
+.pv-home .pv-fund-logo {
+    position: absolute;
+    top: var(--bento-padding);
+    right: var(--bento-padding);
+    width: clamp(132px, 13cqw, 226px);
+    height: auto;
+    object-fit: contain;
+    background: var(--logo-bg);
+    border-radius: 16px;
+    box-shadow: 0 6px 24px #1726401a;
+}
+
+.pv-home .pv-intro {
+    padding: var(--bento-padding) 0 var(--bento-padding) var(--bento-padding);
+    width: 53%;
+}
+
+.pv-home h1 span {
+    display: inline-block;
+    color: var(--bright);
+}
+
+.pv-home .pv-intro p {
+    font-size: clamp(16px, 1.35vw, 19px);
+    line-height: 1.55;
+    width: 80%;
+    max-width: 485px;
+    color: var(--hero-text);
+    letter-spacing: -.012em;
+}
+
+.pv-home .pv-actions {
+    gap: 12px;
+    margin-top: 31px;
+    flex-wrap: wrap;
+}
+
+.pv-home .pv-stats {
+    position: absolute;
+    right: var(--bento-padding);
+    bottom: var(--bento-padding);
+    border-radius: var(--bento-radius);
+    gap: 16px;
+    background: var(--floating-bg);
+    backdrop-filter: blur(15px);
+    padding: var(--bento-compact) var(--bento-padding);
+    box-shadow: 0 6px 24px #1726401a;
+    font-size: 14px;
+    font-weight: 680;
+    line-height: 1.4;
+}
+
+.pv-home .pv-stats span {
+    gap: 9px;
+}
+
+.pv-home .pv-stats span + span {
+    border-left: 1px solid var(--hero-divider);
+    padding-left: 16px;
+}
+
+.pv-home .pv-stats svg {
+    color: var(--blue);
+}
+
+@container (min-width:1301px) {
+    .pv-home h1 {
+        font-size: clamp(76px, 5.84cqw, 112px);
+    }
+
+    .pv-home .pv-hero {
+        min-height: clamp(557px, 42.85cqw, 840px);
+    }
+
+    .pv-home .pv-hero-art img {
+        object-position: center 36%;
+    }
+
+    .pv-home .pv-intro p {
+        font-size: clamp(19px, 1.46cqw, 25px);
+        max-width: 45ch;
+    }
+
+    .pv-home .pv-actions {
+        margin-top: 2.4cqw;
+        gap: 1cqw;
+    }
+
+    .pv-home .pv-stats {
+        font-size: clamp(14px, 1.08cqw, 18px);
+    }
+}
+
+@media (max-width:1180px) {
+    .pv-home .pv-intro {
+        width: 57%;
+    }
+
+    .pv-home .pv-hero {
+        min-height: 450px;
+    }
+
+    .pv-home .pv-intro p {
+        max-width: 390px;
+    }
+
+    .pv-home .pv-hero-art {
+        width: 70%;
+    }
+}
+
+@media (max-width:980px) {
+    .pv-home .pv-hero {
+        min-height: 405px;
+    }
+
+    .pv-home h1 {
+        font-size: clamp(40px, 5.25vw, 52px);
+        margin: 18px 0 24px;
+    }
+
+    .pv-home .pv-intro {
+        width: 57%;
+    }
+
+    .pv-home .pv-intro p {
+        font-size: 15px;
+        width: 86%;
+    }
+
+    .pv-home .pv-hero .pv-button {
+        font-size: 13px;
+    }
+
+    .pv-home .pv-actions {
+        gap: 8px;
+        margin-top: 22px;
+    }
+
+    .pv-home .pv-stats {
+        font-size: 13px;
+    }
+}
+
+@media (min-width:761px) and (max-width:870px) {
+    .pv-home .pv-hero .pv-button {
+        padding-inline: 13px;
+        font-size: 12px;
+        gap: 7px;
+    }
+
+    .pv-home .pv-hero-art {
+        mask-image: linear-gradient(90deg, transparent 0%, #0001 16%, #000 46%);
+        width: 67%;
+    }
+
+    .pv-home .pv-stats {
+        gap: 10px;
+    }
+
+    .pv-home .pv-stats span + span {
+        padding-left: 10px;
+    }
+}
+
+@media (max-width:760px) {
+    .pv-home .pv-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pv-home .pv-intro {
+        padding: var(--bento-padding) var(--bento-padding) 0;
+        width: 100%;
+    }
+
+    .pv-home .pv-hero-art {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: auto;
+        margin-top: -10px;
+        mask-image: linear-gradient(0deg, #000 70%, transparent 100%);
+        order: 2;
+    }
+
+    .pv-home .pv-fund-logo {
+        top: auto;
+        bottom: 34cqw;
+        width: min(30%, 144px);
+        border-radius: 12px;
+    }
+
+    .pv-home .pv-hero-art img {
+        height: auto;
+        object-fit: contain;
+    }
+
+    .pv-home h1 {
+        font-size: clamp(38px, 10.4vw, 54px);
+        margin: 18px 0 26px;
+    }
+
+    .pv-home .pv-intro p {
+        max-width: none;
+        width: 100%;
+        font-size: 16px;
+    }
+
+    .pv-home .pv-actions {
+        margin-top: 22px;
+        gap: 10px;
+        align-items: stretch;
+    }
+
+    .pv-home .pv-hero .pv-button {
+        font-size: 14px;
+        flex: auto;
+        min-height: 48px;
+    }
+
+    .pv-home .pv-stats {
+        gap: 11px;
+        background: var(--floating-bg);
+        font-size: 12px;
+    }
+
+    .pv-home .pv-stats span {
+        gap: 6px;
+    }
+
+    .pv-home .pv-stats span + span {
+        padding-left: 11px;
+    }
+
+}
+
+@media (max-width:540px) {
+    .pv-home .pv-hero .pv-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pv-home .pv-hero .pv-button {
+        width: 100%;
+    }
+
+    .pv-home .pv-hero-art {
+        margin-top: 5px;
+    }
+
+    .pv-home .pv-hero .pv-button[data-tone="surface"] {
+        background: transparent;
+        min-height: 42px;
+        color: var(--blue);
+    }
+
+    .pv-home .pv-actions {
+        gap: 2px;
+    }
+
+    .pv-home h1 {
+        font-size: clamp(32px, 9.95vw, 52px);
+    }
+
+    .pv-home .pv-intro p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width:390px) {
+    .pv-home .pv-hero h1 {
+        font-size: 9.55vw;
+    }
+}

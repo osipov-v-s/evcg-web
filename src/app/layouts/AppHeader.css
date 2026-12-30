@@ -1,0 +1,193 @@
+.app-header-inner,
+.pv-brand {
+    display: flex;
+    align-items: center;
+}
+
+.app-header-inner {
+    min-height: var(--header-height);
+    padding-block: 10px;
+    justify-content: space-between;
+    gap: clamp(12px, 2vw, 24px);
+    color: var(--ink);
+}
+
+.app-header-name,
+.pv-brand {
+    font-size: 26px
+}
+
+.app-header-name {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 4px clamp(10px, 1vw, 18px);
+}
+
+.app-page-title {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: clamp(10px, 1vw, 18px);
+    color: var(--ink);
+    font-size: .88em;
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -.035em;
+    overflow-wrap: anywhere;
+}
+
+.app-page-title span {
+    flex: none;
+    color: var(--blue);
+    font-weight: 520;
+    letter-spacing: -.08em;
+    user-select: none;
+}
+
+.pv-brand {
+    font-weight: 785;
+    line-height: 1.16;
+    letter-spacing: -.055em;
+    flex-shrink: 0;
+}
+
+.pv-brand span {
+    color: var(--bright)
+}
+
+.app-header .app-login {
+    flex: none;
+    font-size: clamp(15px, .72vw, 19px);
+    padding-inline: clamp(16px, 1.8vw, 24px);
+}
+
+.account-email {
+    flex: none;
+    max-width: 34%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    user-select: text;
+    color: var(--body);
+    font-size: clamp(14px, .84vw, 18px);
+    font-weight: 560;
+    margin-left: auto;
+}
+
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 11;
+    background: var(--top-fade-color);
+    backdrop-filter: blur(12px);
+}
+
+.app-header::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    height: var(--top-edge);
+    pointer-events: none;
+    background: var(--top-gradient, linear-gradient(to bottom, var(--top-fade-color), transparent));
+}
+
+@media (min-width: 1921px),
+(min-width: 1500px) and (min-aspect-ratio: 2/1) {
+
+    .app-header-name,
+    .pv-brand {
+        font-size: clamp(26px, 1.2vw, 34px)
+    }
+}
+
+@media (max-width: 1180px) {
+
+    .app-header-name,
+    .pv-brand {
+        font-size: 23px
+    }
+}
+
+@media (max-width: 760px) {
+
+    .app-header-name,
+    .pv-brand {
+        font-size: 21px
+    }
+
+    .app-header .app-login {
+        padding-inline: 15px;
+        font-size: 14px
+    }
+
+    .app-header-name {
+        flex-wrap: wrap;
+        column-gap: 8px
+    }
+
+    .app-page-title {
+        gap: 8px
+    }
+
+    .app-layout:not(.app-layout--guest) .app-header-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-content: center;
+        gap: 3px 12px;
+    }
+
+    .account-email {
+        grid-row: 2;
+        margin-left: 0;
+        max-width: 100%;
+        font-size: 13px
+    }
+
+    .app-header-inner .burger-menu-toggle {
+        grid-area: 1 / 2 / 3 / 3
+    }
+}
+
+@media (min-width: 541px) and (max-width: 760px) {
+    .app-layout[data-home="true"] .app-header-inner {
+        display: flex
+    }
+
+    .app-layout[data-home="true"] .account-email {
+        flex: 0 1 auto;
+        margin-left: auto;
+        font-size: 14px
+    }
+}
+
+@media (max-width: 540px) {
+
+    .app-header-name,
+    .pv-brand {
+        font-size: 19px
+    }
+
+    .app-page-title {
+        font-size: 15px
+    }
+}
+
+@media (max-width: 390px) {
+
+    .app-header-name,
+    .pv-brand {
+        font-size: 18px
+    }
+
+    .app-login .pv-icon {
+        display: none
+    }
+
+    .app-header .app-login {
+        padding-inline: 12px;
+        font-size: 13px
+    }
+}

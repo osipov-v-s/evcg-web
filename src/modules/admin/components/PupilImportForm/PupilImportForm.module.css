@@ -1,0 +1,59 @@
+.form-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.form-wrapper > p {
+    font-size: 20px;
+    padding: 1rem 0px;
+}
+.data-loading-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(100%, 500px);
+    gap: 15px;
+}
+.mapping-fields {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+
+}
+.field {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 0px 0px 15px;
+    border-radius: 5px;
+    gap: 15px;
+    background-color: bisque;
+}
+.default {
+    max-width: 100%;
+    background-color: var(--image-placeholder);
+    padding: 10px;
+    border-radius: 5px;
+}
+.primary {
+    background-color: var(--import-ready);
+}
+.success {
+    background-color: var(--import-done);
+}
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.options :first-child {
+    min-width: 0;
+    max-width: 100%;
+    flex: 3;
+}
+.options :last-child {
+    flex: 1;
+}

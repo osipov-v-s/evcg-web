@@ -1,0 +1,126 @@
+.profile-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.profile-container {
+    overflow-y: auto;
+    scrollbar-width: none;
+    flex: 1;
+}
+
+/* Main flex container */
+.flex-layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bento-gap);
+    margin: 0 auto;
+}
+
+/* Row variants */
+.profile-row {
+    display: flex;
+    gap: var(--bento-gap);
+}
+
+.row-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.row-full {
+    display: block;
+}
+
+/* Cards */
+.profile-card {
+    margin: 0;
+    min-width: 0;
+    background-color: var(--primary-color-50);
+    border-radius: var(--bento-radius);
+    padding: var(--bento-padding);
+    flex: 1;
+}
+
+.profile-card h4 {
+    font-size: clamp(var(--font-size-sm), 0.682rem + 0.77vw, var(--font-size-base));
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary-color);
+    margin: 0 0 10px 10px;
+}
+
+/* Name fields inside card */
+.name-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+.name-fields > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.name-fields h4 {
+    margin-left: 10px;
+}
+
+/* Actions row */
+.profile-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0;
+}
+.full-width-button {
+    width: 100%;
+    justify-content: center;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .row-2,
+    .row-3 {
+        grid-template-columns: 1fr;
+    }
+    
+    .name-fields {
+        grid-template-columns: 1fr;
+    }
+    
+}
+
+@media (max-width: 768px) {
+    
+    .profile-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .profile-actions button {
+        width: 100%;
+    }
+}
+
+.password-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .password-fields {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}

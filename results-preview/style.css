@@ -1,0 +1,255 @@
+/* Общие шапка, меню, шрифт, цвета и размеры приходят из макета каталога. */
+[hidden] { display: none !important }
+#dashboard, .report { display: grid; gap: var(--bento-gap); min-width: 0 }
+#dashboard {
+  grid-template-columns: minmax(320px, .95fr) minmax(0, 2fr);
+  align-items: start;
+}
+main, .modal { font-size: 14px }
+.modal h2, #empty h2 { font-size: 18px }
+.modal .btn, #empty .btn { font-size: 13px }
+.summary .meta { font-size: 12px; max-width: 67% }
+#dashboard .card { padding: var(--bento-padding) }
+#dashboard h2, #chart { font-size: clamp(16px, 1.25vw, 21px) }
+.count, .score-label, .chart-head, .chart-head button, .vr-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.count span, .score-label b {
+  color: var(--blue);
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.library .meter { width: 100%; margin-top: 15px; gap: 5px }
+.choices {
+  display: grid;
+  gap: 6px;
+  margin: clamp(18px, 1.6vw, 28px) -10px 12px;
+}
+.choices a {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1vw, 18px);
+  border-radius: 17px;
+  padding: clamp(12px, 1vw, 18px);
+  font-size: clamp(13px, .96vw, 16px);
+  font-weight: 660;
+  letter-spacing: -.02em;
+}
+.choices a span { overflow-wrap: anywhere }
+.choices time { display: block; font-size: max(12px, .84em); font-weight: 530; color: var(--field-muted); margin-top: 3px }
+.choices a > .icon:first-child {
+  width: 2.85em;
+  height: 2.85em;
+  padding: .62em;
+  background: var(--segment-track);
+  color: var(--body);
+  border-radius: 15px;
+}
+.choices a > .icon:last-child, .vr-link .icon:last-child { margin-left: auto; width: 19px; height: 19px }
+.choices a:hover { background: var(--page-bg); color: var(--blue) }
+.choices a[aria-current] { background: var(--light); color: var(--blue) }
+.choices a[aria-current] > .icon:first-child { background: var(--action-bg); color: white }
+.vr-link {
+  padding-top: 16px;
+  min-height: 48px;
+  color: var(--body);
+  font-size: clamp(13px, .92vw, 15px);
+  font-weight: 610;
+  letter-spacing: -.015em;
+  border-top: 1px solid var(--hair);
+}
+.vr-link:hover { color: var(--blue) }
+
+/* Краткий вывод и пример из школьной жизни. */
+.summary { position: relative; isolation: isolate; overflow: hidden }
+#cover {
+  z-index: -1;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 48%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 89% center;
+  mask-image: linear-gradient(90deg, transparent, #000 44%);
+  opacity: var(--cover-image-opacity);
+}
+#dashboard #test {
+  font-size: clamp(13px, 1vw, 16px);
+  color: var(--blue);
+  letter-spacing: -.015em;
+}
+#title {
+  margin-block: clamp(18px, 1.4vw, 27px) 12px;
+  font-size: clamp(24px, 2.05vw, 36px);
+  line-height: 1.09;
+  letter-spacing: -.045em;
+  max-width: 70%;
+  text-wrap: balance;
+}
+#summary { font-size: clamp(14px, .98vw, 17px); line-height: 1.55; letter-spacing: -.01em }
+#summary { max-width: 62% }
+/* Длина полос сопоставима только внутри выбранного теста. */
+.breakdown { display: flex; flex-direction: column; container-type: inline-size }
+.chart-body:has(#eysenck:not([hidden])) {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--bento-gap);
+}
+#eysenck { width: min(100%, 390px); justify-self: center }
+#eysenck svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  text-anchor: middle;
+  font-size: 15px;
+  font-weight: 580;
+  fill: var(--body);
+}
+#sector { fill: color-mix(in srgb, var(--bright) 16%, var(--light)) }
+.rings { fill: none; stroke: color-mix(in srgb, var(--field-muted) 27%, transparent); stroke-width: 1.2 }
+.rings path { stroke: var(--field-muted); stroke-width: 1.5 }
+#eysenck .types, .coordinates {
+  fill: var(--ink);
+  font-weight: 650;
+  paint-order: stroke;
+  stroke: var(--segment-track);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+#eysenck .selected, .coordinates { fill: var(--blue); font-weight: 750 }
+#eysenck .selected { stroke: var(--light) }
+#projections { fill: none; stroke: var(--blue); stroke-width: 2; stroke-dasharray: 4 4 }
+#point { fill: var(--blue); stroke: var(--primary-color); stroke-width: 3 }
+@container (max-width: 555px) {
+  .chart-body:has(#eysenck:not([hidden])) { grid-template-columns: minmax(0, 1fr) }
+  #eysenck { width: min(100%, 330px) }
+}
+.chart-head { margin-block: -8px 18px; flex-wrap: wrap; row-gap: 0 }
+.chart-head button {
+  min-height: 44px;
+  gap: 7px;
+  font-size: clamp(13px, .9vw, 15px);
+  font-weight: 600;
+  color: var(--blue);
+}
+.chart-head .icon { width: 1.45em; height: 1.45em }
+.chart-head button:hover { text-decoration: underline; text-underline-offset: 4px }
+#average { margin: -6px 0 20px; font-size: 13px; font-weight: 580 }
+#scores {
+  display: grid;
+  gap: clamp(18px, 1.55vw, 30px);
+  list-style: none;
+}
+#scores li, #chart {
+  scroll-margin-block: calc(var(--header-height) + var(--content-top-gap)) var(--bottom-space);
+}
+.score-label { font-size: clamp(14px, 1vw, 17px); letter-spacing: -.015em; align-items: baseline }
+.score-label strong { font-weight: 650; overflow-wrap: anywhere }
+.score-label b { font-size: .94em }
+#scores p { font-size: clamp(13px, .9vw, 15px); margin-top: 7px }
+.track {
+  position: relative;
+  height: clamp(8px, .65vw, 12px);
+  margin-top: 8px;
+  border-radius: 20px;
+  background: var(--segment-track);
+}
+.track i { display: block; width: var(--size); height: 100%; border-radius: inherit; background: var(--bright) }
+#scores:not(.signed) li:not(:first-child) i { background: color-mix(in srgb, var(--bright) 63%, var(--light)) }
+.signed .track::after {
+  content: "";
+  position: absolute;
+  inset: -3px auto -3px 50%;
+  width: 1px;
+  background: var(--field-muted);
+}
+.signed i { position: absolute; left: 50%; border-radius: 0 20px 20px 0 }
+.negative i { left: auto; right: 50%; border-radius: 20px 0 0 20px; background: var(--field-muted) }
+.negative b { color: var(--body) }
+#more { margin-top: clamp(18px, 1.6vw, 28px); font-size: clamp(13px, .9vw, 15px); min-height: 48px }
+#more[aria-expanded="true"] .icon { transform: rotate(180deg) }
+#empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 18px;
+  padding: clamp(28px, 5vw, 78px) var(--bento-padding);
+}
+#empty > .icon { width: 48px; height: 48px; color: var(--blue) }
+#empty p { max-width: 46ch }
+#empty .btn:hover { background: var(--action-hover) }
+
+@media (min-width: 983px) and (max-width: 1210px) {
+  #dashboard { grid-template-columns: 308px minmax(0, 1fr) }
+  #dashboard .card { padding: 22px }
+  .choices a { font-size: 13px; padding: 12px 10px; gap: 8px }
+  #summary { max-width: 65% }
+}
+@media (min-width: 983px) and (max-height: 830px) {
+  .choices { margin-block: 14px 8px }
+  .choices a { padding-block: 10px }
+  #scores { gap: 14px }
+  .chart-head { margin-bottom: 10px }
+  #title { margin-block: 14px 9px }
+  #more { min-height: 44px }
+}
+@media (max-width: 982px) {
+  #dashboard { grid-template-columns: minmax(0, 1fr) }
+  .library { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px }
+  .count { justify-content: flex-start }
+  .library .meter { display: none }
+  .choices { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; gap: 10px }
+  .choices a { background: var(--page-bg) }
+  .choices a:last-child:nth-child(odd) { grid-column: 1 / -1 }
+  .choices a[aria-current] { box-shadow: inset 0 0 0 1px var(--card-border-hover) }
+  .vr-link { grid-area: 1 / 2; border: 0; min-height: 44px; padding: 0; gap: 6px }
+}
+@media (max-width: 760px) {
+  .name { flex-wrap: wrap; row-gap: 3px }
+  #dashboard .library { padding: 12px; gap: 4px }
+  .count, .vr-link { padding-inline: 6px }
+  .count { font-size: 13px; gap: 6px }
+  #dashboard #library-title { font-size: 14px }
+  .vr-link { font-size: 12px }
+  .vr-link .icon:last-child, .choices a > .icon:last-child { display: none }
+  .choices { gap: 6px }
+  .choices a { padding: 10px; font-size: 13px; gap: 7px }
+  .choices a > .icon:first-child { width: 2.25em; height: 2.25em; padding: .42em; border-radius: 10px }
+  #title { max-width: 75%; font-size: 23px }
+  #summary { max-width: 72% }
+  #cover { mask-image: linear-gradient(90deg, transparent 12%, #000 62%) }
+  .chart-head { margin-bottom: 12px }
+  #more { font-size: 13px; padding-inline: 10px }
+}
+@media (max-width: 540px) {
+  .count h2 { display: none }
+  .count::before { content: "Пройдено" }
+  .count { color: var(--body) }
+  .choices a { text-align: center; justify-content: center; font-size: 12px; padding: 10px 4px; text-wrap: balance }
+  .choices a > .icon:first-child { display: none }
+  .summary .meta { display: grid; gap: 6px; font-size: 12px }
+  #cover {
+    width: 42%;
+    height: 120px;
+    object-position: 81% center;
+    mask-image: linear-gradient(90deg, transparent, #000 47%), linear-gradient(#000 58%, transparent);
+    mask-composite: intersect;
+  }
+  #title { max-width: 80%; font-size: 21px; margin-block: 14px 10px }
+  #summary { max-width: none; font-size: 13px }
+  .chart-head { display: block; margin-block: 0 8px }
+  .chart-head button, #more { font-size: 12px }
+  .score-label { font-size: 13px }
+  #scores p { font-size: 12px }
+}
+@media (max-width: 390px) {
+  .vr-link .icon { display: none }
+  .count, .vr-link { padding-inline: 2px; font-size: 12px }
+  .choices a { letter-spacing: -.03em }
+  .chart-head button { min-height: 42px }
+}
