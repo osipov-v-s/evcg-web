@@ -1,9 +1,7 @@
 import { saveAs } from "file-saver";
-<<<<<<<< HEAD:src/utils/convertData/export/exportToJson.ts
-import { AccountsTests } from "../../../types/account/account";
-========
+
 import { AccountsTests } from "../../types/account.types";
->>>>>>>> uiRed:src/shared/lib/export/exportToJson.ts
+
 
 export const exportToJson = <T>(data: T[], filename: string = "result") => {
     if (!data.length) {
