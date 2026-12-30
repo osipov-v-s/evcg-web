@@ -73,6 +73,7 @@ const options: Grade[] = ["", "н/а", 3, 4, 5]
 
 export const SubjectsPanel: FC<SubjectProps> = ({ pupilSubjects, setPupilSubjects }) => {
     const { getToken } = useAuth()
+    const [isSaving, setIsSaving] = useState<boolean>(false)
 
     // Simplified grade update
     const updateGrade = (subjectName: string, classNumber: number, grade: Grade) => {
@@ -101,12 +102,14 @@ export const SubjectsPanel: FC<SubjectProps> = ({ pupilSubjects, setPupilSubject
 
     // Save data
     const saveData = async () => {
+        
         const data = pupilSubjects.map(subject => ({
             ...subject,
             grades: subject.grades.filter(g => g.grade !== '' && g.grade !== undefined)
         }))
 
         try {
+            setIsSaving(true)
             const token = getToken()
             if (!token) throw new Error("empty token")
             
@@ -121,6 +124,8 @@ export const SubjectsPanel: FC<SubjectProps> = ({ pupilSubjects, setPupilSubject
         } catch (err) {
             console.error(err)
             toast.error("Не удалось сохранить оценки")
+        } finally {
+            setIsSaving(false)
         }
     }
      return (
@@ -248,8 +253,8 @@ export const SubjectsPanel: FC<SubjectProps> = ({ pupilSubjects, setPupilSubject
             </div>
 
             <div className="study-options">
-                <button className="save-button" onClick={saveData}>
-                    Сохранить оценки
+                <button disabled = {isSaving ? true : false} className="save-button" onClick={saveData}>
+                    {isSaving ? "Сохраняем..." : "Сохранить"}
                 </button>
             </div>
             <Toaster />
