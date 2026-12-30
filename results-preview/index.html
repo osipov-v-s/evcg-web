@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Результаты тестов · ПрофиВектор</title>
+  <link rel="stylesheet" href="../tests-preview/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="report.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow-diagonal" viewBox="0 0 32 32"><path d="M6 26L26 6M8 6H26V24"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 32 32"><path d="M4 16H28M18 6L28 16L18 26"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 32 32"><path d="M16 7C15 1 7 3 7 9Q1 11 4 17Q1 23 7 25C8 30 15 30 16 25C17 30 24 30 25 25Q31 23 28 17Q31 11 25 9C25 3 17 1 16 7ZM16 7V25M7 9Q11 9 11 13M25 9Q21 9 21 13M7 25Q7 19 11 19M25 25Q25 19 21 19"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 32 32"><path d="M6 27V16M16 27V5M26 27V11"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 32 32"><path d="M6 11L16 21L26 11"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 32 32"><path d="M11 6L21 16L11 26"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 32 32"><path d="M3.5 16a12.5 12.5 0 1 0 25 0a12.5 12.5 0 1 0 -25 0ZM16 8V16L21 19"/></symbol>
+    <symbol id="i-close" viewBox="0 0 32 32"><path d="M6 6L26 26M26 6L6 26"/></symbol>
+    <symbol id="i-education" viewBox="0 0 32 32"><path d="M3 12L16 5L29 12L16 19ZM7.5 14.5V22Q16 29 24.5 22V14.5M29 12V21"/></symbol>
+    <symbol id="i-home" viewBox="0 0 32 32"><path d="M4 14Q4 12.6 5.2 11.6L14 4.3Q16 2.6 18 4.3L26.8 11.6Q28 12.6 28 14V24Q28 28 24 28H20V20Q20 18 18 18H14Q12 18 12 20V28H8Q4 28 4 24Z"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 32 32"><path d="M16 4H8Q4 4 4 8V24Q4 28 8 28H16M12 16H29M23 10L29 16L23 22"/></symbol>
+    <symbol id="i-map" viewBox="0 0 32 32"><path d="M3 8L12 4L20 8L29 4V24L20 28L12 24L3 28ZM12 4V24M20 8V28"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 32 32"><path d="M4 7H28M4 16H28M4 25H28"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 32 32"><path d="M18 3A13 13 0 1 0 29 19A10.7 10.7 0 0 1 18 3Z"/></symbol>
+    <symbol id="i-profile" viewBox="0 0 32 32"><path d="M10 9.5a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM4.6 26C5.4 20.7 9.8 18.8 16 18.8S26.6 20.7 27.4 26Q27.6 28 25.5 28H6.5Q4.4 28 4.6 26Z"/></symbol>
+    <symbol id="i-question" viewBox="0 0 32 32"><path d="M4 23A12.5 12.5 0 1 1 10 27L3 29ZM12 12C12 6.5 21 7 20 12Q20 14 17 15.5Q16 16 16 18M16 22V22.3"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 32 32"><path d="M16 3C32 3 33 21 23 21H20Q17 21 18 25Q19 29 15 29C-1 28 -1 4 16 3ZM7.7 17a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0ZM10.7 10.5a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0ZM17.7 9.5a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0ZM22.7 15a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z"/></symbol>
+    <symbol id="i-engineering" viewBox="0 0 32 32"><path d="M13 3H19L20 6.2L23 7.9L26.2 7.2L29.1 12.2L26.7 14.6V17.4L29.1 19.8L26.2 24.8L23 24.1L20 25.8L19 29H13L12 25.8L9 24.1L5.8 24.8L2.9 19.8L5.3 17.4V14.6L2.9 12.2L5.8 7.2L9 7.9L12 6.2ZM11.3 16a4.7 4.7 0 1 0 9.4 0a4.7 4.7 0 1 0 -9.4 0Z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 32 32"><path d="M3 16a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM20 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM20 25a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM10.5 14L20.5 9M10.5 18L20.5 23"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 32 32"><path d="M10 16a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM16 3V6M16 26V29M3 16H6M26 16H29M6.8 6.8L9 9M23 23L25.2 25.2M6.8 25.2L9 23M23 9L25.2 6.8"/></symbol>
+    <symbol id="i-team" viewBox="0 0 32 32"><path d="M6.6 10a5.4 5.4 0 1 0 10.8 0a5.4 5.4 0 1 0 -10.8 0ZM3 25C3.9 20.7 7 18.5 12 18.5S20.1 20.7 21 25Q21.4 27 19 27H5Q2.6 27 3 25ZM21 5.3C27.4 5.7 27.4 15 21 15.4M23.5 19Q28.8 20.5 29 25Q29 27 27 27H25"/></symbol>
+    <symbol id="i-test" viewBox="0 0 32 32"><path d="M11.5 6H9Q5.5 6 5.5 9.5V25Q5.5 28.5 9 28.5H23Q26.5 28.5 26.5 25V9.5Q26.5 6 23 6H20.5V7Q20.5 8.5 19 8.5H13Q11.5 8.5 11.5 7ZM11.5 6V5Q11.5 3 13.5 3H18.5Q20.5 3 20.5 5V6M11 18L14.5 21.5L21.5 14.5"/></symbol>
+    <symbol id="i-vr" viewBox="0 0 32 32"><path d="M8 7H24Q28 7 28.5 11L29 21Q29 25 25 25H21.5Q20 25 19 23L17.7 20.8Q16 18.5 14.3 20.8L13 23Q12 25 10.5 25H7Q3 25 3 21L3.5 11Q4 7 8 7ZM7.6 15a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0ZM19.6 15a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap top">
+      <div class="name">
+        <a class="brand" href="../home-preview/index.html">Профи<span>Вектор</span></a>
+        <h1><span aria-hidden="true">//</span> Результаты тестов</h1>
+      </div>
+      <span class="email">alex.smirnov@example.com</span>
+      <button type="button" class="square burger" popovertarget="navigation" aria-label="Открыть меню"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="dashboard">
+      <section class="card library" aria-labelledby="library-title">
+        <div class="count">
+          <h2 id="library-title">Пройденные тесты</h2>
+          <span>5 из 9</span>
+        </div>
+        <div class="meter" aria-hidden="true"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i></i><i></i><i></i><i></i></div>
+        <nav class="choices" aria-label="Выбери результат">
+          <a href="#temperament">
+            <svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg>
+            <span>Темперамент<time datetime="2026-12-26">26 декабря 2026</time></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a>
+          <a href="#group-roles">
+            <svg class="icon" aria-hidden="true"><use href="#i-team"/></svg>
+            <span>Групповые роли<time datetime="2026-12-24">24 декабря 2026</time></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a>
+          <a href="#engineering-thinking">
+            <svg class="icon" aria-hidden="true"><use href="#i-engineering"/></svg>
+            <span>Инженерное мышление<time datetime="2026-12-22">22 декабря 2026</time></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a>
+          <a href="#intellectual-potential">
+            <svg class="icon" aria-hidden="true"><use href="#i-brain"/></svg>
+            <span>Интеллектуальный потенциал<time datetime="2026-12-21">21 декабря 2026</time></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a>
+          <a href="#interests-map">
+            <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>
+            <span>Карта интересов<time datetime="2026-12-19">19 декабря 2026</time></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a>
+        </nav>
+        <a class="vr-link" href="../tests-preview/index.html#vr"><svg class="icon" aria-hidden="true"><use href="#i-vr"/></svg>Результаты VR-тестов<svg class="icon" aria-hidden="true"><use href="#i-arrow-diagonal"/></svg></a>
+      </section>
+
+      <article class="report" aria-labelledby="test">
+        <section class="card summary" aria-live="polite" aria-atomic="true">
+          <img alt="" id="cover">
+          <div class="meta">
+            <h2 id="test"></h2>
+            <span id="elapsed"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span id="duration"></span></span>
+          </div>
+          <h3 id="title"></h3>
+          <p id="summary"></p>
+        </section>
+        <section class="card breakdown" aria-labelledby="chart">
+          <div class="chart-head">
+            <h3 id="chart"></h3>
+            <button type="button" popovertarget="help"><svg class="icon" aria-hidden="true"><use href="#i-question"/></svg>Как читать баллы?</button>
+          </div>
+          <p id="average" hidden></p>
+          <div class="chart-body">
+            <div id="eysenck" hidden>
+              <svg viewBox="0 0 360 360" role="img" aria-labelledby="circle-title" aria-describedby="circle-description">
+                <title id="circle-title">Круг Айзенка</title>
+                <desc id="circle-description"></desc>
+                <circle cx="180" cy="180" r="144" fill="var(--segment-track)"/>
+                <path id="sector" d="M180 180H324A144 144 0 0 1 180 324Z"/>
+                <g class="rings">
+                  <circle cx="180" cy="180" r="48"/>
+                  <circle cx="180" cy="180" r="96"/>
+                  <circle cx="180" cy="180" r="144"/>
+                  <path d="M36 180H324M180 36V324"/>
+                </g>
+                <g class="axis-labels">
+                  <text x="180" y="21">Нестабильность</text>
+                  <text x="180" y="350">Стабильность</text>
+                  <text transform="translate(20 180) rotate(-90)">Интроверсия</text>
+                  <text transform="translate(340 180) rotate(90)">Экстраверсия</text>
+                </g>
+                <g class="types">
+                  <text x="104" y="93">Меланхолик</text>
+                  <text x="256" y="93">Холерик</text>
+                  <text x="104" y="277">Флегматик</text>
+                  <text x="256" y="277">Сангвиник</text>
+                </g>
+                <path id="projections"/>
+                <g class="coordinates">
+                  <text id="ext-value"></text>
+                  <text id="neu-value"></text>
+                </g>
+                <circle id="point" r="8"/>
+              </svg>
+            </div>
+            <ol id="scores"></ol>
+          </div>
+          <button type="button" class="btn soft" id="more" aria-controls="scores" aria-expanded="false">
+            <span></span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+        </section>
+      </article>
+    </div>
+
+    <section class="card" id="empty" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>
+      <h2>Результатов пока нет</h2>
+      <p>Пройди первый психологический тест. Здесь появятся твои баллы и разбор результата.</p>
+      <a class="btn" href="../tests-preview/index.html#common">Выбрать тест<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </section>
+  </main>
+
+  <template id="score">
+    <li>
+      <div class="score-label"><strong></strong><b></b></div>
+      <div class="track" aria-hidden="true"><i></i></div>
+      <p></p>
+    </li>
+  </template>
+
+  <div popover class="modal" role="dialog" aria-labelledby="help-title" id="help">
+    <div class="modal-head">
+      <h2 id="help-title">Как читать баллы?</h2>
+      <button type="button" class="square" popovertarget="help" popovertargetaction="hide" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="description" id="explanation"></div>
+    <button type="button" class="btn soft" popovertarget="help" popovertargetaction="hide">Понятно</button>
+  </div>
+
+  <nav class="dock" aria-label="Основное меню">
+      <a href="../home-preview/index.html"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Домой</a>
+      <a href="../study-preview/index.html"><svg class="icon" aria-hidden="true"><use href="#i-education"/></svg>Учёба</a>
+      <div class="formats"><a href="../tests-preview/index.html"><svg class="icon" aria-hidden="true"><use href="#i-test"/></svg>Тесты<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
+        <div class="submenu"><a href="../tests-preview/index.html#common"><svg class="icon" aria-hidden="true"><use href="#i-brain"/></svg>Психологические тесты</a><a href="../tests-preview/index.html#vr"><svg class="icon" aria-hidden="true"><use href="#i-vr"/></svg>VR-тесты</a></div>
+      </div>
+      <button type="button" popovertarget="about"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>Подбор профессии</button>
+      <a href="index.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Результаты</a>
+      <a href="../profile-preview/index.html"><svg class="icon" aria-hidden="true"><use href="#i-profile"/></svg>Профиль</a>
+      <button type="button" popovertarget="about"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>Выход</button>
+  </nav>
+
+  <label class="square theme" title="Сменить тему">
+    <input class="sr" type="checkbox" id="dark" aria-label="Тёмная тема">
+    <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>
+  </label>
+
+  <aside id="navigation" popover class="modal drawer" aria-labelledby="menu-title">
+    <div class="modal-head">
+      <h2 id="menu-title">Меню</h2>
+      <button type="button" class="square" popovertarget="navigation" popovertargetaction="hide" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav aria-label="Мобильное меню">
+      <a href="../home-preview/index.html"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Домой</a>
+      <a href="../study-preview/index.html"><svg class="icon" aria-hidden="true"><use href="#i-education"/></svg>Учёба</a>
+      <a href="../tests-preview/index.html"><svg class="icon" aria-hidden="true"><use href="#i-test"/></svg>Тесты</a>
+      <button type="button" popovertarget="about"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>Подбор профессии</button>
+      <a href="index.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Результаты</a>
+      <a href="../profile-preview/index.html"><svg class="icon" aria-hidden="true"><use href="#i-profile"/></svg>Профиль</a>
+      <button type="button" popovertarget="about"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>Выход</button>
+    </nav>
+  </aside>
+
+  <div popover class="modal" role="dialog" aria-labelledby="about-title" id="about">
+    <div class="modal-head">
+      <h2 id="about-title">Макет раздела «Результаты»</h2>
+      <button type="button" class="square" popovertarget="about" popovertargetaction="hide" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <p>Здесь показаны примеры пяти работ. Подбор профессии и выход из аккаунта доступны в приложении.</p>
+    <button type="button" class="btn" popovertarget="about" popovertargetaction="hide">Понятно</button>
+  </div>
+</body>
+</html>

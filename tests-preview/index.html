@@ -60,8 +60,8 @@
       </nav>
       <div class="controls common">
         <div class="progress">
-          <span>Пройдено <strong>2 из 9</strong></span>
-          <div class="meter" aria-hidden="true"><i class="filled"></i><i class="filled"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span>Пройдено <strong>5 из 9</strong></span>
+          <div class="meter" aria-hidden="true"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i></i><i></i><i></i><i></i></div>
         </div>
         <label class="filter">
           <input type="checkbox" id="hide-common" role="switch">
@@ -82,7 +82,7 @@
 
     <!-- Единая карточка .test для обоих форматов. .open-test задаёт основное действие. -->
     <section class="grid common" id="common" aria-label="Психологические тесты" tabindex="-1">
-      <article class="card test" id="temperament">
+      <article class="card test finished" id="temperament">
         <div class="test-cover">
           <img class="landscape" src="assets/temperament-image.webp" loading="lazy" alt="">
         </div>
@@ -90,6 +90,7 @@
         <div class="foot">
           <div class="meta"><span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>10&nbsp;мин</span><span><svg class="icon" aria-hidden="true"><use href="#i-file-question"/></svg>57&nbsp;вопросов</span></div>
           <div class="actions">
+            <button type="button" class="btn complete" popovertarget="result-temperament" aria-label="Пройдено. Результат теста «Темперамент»"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Результат</button>
             <button type="button" class="btn open-test soft" popovertarget="intro-temperament" aria-label="К тесту «Темперамент»">К тесту<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           </div>
         </div>
@@ -109,7 +110,7 @@
         </div>
       </article>
 
-      <article class="card test" id="engineering-thinking">
+      <article class="card test finished" id="engineering-thinking">
         <div class="test-cover">
           <img class="landscape" src="assets/engineer-thinking-image.webp" loading="lazy" alt="">
         </div>
@@ -117,6 +118,7 @@
         <div class="foot">
           <div class="meta"><span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>25&nbsp;мин</span><span><svg class="icon" aria-hidden="true"><use href="#i-file-question"/></svg>70&nbsp;заданий</span></div>
           <div class="actions">
+            <button type="button" class="btn complete" popovertarget="result-engineering-thinking" aria-label="Пройдено. Результат теста «Инженерное мышление»"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Результат</button>
             <button type="button" class="btn open-test soft" popovertarget="intro-engineering-thinking" aria-label="К тесту «Инженерное мышление»">К тесту<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           </div>
         </div>
@@ -135,7 +137,7 @@
         </div>
       </article>
 
-      <article class="card test" id="intellectual-potential">
+      <article class="card test finished" id="intellectual-potential">
         <div class="test-cover">
           <img class="landscape" src="assets/common-tests-ph-image.webp" loading="lazy" alt="">
         </div>
@@ -143,6 +145,7 @@
         <div class="foot">
           <div class="meta"><span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>12&nbsp;мин</span><span><svg class="icon" aria-hidden="true"><use href="#i-file-question"/></svg>29&nbsp;заданий</span></div>
           <div class="actions">
+            <button type="button" class="btn complete" popovertarget="result-intellectual-potential" aria-label="Пройдено. Результат теста «Интеллектуальный потенциал»"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Результат</button>
             <button type="button" class="btn open-test soft" popovertarget="intro-intellectual-potential" aria-label="К тесту «Интеллектуальный потенциал»">К тесту<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           </div>
         </div>
@@ -292,7 +295,7 @@
         <div class="submenu"><a href="#common"><svg class="icon" aria-hidden="true"><use href="#i-brain"/></svg>Психологические тесты</a><a href="#vr"><svg class="icon" aria-hidden="true"><use href="#i-vr"/></svg>VR-тесты</a></div>
       </div>
       <button type="button" popovertarget="about"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>Подбор профессии</button>
-      <button type="button" popovertarget="results"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Результаты</button>
+      <a href="../results-preview/index.html"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Результаты</a>
       <a href="../profile-preview/index.html"><svg class="icon" aria-hidden="true"><use href="#i-profile"/></svg>Профиль</a>
       <button type="button" popovertarget="about"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>Выход</button>
   </nav>
@@ -312,7 +315,7 @@
       <a href="../study-preview/index.html"><svg class="icon" aria-hidden="true"><use href="#i-education"/></svg>Учёба</a>
       <button type="button" aria-current="page" popovertarget="navigation" popovertargetaction="hide"><svg class="icon" aria-hidden="true"><use href="#i-test"/></svg>Тесты</button>
       <button type="button" popovertarget="about"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>Подбор профессии</button>
-      <button type="button" popovertarget="results"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Результаты</button>
+      <a href="../results-preview/index.html"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Результаты</a>
       <a href="../profile-preview/index.html"><svg class="icon" aria-hidden="true"><use href="#i-profile"/></svg>Профиль</a>
       <button type="button" popovertarget="about"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>Выход</button>
     </nav>
@@ -495,6 +498,16 @@
   </div>
 
   <!-- Примеры сохранённых работ. -->
+  <div popover class="modal" role="dialog" aria-labelledby="result-temperament-title" id="result-temperament">
+    <div class="modal-head">
+      <h2 id="result-temperament-title"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg>Темперамент</h2>
+      <button type="button" class="square" popovertarget="result-temperament" popovertargetaction="hide" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="outcome"><small><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Пример результата</small><h3>Сангвиник</h3><p>Судя по ответам, тебе легко заводить знакомства и привыкать к переменам.</p></div>
+    <a class="btn" href="../results-preview/index.html#temperament">Подробный разбор<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    <button type="button" class="btn soft" popovertarget="intro-temperament"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg>Пройти ещё раз</button>
+  </div>
+
   <div popover class="modal" role="dialog" aria-labelledby="result-group-roles-title" id="result-group-roles">
     <div class="modal-head">
       <h2 id="result-group-roles-title"><svg class="icon" aria-hidden="true"><use href="#i-team"/></svg>Групповые роли</h2>
@@ -502,7 +515,28 @@
     </div>
     <div class="outcome"><small><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Пример результата</small><h3>Мыслитель</h3><p>В совместных проектах тебе нравится искать необычные решения. Когда класс готовит выставку, ты можешь предложить превратить её в квест.</p></div>
     <p>Попробуй на следующей встрече предложить две идеи и обсудить обе с командой.</p>
+    <a class="btn" href="../results-preview/index.html#group-roles">Подробный разбор<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     <button type="button" class="btn soft" popovertarget="intro-group-roles"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg>Пройти ещё раз</button>
+  </div>
+
+  <div popover class="modal" role="dialog" aria-labelledby="result-engineering-thinking-title" id="result-engineering-thinking">
+    <div class="modal-head">
+      <h2 id="result-engineering-thinking-title"><svg class="icon" aria-hidden="true"><use href="#i-engineering"/></svg>Инженерное мышление</h2>
+      <button type="button" class="square" popovertarget="result-engineering-thinking" popovertargetaction="hide" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="outcome"><small><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Пример результата</small><h3>49 из 70 баллов</h3><p>Верно решено 70% заданий.</p></div>
+    <a class="btn" href="../results-preview/index.html#engineering-thinking">Подробный разбор<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    <button type="button" class="btn soft" popovertarget="intro-engineering-thinking"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg>Пройти ещё раз</button>
+  </div>
+
+  <div popover class="modal" role="dialog" aria-labelledby="result-intellectual-potential-title" id="result-intellectual-potential">
+    <div class="modal-head">
+      <h2 id="result-intellectual-potential-title"><svg class="icon" aria-hidden="true"><use href="#i-brain"/></svg>Интеллектуальный потенциал</h2>
+      <button type="button" class="square" popovertarget="result-intellectual-potential" popovertargetaction="hide" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="outcome"><small><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Пример результата</small><h3>112 баллов</h3><p>В среднем за четыре попытки — 108 баллов.</p></div>
+    <a class="btn" href="../results-preview/index.html#intellectual-potential">Подробный разбор<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    <button type="button" class="btn soft" popovertarget="intro-intellectual-potential"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg>Пройти ещё раз</button>
   </div>
 
   <div popover class="modal" role="dialog" aria-labelledby="result-interests-map-title" id="result-interests-map">
@@ -512,6 +546,7 @@
     </div>
     <div class="outcome"><small><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Пример результата</small><h3>Робототехника и ИТ</h3><p>Среди твоих ответов часто встречаются занятия, где нужно придумать устройство и научить его выполнять команды.</p></div>
     <p>Попробуй запрограммировать виртуального робота, чтобы он нашёл выход из лабиринта.</p>
+    <a class="btn" href="../results-preview/index.html#interests-map">Подробный разбор<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     <button type="button" class="btn soft" popovertarget="intro-interests-map"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg>Пройти ещё раз</button>
   </div>
 
@@ -605,16 +640,6 @@
     </div>
     <p>После занятия ты набрал на 4 балла больше за знания. Интерес к профессии тоже вырос. Вспомни, какая часть работы спасателя увлекла тебя сильнее всего.</p>
     <a class="btn soft" href="single-choice.html?test=vr&amp;profession=rescuer&amp;stage=after">Повторить опрос после VR<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-  </div>
-
-  <div popover class="modal" role="dialog" aria-labelledby="results-title" id="results">
-    <div class="modal-head">
-      <h2 id="results-title"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Результаты</h2>
-      <button type="button" class="square" popovertarget="results" popovertargetaction="hide" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
-    </div>
-    <p>В этом примере пройдены два психологических теста.</p>
-    <button type="button" class="btn soft" popovertarget="result-group-roles">Групповые роли<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-    <button type="button" class="btn soft" popovertarget="result-interests-map">Карта интересов<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
   </div>
 
   <div popover class="modal" role="dialog" aria-labelledby="about-title" id="about">
