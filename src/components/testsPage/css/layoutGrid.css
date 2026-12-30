@@ -1,81 +1,77 @@
-/* СЕТКА - ПРОГРЕСС БАР, СЕТКА КАРТОЧЕК ТЕСТОВ, ИНДИКАТОР ПРОКРУТКИ */
 .test-container {
     display: grid;
-    grid-template-rows: 20px auto;
-    grid-template-areas:
-        "switch"
-        "cards";
-    gap: 35px;
+    grid-template-columns: minmax(0, auto) 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 16px;
     width: 100%;
     height: 100%;
-    box-sizing: border-box;
+    padding: 4px;
+    color: var(--page-ink);
+}
+
+.test-tabs, .catalog-controls, .catalog-progress, .catalog-filter, .test-tabs button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .test-tabs {
-    grid-area: switch;
-    height: 20px;
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
+    justify-self: start;
+    align-self: center;
+    border-radius: 16px;
+    background: white;
+    padding: 4px;
 }
 
-.test-tabs .tab-btn {
-    cursor: pointer;
-    text-decoration: underline;
+.test-tabs button {
+    justify-content: center;
+    padding: 8px 14px;
+    min-height: 44px;
+    border-radius: 12px;
+    font-weight: 650;
+    line-height: 1.2;
 }
 
-.test-tabs .tab-btn.active {
-    color: var(--accent-color-500);
-}
+.test-tabs button[aria-pressed="true"] { background: var(--page-blue); color: white; }
+.test-tabs svg { width: 20px; flex-shrink: 0; }
+
+.catalog-controls { justify-content: flex-end; flex-wrap: wrap; gap: 16px; }
+.catalog-progress, .catalog-filter { font-size: .85rem; font-weight: 600; }
+.catalog-progress { flex-direction: column; align-items: start; gap: 3px; }
+.catalog-progress progress { width: 120px; height: 8px; accent-color: var(--page-blue); }
+.catalog-filter input { appearance: auto; accent-color: var(--page-blue); width: 18px; height: 18px; }
 
 .test-grid {
-    grid-area: cards;
+    grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: calc(50% - 5px);
-    gap: 10px;
-    width: 100%;
-    height: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: 14px;
     overflow-y: auto;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    border-radius: 15px;
+    scrollbar-width: thin;
+    padding: 4px;
 }
 
-.test-grid::-webkit-scrollbar {
-    display: none;
+.catalog-guide, .catalog-message {
+    padding: 24px;
+    background: var(--page-tint);
+    border-radius: var(--page-radius);
 }
 
-@media (max-width: 1260px) {
-    .test-indicator {
-        background-color: transparent;
-        height: auto;
+.catalog-guide h2 { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; }
+.catalog-guide ol { list-style: decimal; margin: 14px 0 0 22px; color: var(--page-text); }
+.catalog-guide li + li { margin-top: 6px; }
+.catalog-message { grid-column: 1 / -1; }
+
+@media (max-width: 760px) {
+    .test-container {
+        display: flex;
+        flex-direction: column;
+        overflow: auto;
     }
-}
-
-@media (max-width: 996px) {
-    .test-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 768px) {
-    .test-grid {
-        grid-template-columns: repeat(1, 1fr);
-        grid-auto-rows: calc(33% - 5px);
-    }
-}
-
-@media (max-height: 750px) {
-    .test-indicator {
-        background-color: transparent;
-        height: auto;
-    }
-}
-
-@media (max-height: 400px) {
-    .test-grid {
-        grid-auto-rows: calc(50% - 5px);
-    }
+    .catalog-controls { justify-content: space-between; }
+    .test-tabs { align-self: stretch; }
+    .test-tabs button { flex: auto; padding: 8px; font-size: .875rem; }
+    .test-grid { grid-template-columns: 1fr; overflow: visible; }
 }

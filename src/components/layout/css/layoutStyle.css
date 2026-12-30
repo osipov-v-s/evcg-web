@@ -128,3 +128,51 @@
         display: inline-flex;
     }
 }
+
+/* Роли, состав меню и расположение outlet задаёт существующий Layout. */
+.page-layout { height: 100dvh; }
+
+.page-layout, .page-layout .background {
+    background: var(--page-canvas);
+}
+
+.page-layout .header {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    max-width: var(--page-max-width);
+    min-height: 52px;
+}
+
+.page-layout .header-title {
+    flex: 1;
+    justify-content: flex-start;
+    gap: 16px;
+    min-width: 0;
+}
+
+.page-layout .header-title button { margin-left: auto; }
+.page-layout .header-title h4 { font-size: 1rem; text-transform: none; }
+.page-layout .outlet { max-width: var(--page-max-width); }
+
+.page-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--page-ink);
+    font-weight: 750;
+    letter-spacing: -.04em;
+    font-size: 1.25rem;
+}
+
+.page-brand svg { color: var(--page-blue); }
+.page-layout .header > span { overflow-wrap: anywhere; font-size: .85rem; }
+
+@media (max-width: 768px) {
+    .page-layout .header { gap: 8px; }
+    .page-layout .sidebar-button { position: static; transform: none; }
+    .page-layout .header-title { flex-wrap: wrap; gap: 2px 12px; }
+    .page-layout .header > span { display: none; }
+}
+
+.page-layout .outlet:has(> .study-wrapper) { max-width: 1610px; }

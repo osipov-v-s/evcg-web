@@ -1,6 +1,6 @@
 import "./css/authStyle.css"
 
-import { GraduationCap, ArrowLeft } from "lucide-react"
+import { ArrowLeft } from "lucide-react"
 import { Button } from "../ui/reusable/button"
 import { useNavigate } from "react-router-dom"
 import { Toaster } from "react-hot-toast"
@@ -30,8 +30,7 @@ export const RegistrationTypePicker = () => {
         <div className="auth-container">
             <div className="registration-container">
                 <div className="registration-header">
-                    <div className="registration-icon"><GraduationCap size={34} /></div>
-                    <h2>Добро пожаловать!</h2>
+                    <h1>Создание аккаунта</h1>
                     <span>Выберите, кем вы являетесь</span>
                 </div>
 

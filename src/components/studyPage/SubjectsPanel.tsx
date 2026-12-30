@@ -127,24 +127,20 @@ export const SubjectsPanel: FC<SubjectProps> = ({ pupilSubjects, setPupilSubject
         <div className="subjects-panel">
 
             <div className="subjects-table-container">
-                <div className="subjects-table">
+                <table className="subjects-table" aria-label="Оценки и профиль по предметам">
                     <thead>
                         <tr>
-                            <th>Предмет</th>
-                            <th colSpan={7}>Оценки по классам</th>
+                            <th rowSpan={2} scope="col">Предмет</th>
+                            <th colSpan={7} scope="colgroup">Оценки по классам</th>
                             {PROFILE_FIELDS.map(field => (
-                                <th key={field.key}>{field.label}</th>
+                                <th className="subject-profile-heading" rowSpan={2} scope="col" key={field.key}>
+                                    {field.label}
+                                </th>
                             ))}
                         </tr>
                         <tr>
-                            <th></th>
-                            {[5,6,7,8,9,10,11].map(classNum => (
-                                <th key={classNum}><p>{classNum}</p> кл </th>
-                            ))}
-                            {PROFILE_FIELDS.map(field => (
-                                <th key={field.key}>
-
-                                </th>
+                            {[5, 6, 7, 8, 9, 10, 11].map(classNum => (
+                                <th key={classNum} scope="col">{classNum} кл.</th>
                             ))}
                         </tr>
                     </thead>
@@ -155,6 +151,7 @@ export const SubjectsPanel: FC<SubjectProps> = ({ pupilSubjects, setPupilSubject
                                 {subject.grades.map(grade => (
                                     <td key={grade.classNumber}>
                                         <select 
+                                            aria-label={`${subject.name}, ${grade.classNumber} класс`}
                                             value={grade.grade}
                                             className="select-option"
                                             onChange={e => updateGrade(
@@ -174,6 +171,7 @@ export const SubjectsPanel: FC<SubjectProps> = ({ pupilSubjects, setPupilSubject
                                 {PROFILE_FIELDS.map(field => (
                                     <td key={field.key}>
                                         <select
+                                            aria-label={`${subject.name}, ${field.label}`}
                                             value={subject.pupilSubjectProfileDTO[field.key]}
                                             className="select-option"
                                             onChange={(e) => updateProfile(subject.name, field.key, e.target.value)}>
@@ -186,7 +184,7 @@ export const SubjectsPanel: FC<SubjectProps> = ({ pupilSubjects, setPupilSubject
                             </tr>
                         ))}
                     </tbody>
-                </div>
+                </table>
             </div>
 
             <div className="subjects-cards">
@@ -204,6 +202,7 @@ export const SubjectsPanel: FC<SubjectProps> = ({ pupilSubjects, setPupilSubject
                                     <div key={grade.classNumber} className="grade-item">
                                         <span className="grade-label">{grade.classNumber} класс</span>
                                         <select
+                                            aria-label={`${subject.name}, ${grade.classNumber} класс`}
                                             value={grade.grade}
                                             className="select-option"
                                             onChange={(e) => updateGrade(
@@ -231,6 +230,7 @@ export const SubjectsPanel: FC<SubjectProps> = ({ pupilSubjects, setPupilSubject
                                     <div key={field.key} className="profile-item">
                                         <span className="profile-label">{field.label}</span>
                                         <select
+                                            aria-label={`${subject.name}, ${field.label}`}
                                             value={subject.pupilSubjectProfileDTO[field.key] as string}
                                             className="select-option"
                                             onChange={(e) => updateProfile(subject.name, field.key, e.target.value)}

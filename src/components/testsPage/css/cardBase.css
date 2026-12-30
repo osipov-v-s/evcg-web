@@ -1,67 +1,45 @@
-/* КАРТОЧКА ТЕСТА */
+/* Обложки привязаны к стабильным id каталога. Любая новая профессия получает общую VR-обложку. */
+.catalog-cover {
+    --cover: url("../../../res/test-imgs/catalog/common-tests-ph.webp");
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.catalog-cover[data-cover="test-temperament"] { --cover: url("../../../res/test-imgs/catalog/temperament.webp"); }
+.catalog-cover[data-cover="test-group-roles"] { --cover: url("../../../res/test-imgs/catalog/group-roles.webp"); }
+.catalog-cover[data-cover="test-engineering-thinking"] { --cover: url("../../../res/test-imgs/catalog/engineer-thinking.webp"); }
+.catalog-cover[data-cover="test-professional-orientation-klimov"] { --cover: url("../../../res/test-imgs/catalog/proforientation.webp"); }
+.catalog-cover[data-cover^="vr-"] { --cover: url("../../../res/test-imgs/catalog/vr-tests-ph.webp"); }
+
+.catalog-cover::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    width: min(49%, 398px);
+    background: var(--cover) 75% center / cover no-repeat;
+    mask-image: linear-gradient(90deg, transparent, black 52%);
+    pointer-events: none;
+}
+
 .test-card-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    height: 100%;
+    align-items: flex-start;
+    gap: 18px;
+    min-width: 0;
+    padding: clamp(20px, 2.2vw, 34px);
+    border-radius: 24px;
+    background: white;
 }
 
-.test-selection-item {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 100%;
-    height: 100%;
-    padding: 30px;
-    background-color: var(--primary-color-50);
-    border-radius: 15px;
-    box-sizing: border-box;
-    overflow: hidden;
-    cursor: pointer;
-    user-select: none;
-    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+.test-card-wrapper:focus-within, .test-card-wrapper:hover {
+    box-shadow: 0 0 0 2px var(--accent-color-200);
 }
 
-/* СОСТОЯНИЕ: ТЕСТ ЗАБЛОКИРОВАН */
-.test-selection-item.locked {
-    opacity: .5;
-    filter: grayscale(1);
-    cursor: not-allowed;
-}
+.test-card-wrapper:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
-/* СЛЕДЯЩИЙ ИНТЕРАКТИВНЫЙ КРУГ */
-.test-selection-item .hover-circle {
-    position: absolute;
-    top: var(--mouse-y);
-    left: var(--mouse-x);
-    width: 350px;
-    height: 350px;
-    background-color: var(--accent-color-300);
-    border-radius: 50%;
-    filter: blur(40px);
-    transform: translate(-50%, -50%) scale(0);
-    opacity: 0;
-    transition: transform 0.2s ease-in-out, opacity 0.4s ease-in-out;
-    pointer-events: none;
-    z-index: 1;
-}
-
-.test-selection-item:not(.locked):hover .hover-circle {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 1;
-}
-
-.test-selection-item.complete .hover-circle {
-    background-color: var(--scfly-color-300);
-}
-
-@media (max-width: 768px) {
-    .test-selection-item {
-        padding: 20px;
-    }
-
-    .test-selection-item .hover-circle {
-        display: none;
-    }
+@media (max-width: 540px) {
+    .catalog-cover::before { width: 40%; mask-image: linear-gradient(90deg, transparent, black 78%); }
 }

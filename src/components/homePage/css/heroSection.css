@@ -1,111 +1,96 @@
-/*левый нижний элемент секции*/
-.home-grid-item-1-grid .item-1 {
-    background-image: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)), url("../../../res//home-imgs/banner-image.webp");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    color: var(--primary-color-50);
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    justify-content: start;
+.home-hero {
     position: relative;
-    user-select: none;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    align-items: center;
+    min-height: clamp(440px, 40vw, 560px);
+    padding: clamp(24px, 4vw, 56px);
+    border-radius: var(--page-radius);
+    background-color: #e9f4ff;
 }
 
-.home-grid-item-1-grid .item-1 .partner-badge {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    bottom: 30px;
-    right: 30px;
-    padding: 10px;
-    padding-left: 30px;
-    border-radius: 10px;
+.home-hero::before {
+    content: "";
     position: absolute;
-    background-color: rgba(255, 255, 255, .1);
-    backdrop-filter: blur(5px);
-    cursor: pointer;
+    z-index: -1;
+    inset: 0 0 0 33%;
+    background: url("../../../res/home-imgs/banner-image.webp") center / cover;
+    mask-image: linear-gradient(90deg, transparent, black 44%);
 }
 
-.item-1 .partner-badge .partner-badge-text {
-    font-weight: var(--font-weight-normal);
-    font-size: var(--font-size-base);
-    margin-bottom: auto;
-    white-space: pre-line;
-    flex-grow: 1;
-    margin-bottom: 0;
-    max-width: 170px;
-    margin: 0;
-    opacity: .6;
-    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+.home-hero-intro {
+    max-width: 52%;
 }
 
-.partner-logo-wrapper {
-    height: 80px;
+.home-grid .home-kicker, .pv-eyebrow {
+    color: var(--page-blue);
+    font-weight: 700;
+}
+
+.home-hero h1 {
+    margin: 14px 0 22px;
+    font-size: clamp(38px, 5.3vw, 76px);
+    letter-spacing: -.055em;
+    line-height: 1.04;
+}
+
+.home-hero h1 span {
+    color: var(--page-blue);
+}
+
+.home-hero-intro > p {
+    max-width: 45ch;
+}
+
+.home-actions {
+    margin-top: 24px;
+}
+
+.home-fund, .home-stats {
+    position: absolute;
+    right: 24px;
+    border-radius: 14px;
+    background: white;
+    box-shadow: var(--surface-shadow);
+}
+
+.home-fund {
+    top: 24px;
+    width: clamp(95px, 13vw, 175px);
+    overflow: hidden;
+}
+
+.home-stats, .home-stats span {
     display: flex;
     align-items: center;
+    gap: 10px;
 }
 
-.partner-logo-wrapper img {
-    max-height: 100%;
-    width: auto;
-    object-fit: contain;
-    opacity: .6;
-    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+.home-stats {
+    bottom: 24px;
+    padding: 12px 16px;
+    font-size: .875rem;
+    font-weight: 650;
 }
 
-.item-1:hover .partner-badge .partner-badge-text {
-    opacity: 1;
+.home-stats svg {
+    color: var(--page-blue);
 }
 
-.item-1:hover .partner-logo-wrapper img {
-    transform: scale(1.05);
-    opacity: 1;
-}
-
-
-
-@media (max-width: 699px) {
-    .home-grid-item-1-grid .item-1 {
-        gap: 12px;
-        padding: 20px;
+@media (max-width: 760px) {
+    .home-hero {
+        padding: 24px 20px calc(48vw + 30px);
     }
 
-    .home-grid-item-1-grid .item-1 .partner-badge {
-        position: static;
-        width: 100%;
-        margin-top: auto;
-        padding: 8px 12px;
-        box-sizing: border-box;
+    .home-hero::before {
+        inset: auto 0 0;
+        height: 49vw;
+        mask-image: linear-gradient(180deg, transparent, black 24%);
     }
 
-    .partner-logo-wrapper {
-        height: 60px;
-        display: flex;
-        align-items: center;
-    }
-
-    .item-1 .partner-badge .partner-badge-text {
-        font-size: var(--font-size-xs);
-        max-width: 130px;
-    }
+    .home-hero-intro { max-width: none; }
+    .home-fund { top: auto; bottom: 18px; right: 14px; width: 76px; }
+    .home-stats { left: 12px; bottom: 14px; right: auto; gap: 6px; padding: 8px; font-size: .72rem; }
+    .home-actions { gap: 8px; }
 }
-
-.home-primary-action {
-    width: fit-content;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: .7rem 1.1rem;
-    background: var(--accent-color-500);
-    color: white;
-    border-radius: 10px;
-    font-weight: 700;
-    margin-top: .5rem;
-}
-
-.home-primary-action:hover { background: var(--accent-color-600); }

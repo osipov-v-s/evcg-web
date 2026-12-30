@@ -1,78 +1,138 @@
-import { FC, useEffect, useState } from "react";
-import { TestItem, testsList } from "../testsPage/TestsData";
-import { useAuth } from "../../contexts/AuthContext";
-import "./css/resultsPageStyles.css";
-import { TestResultResponse, TestTypeName } from "../../types/testTypes";
-import { testApi } from "../../services/api/testApi";
-import { useNavigate } from "react-router-dom";
-import toast, { Toaster } from "react-hot-toast";
-import { NoResults } from "../ui/noResultComponent/NoResult";
-import { PageHeader } from "../ui/common/PageHeader";
+import { useEffect, useState } from "react"
+import { useNavigate, useParams } from "react-router-dom"
+import { Brain, Glasses, ArrowRight } from "lucide-react"
+import { useAuth } from "../../contexts/AuthContext"
+import { testApi } from "../../services/api/testApi"
+import { vrTestApi } from "../../services/api/vrTestsApi"
+import { specialistsAPI } from "../../services/api/specialistApi"
+import { formatDateTime } from "../../services/dates/formatDate"
+import { TestResultResponse } from "../../types/testTypes"
+import { VRTest } from "../../types/vrTests/VRTest"
+import { TestItem, testsList } from "../testsPage/TestsData"
+import { NoResults } from "../ui/noResultComponent/NoResult"
+import { PsychSummary, VrSummary } from "./ResultSummary"
+import "./css/resultsPageStyles.css"
 
-export const ResultsPage: FC = () => {
-	//const [psychTest, setPsychTest] = useState<TestResultResponse | null>(null)
-	const { getToken } = useAuth()
-	const navigate = useNavigate()
-	const [completedTests, setCompletedTests] = useState<TestItem[]>([])
-	const [recentTests, setRecentTests] = useState<Record<string, TestResultResponse>>({})
-	const [isLoading, setIsLoading] = useState(true)
+interface SavedResult {
+    key: string
+    title: string
+    date?: string
+    report: { item: TestItem, result: TestResultResponse } | { professionId: number, tests: VRTest[] }
+}
 
-	useEffect(() => {
-		const getAvailableTests = async () => {
-			try {
-				const token = getToken()
-				const recentTestsTemp = await testApi.getRecentTests(token)
-				setRecentTests(recentTestsTemp)
-				setCompletedTests(testsList.filter((testItem => testItem.name in recentTestsTemp)))
-			} catch (err) {
-				toast.error("Не удалось загрузить пройденные тесты")
-			} finally {
-				setIsLoading(false)
-			}
-		}
-		getAvailableTests()
-	}, [])
+async function loadResults(token: string, vr: boolean): Promise<SavedResult[]> {
+    if (!vr) {
+        const recent = await testApi.getRecentTests(token)
+        return testsList.filter(item => recent?.[item.name]).map(item => ({
+            key: item.id,
+            title: item.label,
+            date: recent[item.name].createdAt,
+            report: { item, result: recent[item.name] },
+        }))
+    }
 
-	const handleSelectTest = async (selectedTest: TestItem) => {
-		try {
-			if (!selectedTest.pathResults) {
-				console.error(`Путь к тесту ${selectedTest.name} не найден`)
-				toast.error(`Путь к тесту ${selectedTest.name} не найден`)
-				return
-			}
-			navigate(selectedTest.pathResults, {
-				state: {
-					isViewMode: true,
-					psychTest: recentTests[selectedTest.name],
-				},
-			});
-		} catch (err) {
-			console.error(err)
-			toast.error("Возникла ошибка при загрузке теста")
-		}
-	}
+    // История доступна и для профессий, которые убрали из текущего каталога.
+    const history = await vrTestApi.getMyTests(token)
+    const professions = history.some(test => !test.professionName)
+        ? await specialistsAPI.getProfessions().catch(() => [])
+        : []
+    const groups = new Map<number, VRTest[]>()
+    for (const test of history) {
+        const group = groups.get(test.professionId) ?? []
+        group.push(test)
+        groups.set(test.professionId, group)
+    }
+    return Array.from(groups, ([professionId, tests]) => ({
+        key: "vr-" + professionId,
+        title: tests.find(test => test.professionName)?.professionName
+            || professions.find(prof => prof.id === professionId)?.name || "Профессия №" + professionId,
+        date: tests.map(test => test.createdAt || "").sort().pop(),
+        report: { professionId, tests },
+    }))
+}
 
-	if (isLoading) return <NoResults variant="loading" message="Загружаем результаты…" />
-	if (completedTests.length === 0) return <NoResults variant="empty" title="Результатов пока нет" message="Сначала пройдите один из доступных психологических тестов." />
+export function ResultsPage() {
+    const { testType } = useParams()
+    const navigate = useNavigate()
+    const token = useAuth().getToken()
+    const vr = testType === "vr" || !!testType?.startsWith("vr-")
+    const [entries, setEntries] = useState<SavedResult[]>()
+    const [failed, setFailed] = useState(false)
+    const [attempt, setAttempt] = useState(0)
 
-	return (
-		<div className="results-wrapper">
-			<PageHeader title="Результаты тестов" description="Выберите тест, чтобы открыть его специализированную расшифровку." />
-			<div className="tests-container">
+    useEffect(() => {
+        let active = true
+        setEntries(undefined)
+        setFailed(false)
+        loadResults(token, vr).then(data => {
+            if (active) setEntries(data)
+        }).catch(() => {
+            if (active) setFailed(true)
+        })
+        return () => { active = false }
+    }, [token, vr, attempt])
 
-				{completedTests.map((test) => (
-					<button type="button" className="test-result-card" key={test.id} onClick={() => handleSelectTest(test)}>
+    const current = entries?.find(entry => entry.key === testType) ?? entries?.[0]
+    const select = (key: string) => navigate("/my-results/" + key)
+    const openReport = () => {
+        if (!current) return
+        const report = current.report
+        if ("professionId" in report) {
+            navigate("/tests/vr/" + report.professionId + "/results")
+        } else if (report.item.pathResults) {
+            // Существующие страницы распознают сохранённую попытку по этим двум полям.
+            navigate(report.item.pathResults, { state: { isViewMode: true, psychTest: report.result } })
+        }
+    }
 
-						<div className="test-result-title">
-							<h3>{test.label}</h3>
-						</div>
-
-						<p>{test.description}</p>
-					</button>
-				))}
-			</div>
-
-			<Toaster />
-		</div>
-	);
-};
+    return (
+        <div className="results-wrapper pupil-results">
+            <section className="result-library">
+                <div className="result-tabs">
+                    <button aria-pressed={!vr} onClick={() => navigate("/my-results")}><Brain /> Психологические</button>
+                    <button aria-pressed={vr} onClick={() => select("vr")}><Glasses /> VR-тесты</button>
+                </div>
+                {current && <>
+                    <nav aria-label="Выберите результат">
+                        {entries?.map(entry => {
+                            const Icon = "item" in entry.report ? entry.report.item.icon : Glasses
+                            return (
+                                <button key={entry.key} aria-current={entry === current} onClick={() => select(entry.key)}>
+                                    <Icon />
+                                    <span>{entry.title}
+                                        {entry.date && <time dateTime={entry.date}>{formatDateTime(entry.date)}</time>}
+                                    </span>
+                                </button>
+                            )
+                        })}
+                    </nav>
+                    <select aria-label="Выберите результат" value={current.key} onChange={event => select(event.target.value)}>
+                        {entries?.map(entry => <option key={entry.key} value={entry.key}>{entry.title}</option>)}
+                    </select>
+                </>}
+            </section>
+            <div className="saved-report" key={current?.key}>
+                {failed ? (
+                    <NoResults variant="error" title="Ошибка загрузки" message="Не удалось загрузить результаты."
+                        actionText="Повторить" onAction={() => setAttempt(value => value + 1)} />
+                ) : !entries ? (
+                    <p role="status">Загружаем результаты…</p>
+                ) : current ? (
+                    <>
+                        <header>
+                            <h2>{current.title}</h2>
+                            {current.date && <time dateTime={current.date}>{formatDateTime(current.date)}</time>}
+                        </header>
+                        {"item" in current.report
+                            ? <PsychSummary {...current.report} />
+                            : <VrSummary tests={current.report.tests} />}
+                        <button className="test-result-card" onClick={openReport}>Подробный результат <ArrowRight /></button>
+                    </>
+                ) : (
+                    <NoResults title="Результатов пока нет" message="Здесь появятся результаты пройденных тестов."
+                        actionText="Выбрать тест" onAction={() => navigate(vr ? "/tests?view=vr" : "/tests")} />
+                )}
+            </div>
+        </div>
+    )
+}

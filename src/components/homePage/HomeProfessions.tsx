@@ -1,71 +1,42 @@
-import { FC, useEffect, useState } from "react"
+import engineer from "../../res/home-imgs/engineer-image.webp"
+import master from "../../res/home-imgs/master-image.webp"
+import rescuer from "../../res/home-imgs/rescuer-image.webp"
+import driver from "../../res/home-imgs/driver-image.webp"
+import explosives from "../../res/home-imgs/explosives-image.webp"
 
-import masterImage from "../../res/home-imgs/master-image.webp"
-import engineerImage from "../../res/home-imgs/engineer-image.webp"
-import explosivesImage from "../../res/home-imgs/explosives-image.webp"
-import rescuerImage from "../../res/home-imgs/rescuer-image.webp"
-import driverImage from "../../res/home-imgs/driver-image.webp"
+const professions = [
+    { image: engineer, title: "Горный инженер", description: "Планирует добычу и выбирает технику для работы в карьере." },
+    { image: master, title: "Горный мастер", description: "Распределяет задачи в смене и следит за безопасностью команды." },
+    { image: rescuer, title: "Горноспасатель", description: "Приходит на помощь людям во время аварий на шахтах и в карьерах." },
+    { image: driver, title: "Водитель карьерного самосвала", description: "Перевозит горную породу на огромном грузовике." },
+    { image: explosives, title: "Специалист буровзрывных работ", description: "Планирует, как безопасно раздробить твёрдую породу перед выемкой." },
+]
 
-export const HomeProfessions: FC = ({ }) => {
-    const professionsList = [
-        {
-            title: "Горный мастер",
-            description:
-                "Руководит сменой в шахте или карьере. Распределяет задачи между бригадами, контролирует работу техники и полностью отвечает за безопасность сотрудников.",
-            className: "item-1",
-            image: masterImage,
-        },
-        {
-            title: "Горный инженер-технолог",
-            description:
-                "Проектирует масштабные карьеры и подземные сооружения. Разрабатывает безопасные способы добычи и управляет сложными цифровыми системами.",
-            className: "item-2",
-            image: engineerImage,
-        },
-        {
-            title: "Специалист буровзрывных работ",
-            description:
-                "Управляет стихией. Рассчитывает и проводит точные направленные взрывы, чтобы разрушить крепчайшую скалу и открыть доступ к ценной руде.",
-            className: "item-3",
-            image: explosivesImage,
-        },
-        {
-            title: "Горноспасатель",
-            description:
-                "Первым приходит на помощь при авариях. Ликвидирует подземные пожары, проверяет системы жизнеобеспечения шахт и спасает людей с помощью передового снаряжения.",
-            className: "item-4",
-            image: rescuerImage,
-        },
-        {
-            title: "Водитель карьерного самосвала",
-            description:
-                "Управляет машинами-гигантами весом до 450 тонн. Контролирует десятки цифровых датчиков, следит за распределением веса и координирует движение по уклонам карьера.",
-            className: "item-5",
-            image: driverImage,
-        },
-    ]
-
+export function HomeProfessions() {
     return (
-        <div className="home-grid-item-3-grid">
-            {professionsList.map((prof) => (
-                <div className={`home-block prof-item ${prof.className}`} key={prof.title}>
-                    <div className="prof-image-wrapper">
-                        <img src={prof.image} alt={prof.title} />
-                        <div className="image-darkening-overlay" />
-                        <div className="image-gradient-overlay" />
-                    </div>
-
-                    <div className="prof-content">
-                        <div className="prof-content-header">
-                            {prof.title}
+        <section id="jobs">
+            <div className="pv-heading">
+                <h2>Профессии в горном деле</h2>
+                <p>Кто работает в карьере и чем занимается?</p>
+            </div>
+            <div className="pv-jobs">
+                {professions.map(({ title, image, description }) => (
+                    <article key={title}>
+                        <img src={image} alt="" loading="lazy" />
+                        <div>
+                            <h3>{title}</h3>
+                            <p>{description}</p>
                         </div>
-
-                        <div className="home-block-text">
-                            {prof.description}
-                        </div>
-                    </div>
+                    </article>
+                ))}
+            </div>
+            <details className="pv-more">
+                <summary>Как знакомятся с профессиями в VR?</summary>
+                <div>
+                    <p>В очках виртуальной реальности можно оказаться на рабочем месте специалиста и увидеть технику в действии. Такая симуляция проходит отдельно от сайта.</p>
+                    <p>До и после погружения ты отвечаешь на вопросы. Затем можешь сравнить, что узнал и как изменился твой интерес к профессии.</p>
                 </div>
-            ))}
-        </div>
+            </details>
+        </section>
     )
 }

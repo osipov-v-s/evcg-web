@@ -2,7 +2,7 @@ import "./css/authStyle.css"
 
 import { FC, FormEvent, useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { GraduationCap, KeyRound, MailOpen, DoorOpen, UserRoundPlus } from "lucide-react"
+import { KeyRound, MailOpen, DoorOpen, UserRoundPlus } from "lucide-react"
 
 import { Button } from "../ui/reusable/button";
 import { authApi } from "../../services/api/authApi";
@@ -54,9 +54,8 @@ export const LoginPage: FC = () => {
             <div className="login-container">
                 <div className="login-header">
                     <Button label="На главную" onClick={() => {navigate("/")}} className="back-btn"/>
-                    <div className="login-icon"><GraduationCap size={34} /></div>
-                    <h2>Вход в систему</h2>
-                    <span>Система профориентации для школьников, студентов и специалистов</span>
+                    <h1>Добро пожаловать!</h1>
+                    <span>Войдите в ПрофиВектор</span>
                 </div>
 
                 <form className="login-form-cols" onSubmit={handleSubmit}>

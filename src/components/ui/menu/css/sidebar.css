@@ -21,9 +21,9 @@
     position: fixed;
     top: 10px;
     bottom: 10px;
-    right: -300px;
-    width: 200px;
-    height: calc(100vh - 20px);
+    right: -320px;
+    width: min(85vw, 300px);
+    height: calc(100dvh - 20px);
     background-color: var(--primary-color-50);
     border-radius: 15px;
     z-index: 999;
@@ -48,7 +48,7 @@
 .sidebar-nav-item-logo {
     font-size: var(--font-size-md);
     font-weight: var(--font-weight-medium);
-    color: var(--text-primary-color);
+    color: var(--page-ink);
 }
 
 .sidebar-links {
@@ -65,7 +65,7 @@
     align-items: center;
     padding: 10px;
     gap: 10px;
-    border-radius: 100px;
+    border-radius: 14px;
     cursor: pointer;
 }
 
@@ -79,13 +79,13 @@
     width: 20px;
     height: 20px;
     stroke-width: 1.5;
-    color: var(--text-primary-color);
+    color: var(--page-ink);
 }
 
 .sidebar-nav-item-label {
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
-    color: var(--text-primary-color);
+    color: var(--page-ink);
 }
 
 .sidebar-footer {
@@ -94,7 +94,7 @@
 }
 
 .sidebar-nav-item-container.active {
-    background-color: var(--accent-color-500);
+    background-color: var(--page-blue);
 }
 
 .sidebar-nav-item-container.spec .sidebar-nav-item-icon svg,

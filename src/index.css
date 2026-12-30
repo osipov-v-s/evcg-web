@@ -76,6 +76,15 @@
     --font-weight-black: 900;
     --font-weight-extrablack: 1000;
 
+    /* Палитра публичных страниц и личного кабинета. */
+    --page-ink: #102342;
+    --page-text: #3f536e;
+    --page-blue: #1759db;
+    --page-tint: #ebf3ff;
+    --page-canvas: #f3f6fc;
+    --page-line: #dbe4f1;
+    --page-radius: 20px;
+
     --page-max-width: 1280px;
     --touch-target: 44px;
     --surface-shadow: 0 8px 28px rgba(10, 39, 71, .08);

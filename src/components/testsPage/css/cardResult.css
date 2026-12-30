@@ -1,71 +1,31 @@
-/* ПЛАШКА РЕЗУЛЬТАТОВ (ВСТРОЕНА ВНУТРЬ КОНТЕЙНЕРА) */
-.test-selection-result {
-    position: relative;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 3;
+.catalog-actions, .catalog-actions button, .catalog-actions span {
     display: flex;
     align-items: center;
-    border-radius: 15px;
-    width: 100%;
-    min-height: 50px;
-    height: auto;
-    padding: 0 30px;
-    background-color: var(--scfly-color-300);
-    box-sizing: border-box;
-    cursor: pointer;
-    text-align: start;
-}
-.test-selection-result:disabled {
-    cursor: not-allowed;
-    pointer-events: none;
-    background-color: var(--grey-color-400);
-}
-.test-selection-result h4 {
-    color: var(--text-primary-color);
-    font-weight: var(--font-weight-medium);
-    font-size: clamp(var(--font-size-xs), 0.683rem + 0.77vw, var(--font-size-base));
-    line-height: 20px;
+    gap: 8px;
+    font-size: .875rem;
+    font-weight: 620;
 }
 
-.test-selection-result .test-selection-decal {
+.catalog-actions { flex-wrap: wrap; color: #08734c; }
+.catalog-actions button {
+    justify-content: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: var(--page-tint);
+    color: var(--page-blue);
+}
+
+.catalog-actions .test-selection-result { background: #eafaf1; color: #08734c; }
+.catalog-actions button:disabled { background: var(--page-canvas); color: var(--page-text); opacity: 1; }
+
+/* Расширяем зону клика до границ карточки, оставляя кнопку результата доступной. */
+.catalog-actions .test-selection-item::after {
+    content: "";
     position: absolute;
-    right: 30px;
-    top: 50%;
-    transform: translateY(-50%);
+    inset: 0;
 }
 
-.test-selection-result:hover .test-selection-decal {
-    background-color: var(--primary-color-50);
-}
-
-.test-selection-result:hover .test-selection-decal svg {
-    color: var(--scfly-color-500);
-}
-
-@media (max-width: 1260px) {
-    .test-selection-result {
-        max-height: 30px;
-    }
-
-    .test-selection-result .test-selection-decal {
-        display: none;
-    }
-}
-
-@media (max-width: 768px) {
-    .test-selection-result {
-        padding: 0 20px;
-    }
-}
-
-@media (max-height: 750px) {
-    .test-selection-result {
-        max-height: 30px;
-    }
-
-    .test-selection-result .test-selection-decal {
-        display: none;
-    }
-}
+.catalog-actions button:not(.test-selection-item) { position: relative; z-index: 1; }
+.catalog-actions .test-selection-item:enabled:hover { background: var(--page-blue); color: white; }
+.catalog-actions .test-selection-result:hover { background: #cdf6df; }

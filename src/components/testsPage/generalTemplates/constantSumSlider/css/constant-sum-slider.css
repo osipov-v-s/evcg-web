@@ -1,35 +1,88 @@
-.slider-wrapper {
+/* Все восемь ответов идут в порядке анкеты, без отдельной прокрутки списка. */
+.test-wrapper.roles-test {
+    width: 100%;
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-}
-.options-wrapper {
-    display: flex;
-    flex-direction: row;
-    gap: 15px;
+    flex-direction: column;
+    gap: 10px;
 }
 
-.option {
-    padding: 10px 15px;
-    border-radius: 5px;
-    min-width: 50px;
-    background-color: var(--grey-color-300);
+.roles-test .test-card-info { display: grid; gap: 8px; }
+.roles-test .test-card-description {
+    grid-area: auto;
+    padding: 0;
+    background: transparent;
+    font-size: .9rem;
 }
-.option.picked {
-    background-color: var(--scfly-color-400);
+
+.roles-test .constant-sum-slider {
+    padding: 16px;
+    gap: 14px;
 }
-@media (max-width: 768px) {
-    .slider-wrapper {
-        display: flex;
-        flex-direction: column;
-    }
-    .options-wrapper{
-        gap: 10px;
-        flex-wrap: wrap;
-    }
-    .option {
-        flex: 0 0 calc(20% - 12px);
-        padding: 8px 12px;
-    }
+
+.test-slider-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.role-answer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: clamp(72px, 10vh, 108px);
+    padding: 10px 14px;
+    font-size: clamp(14px, 1.05vw, 16px);
+    font-weight: 500;
+    line-height: 1.35;
+    background: var(--page-canvas);
+    border-radius: 14px;
+}
+
+.role-points {
+    display: flex;
+    align-items: center;
+    flex: none;
+    gap: 7px;
+    color: var(--page-blue);
+}
+
+.role-points button, .role-points select {
+    width: 40px;
+    height: 40px;
+    font-weight: 650;
+    cursor: pointer;
+    text-align: center;
+}
+
+.role-points button {
+    background: #dceaff;
+    border-radius: 11px;
+    font-size: 20px;
+}
+
+.role-answer[data-allocated="true"] { background: #eafaf1; }
+.role-answer[data-allocated="true"] .role-points { color: #08734c; }
+.role-answer[data-allocated="true"] button { background: #c6f1dc; }
+.role-points button:disabled { color: var(--page-text); background: var(--page-line); }
+.role-points button:enabled:hover { background: var(--page-blue); color: white; }
+
+@media (max-height: 800px) {
+    .roles-test .constant-sum-slider { padding: 12px; gap: 10px; }
+    .role-answer { min-height: 66px; padding: 8px 10px; }
+    .test-slider-container { gap: 8px; }
+}
+
+@media (max-width: 760px) {
+    .role-answer { flex-direction: column; padding: 6px; gap: 4px; font-size: 13px; line-height: 1.23; }
+    .role-points button, .role-points select { width: 40px; height: 38px; }
+    .roles-test .test-card-description { font-size: 13px; line-height: 1.3; }
+    .roles-test .test-card-count-left { gap: 6px; justify-content: space-between; flex: 1; }
+    .roles-test .test-card-count { font-size: .8rem; }
+    .roles-test .constant-sum-slider { padding: 12px 4px; }
+    .test-slider-container { gap: 6px; }
+}
+
+@media (max-width: 350px) {
+    .test-slider-container { grid-template-columns: 1fr; }
 }

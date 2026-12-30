@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { Glasses } from "lucide-react"
 import toast from "react-hot-toast"
-import { TestCard } from "../TestCard"
+import { TestCatalogList } from "../TestCatalogList"
 import { TestItem } from "../TestsData"
 import { useAuth } from "../../../contexts/AuthContext"
 import { specialistsAPI } from "../../../services/api/specialistApi"
@@ -102,7 +102,7 @@ export const VrTestsPage = () => {
     if (isLoading) {
         return (
             <div className="test-grid">
-                <p style={{ padding: 20 }}>Загружаем VR-тесты…</p>
+                <p className="catalog-message" role="status">Загружаем VR-тесты…</p>
             </div>
         )
     }
@@ -110,29 +110,13 @@ export const VrTestsPage = () => {
     if (tiles.length === 0) {
         return (
             <div className="test-grid">
-                <p style={{ padding: 20 }}>VR-тесты пока недоступны.</p>
+                <p className="catalog-message" role="status">VR-тесты пока недоступны.</p>
             </div>
         )
     }
 
     return (
-        <div className="test-grid">
-            {tiles.map((item, index) => (
-                <div key={item.id} className="test-grid-item show">
-                    <TestCard
-                        dataId={item.id}
-                        index={index}
-                        isAvailable={item.isAvailable}
-                        item={item}
-                        onClick={handleClick}
-                        resultOnClick={handleResultClick}
-                        isComplete={
-                            item.stage === 2 ? true : false
-                        }
-                        stage={item.stage}
-                    />
-                </div>
-            ))}
-        </div>
+        <TestCatalogList items={tiles} vr isComplete={item => item.stage === 2}
+            onStart={handleClick} onResult={handleResultClick} />
     )
 }

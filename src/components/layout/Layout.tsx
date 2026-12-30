@@ -1,10 +1,10 @@
 import "./css/layoutStyle.css"
 import { FC, useState } from "react"
-import { Outlet, useLocation, useNavigate } from "react-router-dom"
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom"
 import { Menu } from "../ui/menu/Menu"
 import { useAuth } from "../../contexts/AuthContext"
 import { routeTitles } from "./routeMap"
-import { MenuIcon } from "lucide-react"
+import { Compass, MenuIcon } from "lucide-react"
 import { Sidebar } from "../ui/menu/Sidebar"
 import { Button } from "../ui/reusable/button"
 
@@ -19,15 +19,28 @@ export const Layout: FC = () => {
     const shouldHideHeader = isAuthPage || isAdminPage
     const hasToken = !!getToken()
 
+    // Оформление относится только к обновлённым страницам.
+    const isRedesignedPage = isAuthPage || ["/", "/tests", "/my-grades"].includes(location.pathname)
+        || location.pathname.startsWith("/tests/") || location.pathname.startsWith("/my-results")
+
+    const pageTitle = location.pathname.startsWith("/my-results/")
+        ? routeTitles["/my-results"]
+        : routeTitles[location.pathname] || (isRedesignedPage ? "Тестирование" : "Загрузка...")
+
     const navigate = useNavigate()
     return (
-        <div className="layout-wrapper">
+        <div className={isRedesignedPage ? "layout-wrapper page-layout" : "layout-wrapper"}>
             <div className="background" />
 
             {!shouldHideHeader && (
                 <header className="header">
                     <div className="header-title">
-                        <h4>{routeTitles[location.pathname] || "Загрузка..."}</h4>
+                        {isRedesignedPage && (
+                            <Link className="page-brand" to="/" aria-label="ПрофиВектор — на главную">
+                                <Compass aria-hidden="true" /> ПрофиВектор
+                            </Link>
+                        )}
+                        {location.pathname !== "/" && <h4>{pageTitle}</h4>}
                         {!getEmail() && 
                             <Button label="Войти" onClick={() => navigate("/login")} />}
                     </div>
