@@ -1,6 +1,0 @@
-.specialist-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--bento-gap);
-    overflow-y: scroll;
-}

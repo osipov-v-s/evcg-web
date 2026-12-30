@@ -1,9 +1,0 @@
-.pv-home .pv-catalog-card {
-    outline: 1px solid var(--hair);
-    outline-offset: -1px;
-}
-
-.pv-home .pv-all-tests {
-    display: flex;
-    margin: 24px auto 0;
-}

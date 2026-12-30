@@ -29,12 +29,12 @@
 		], // Добавьте это
 		"typeRoots": [
 			"./node_modules/@types",
-			"./src/shared/types"
+			"./src/types"
 		] // Добавьте это
 	},
 	"include": [
 		"src",
-		"src/shared/types/**/*",
+		"src/types/**/*",
 		"vite-env.d.ts"
 	]
 }

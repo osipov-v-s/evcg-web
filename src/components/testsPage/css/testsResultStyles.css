@@ -1,0 +1,119 @@
+/* Общие стили для результатов тестов */
+.test-result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+        "left-top right-tall"
+        "left-bottom right-tall";
+    gap: 10px;
+}
+
+.result-grid-item-1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    grid-area: left-top;
+}
+
+.result-grid-item-2 {
+    grid-area: left-bottom;
+}
+
+.result-grid-item-3 {
+    display: flex;
+    justify-content: space-between;
+    grid-area: right-tall;
+}
+
+.test-result-grid-item {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--primary-color-50);
+    border-radius: 30px;
+    box-sizing: border-box;
+    width: 100%;
+    user-select: none;
+    padding: 30px;
+}
+
+.test-result-item-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.test-result-item-content .item-content-label {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary-color);
+}
+
+.test-result-item-content .item-content-description {
+    display: flex;
+    flex-direction: column;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+    color: var(--text-secondary-color);
+}
+
+.result-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+}
+.result-card-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+.result-card {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 15px;
+    gap: 10px;
+    border-radius: 15px;
+    background-color: var(--primary-color-50);
+}
+.rotate-item {
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+.rotate-item.rotated {
+    transform: rotate(180deg);
+}
+
+.history-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 0;
+    width: 50%;
+    opacity: 0;
+    scrollbar-width: none;
+    overflow-y: scroll;
+    transition: max-height 0.5s ease-out, opacity 0.3s ease-out;
+}
+.history-content.visible {
+    max-height: 200px;
+    opacity: 1;
+    padding-left: 5px;
+}
+.history-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background-color: var(--accent-color-500);
+    color: white;
+    padding: 10px;
+    border-radius: 12px;
+}
+.detailed-title {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}

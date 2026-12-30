@@ -1,238 +1,234 @@
-# Справочник по фронтенду «ПрофиВектора»
+# Изменения frontend профориентационной системы
 
-[Контекст](PROJECT_CONTEXT.md) · [Экраны](#как-найти-экран) · [Тесты](#каталог-тестов) · [VR](#опросы-до-и-после-vr) · [Интерфейс](#навигация-и-общие-элементы) · [Роли](#доступ-и-рабочие-разделы) · [API](#данные-и-серверные-запросы)
+## Назначение документа
 
-## Как найти экран
+Этот файл — точка входа для разработчика, который впервые открывает frontend.
+Он описывает актуальную структуру приложения, роли пользователей, основные
+экраны, взаимодействие с backend и наиболее важные архитектурные решения.
 
-[main.tsx](src/main.tsx) подключает провайдеры, роутер и общий [AppToaster](src/shared/ui/AppToaster/AppToaster.tsx). Маршруты — [App.tsx](src/app/App.tsx), заголовки по пути и роли — [routeTitles.ts](src/app/router/routeTitles.ts), пункты меню — [menuItems.ts](src/app/navigation/menuItems.ts) и [adminMenuItems.ts](src/modules/admin/config/adminMenuItems.ts).
+Frontend отвечает только за интерфейс и вызовы Java backend. Он не обращается
+напрямую к Python Prediction Service и не принимает решений о доступе к данным.
 
-Для уведомлений вызывай `toast.success` или `toast.error` из `react-hot-toast`. Позицию можно задать в параметрах вызова. Второй `Toaster` на странице при уходе с неё может отключить общий показ уведомлений.
+## Что изменилось в продукте
 
-| Адрес | Экран и связанные файлы |
+- Приложение сфокусировано на профориентации учеников.
+- Удалены экраны HR, сотрудников компании и управления приглашениями.
+- Компания оставлена как информационное место работы специалиста.
+- Добавлены сущности `School` и `Curator`.
+- Добавлено рабочее пространство куратора с учениками только его школы.
+- Административные списки учеников и специалистов используют серверные
+  фильтры и пагинацию.
+- Добавлено управление активностью типов психологических и VR-тестов.
+- Процесс расчёта профессии переведён на синхронную цепочку
+  Frontend → Backend → Python → Backend.
+- Унифицированы заголовки страниц, фильтры, диалоги подтверждения,
+  состояния загрузки/пустого результата и отображение ошибок API.
+- Роли `HR`, `EMPLOYEE`, `DIRECTOR`, `TEACHER`, `APPLICANT` больше не
+  предоставляют пользовательские сценарии в этом frontend.
+
+## Технологическая схема
+
+```text
+React + TypeScript + Vite
+        |
+        | Axios, JSON, Authorization: Bearer <JWT>
+        v
+Java backend /api/**
+        |
+        | только для расчёта профессии
+        v
+Python Prediction Service
+```
+
+Адрес backend задаётся переменной `VITE_API_URL`. Общий Axios-клиент находится
+в `src/services/api/api.ts`.
+
+## Основные каталоги
+
+| Каталог или файл | Ответственность |
 |---|---|
-| `/` | [HomePage](src/modules/home/HomePage.tsx) · [Секции](#главная-страница) |
-| `/login` | [LoginPage](src/modules/auth/pages/LoginPage.tsx) · [authValidation.ts](src/modules/auth/lib/authValidation.ts) · [auth.css](src/modules/auth/styles/auth.css) |
-| `/register` | [RegistrationRolePage](src/modules/auth/pages/RegistrationRolePage.tsx) → `/register/pupil` или `/register/specialist` · общая [RegistrationForm](src/modules/auth/components/RegistrationForm/RegistrationForm.tsx) |
-| `/profile` | [ProfilePage](src/modules/profile/pages/ProfilePage.tsx) выбирает [форму по роли](src/modules/profile/components/) · [Ученик](#профиль-ученика) |
-| `/my-grades` | [StudyPage](src/modules/study/pages/StudyPage.tsx) · [Учёба](#учёба) |
-| `/tests` | [TestCatalogPage](src/modules/tests/pages/TestCatalogPage.tsx) · [Каталог](#каталог-тестов) · [Методики](#психологические-тесты) |
-| `/my-results` и `/my-results/:testType` | [TestResultsPage](src/modules/tests/pages/TestResultsPage.tsx) · [Просмотр работы](#как-сохраняется-работа) |
-| `/predictions` | [PredictionsPage](src/modules/predictions/pages/PredictionsPage.tsx) · [Карточки рекомендаций](src/modules/predictions/components/) |
-| `/curator` | [CuratorDashboardPage](src/modules/curator/pages/CuratorDashboardPage.tsx) |
-| `/admin` → `/admin/pupils` | [Страницы администратора](src/modules/admin/pages/) · [AdminMenu](src/app/navigation/AdminMenu.tsx) |
+| `src/App.tsx` | Центральная таблица React Router маршрутов и их защита |
+| `src/contexts/AuthContext.tsx` | JWT, роли, logout, first-login и проверка срока действия токена |
+| `src/routing/` | Защита маршрутов и общие наборы разрешённых ролей |
+| `src/services/api/` | Единственное место для HTTP-вызовов backend |
+| `src/types/` | TypeScript-контракты доменных объектов и ответов API |
+| `src/components/authorizationPages/` | Вход и регистрация ученика/специалиста |
+| `src/components/adminPages/` | Административные списки и справочники |
+| `src/components/adminPages/schools/` | Школы и учётные записи кураторов |
+| `src/components/curatorPages/` | Рабочее пространство куратора |
+| `src/components/predictions/` | Запуск и визуализация результата Prediction |
+| `src/components/testsPage/` | Прохождение психологических тестов |
+| `src/components/resultsPage/` | Просмотр результатов тестирования |
+| `src/components/profilePage/` | Профили Pupil, Specialist и Curator |
+| `src/components/ui/common/` | Общие заголовки, фильтры и подтверждения |
+| `src/utils/convertData/` | Экспорт результатов в JSON/XLSX |
 
-## Главная страница
+## Роли и доступ
 
-Порядок блоков задаёт `HomePage`. Стили — [HomePage.css](src/modules/home/HomePage.css) (`.pv-home`) и CSS [секций](src/modules/home/sections/), изображения — [assets/images/home](src/assets/images/home/). [SiteBrand](src/app/layouts/SiteBrand.tsx) общий для шапки и подвала.
+Активные роли описаны в `src/types/account/role.ts`, а повторно используемые
+наборы доступа — в `src/routing/roleAccess.ts`.
 
-- [HeroSection](src/modules/home/sections/HeroSection/HeroSection.tsx) — логотип Фонда содействия инновациям, [AchievementsSection](src/modules/home/sections/AchievementsSection/AchievementsSection.tsx) — проект и победы без названий школ, [DiagnosticsSection](src/modules/home/sections/DiagnosticsSection/DiagnosticsSection.tsx) — два формата и пояснение про VR.
-- [TestsSection](src/modules/home/sections/TestsSection/TestsSection.tsx) «Что ты узнаешь о себе?» использует [карточки и диалог каталога](#каталог-тестов). Сначала видны «Карта интересов», «Групповые роли», «Инженерное мышление». «Все 9 тестов» раскрывает остальные. [testPreviews.ts](src/modules/home/testPreviews.ts) задаёт порядок, число тестов и диапазон времени на баннере.
-- `startAction` ведёт гостя на вход, ученика с незаполненным профилем — в профиль. Для куратора и администратора открывается только описание. При наличии доступа загружаются результаты. Ошибка загрузки не мешает старту.
-- Задание с шестерёнками и образец результата работают без API. В [ProfessionsSection](src/modules/home/sections/ProfessionsSection/ProfessionsSection.tsx) пять профессий стоят в ряд при ширине контейнера от 1760 px.
-- После FAQ в [ResearchSection](src/modules/home/sections/ResearchSection/ResearchSection.tsx) массив `groups` задаёт «Свидетельства о регистрации» и «Научные публикации». В каждом [списке документов](#список-документов) по три [PDF-шаблона](public/documents/research/). Для новых PDF обновить `groups` и убрать подсказку «Шаблон» в `researchPdf`.
-- [HomeFooter](src/modules/home/sections/HomeFooter/HomeFooter.tsx) — четыре столбца с текстами `companyInfo` и соцсетями без ссылок. Над документами в трёх колонках размещены название организации, регистрационные и банковские реквизиты. Перед публикацией замените шаблоны в `companyDetails`. [Соглашение](public/documents/user-agreement.pdf) и [политика](public/documents/privacy-policy.pdf) открываются в новой вкладке. Оба PDF шаблонные. Регистрация ссылается на DOCX отдельно.
-
-## Каталог тестов
-
-- `?view=common` по умолчанию, `?view=vr` для VR. На всех ширинах используется [SegmentedControl](#переключатель-вариантов). Панель и инструкция — [TestCatalogPage.css](src/modules/tests/pages/TestCatalogPage.css).
-- [TestCard](src/modules/tests/catalog/TestCard/TestCard.tsx) и [TestCard.css](src/modules/tests/catalog/TestCard/TestCard.css) общие для обеих вкладок и главной. Сетка в два столбца, до 760 px в один. Непарная карточка занимает всю строку. Заголовок в одну строку (`h2`, на главной `h3`), справа WebP с градиентом. [TestMeta](src/modules/tests/catalog/TestCard/TestMeta.tsx) выводит время и объём. [VrTestList](src/modules/tests/catalog/VrTestList/VrTestList.tsx) ставит первой инструкцию 01, 02, 03 без фона.
-- [loadCatalog.ts](src/modules/tests/catalog/loadCatalog.ts) находит последние работы по `name`, для VR сопоставляет профессии, доступные идентификаторы и результаты. Обложка по названию профессии, иначе общий шаблон.
-- Страница рассчитывает [прогресс](#шкала-прогресса) до фильтрации. Один сегмент на тест или [этап VR](#опросы-до-и-после-vr), инструкция не учитывается. [Switch](#переключатель-switch) «Скрыть пройденное» работает отдельно для каждой вкладки.
-- [TestStartDialog](src/modules/tests/catalog/TestCard/TestStartDialog.tsx) открывает [Modal](#диалоговые-окна) с описанием без пробного задания. При каждом открытии [ActionButton](#кнопки) отсчитывает 5 секунд. «Начать тест» пропускает `/intro`, прямые ссылки работают.
-- Для «Темперамента» и «Интеллектуального потенциала» после нажатия в том же окне выбирают A или B из [testForms.ts](src/modules/tests/config/testForms.ts). [createFormSelectionTest](src/modules/tests/engine/createFormSelectionTest.tsx) проверяет `state.testFormId`, при отсутствии подходящей формы предлагает выбор. Таймер прохождения стартует после загрузки заданий. Завершение учитывает последний ответ.
-
-## Психологические тесты
-
-В [testCatalog.ts](src/modules/tests/config/testCatalog.ts) массив `testsList` задаёт название карточки и шапки (`label`), ключ результата (`name`), ссылки `path` и `pathResults`. Сохранять URL и ключи при переименованиях. [testConfigs.ts](src/modules/tests/config/testConfigs.ts) и [TestRoutes](src/modules/tests/routes/TestRoutes.tsx) связывают базовый адрес с заданием, суффикс `/intro` с [TestIntroPage](src/modules/tests/pages/TestIntroPage.tsx), `/results` с разбором.
-
-| Методика и папка исходников | Базовый адрес | Ключ `name` |
-|---|---|---|
-| [Темперамент](src/modules/tests/psychological/temperament/) | `/tests/temperament` | `Temperament` |
-| [Групповые роли](src/modules/tests/psychological/group-roles/) | `/tests/group-roles` | `Group-Roles` |
-| [Инженерное мышление](src/modules/tests/psychological/engineering-thinking/) | `/tests/engineering-thinking` | `Engineering-Thinking` |
-| [Профориентация](src/modules/tests/psychological/professional-orientation/) | `/tests/professional-orientation-klimov` | `Professional-Orientation-Klimov` |
-| [Интеллектуальный потенциал](src/modules/tests/psychological/intellectual-potential/) | `/tests/iq-potential` | `Intellectual-Potential` |
-| [Тип личности](src/modules/tests/psychological/personality-type/) | `/tests/prof-holland` | `Professional-Orientation-Holland` |
-| [Карта интересов](src/modules/tests/psychological/interests-map/) | `/tests/interests-map` | `Interests-Map` |
-| [Профессиональные предпочтения](src/modules/tests/psychological/professional-preferences/) | `/tests/professional-preferences` | `Professional-Preferences` |
-| [Якоря карьеры](src/modules/tests/psychological/career-anchors/) | `/tests/career-anchors` | `Career-Anchors` |
-
-### Общие элементы и стили
-
-- [TestLayout](src/modules/tests/engine/TestLayout.tsx) выводит `Outlet`. Только во время прохождения [ActiveTest](src/app/layouts/ActiveTest.tsx) переключает раскладку [MainLayout](src/app/layouts/MainLayout.tsx) и запрашивает подтверждение выхода через меню или логотип, если есть ответы.
-- [TestRunner](src/modules/tests/engine/TestRunner.tsx) загружает задания, даёт повторить загрузку при ошибке, хранит ответы и передаёт их при завершении. [Таймер](src/modules/tests/engine/useTestTimer.ts) запускается после загрузки. У «Инженерного мышления» 25 минут, у «Интеллектуального потенциала» 12. По истечении времени на страницу результатов передаются уже принятые ответы.
-- [TestSession](src/modules/tests/engine/TestSession.tsx) отвечает за прогресс, [текстовые подсказки](src/modules/tests/engine/instructions.ts), клавиши с цифрами и навигацию. [useQuestionFit](src/modules/tests/engine/useQuestionFit.ts) подбирает отступы и размер текста с учётом шапки и меню при смене задания, загрузке шрифта, рисунка и изменении окна. [Общие стили](src/modules/tests/engine/TestLayout.css) и [сетка для 8–10 вариантов](src/modules/tests/engine/QuestionGrid.css).
-- В [components](src/modules/tests/components/) находятся `YesNoQuestion`, `SingleChoiceQuestion`, `ConstantSumSlider` и `MultipleChoiceQuestion`. После последнего ответа «Да» или «Нет» сразу открывается результат. В заданиях с одним вариантом последний выбор можно изменить до завершения. [Возврат к пропускам](src/modules/tests/components/SingleChoiceQuestion/choiceNavigation.ts) доступен в профориентации, типе личности, инженерном мышлении и интеллектуальном потенциале. [Рисунки](src/assets/images/tests/) открываются в [увеличенном виде](src/modules/tests/components/SingleChoiceQuestion/Diagram.tsx).
-- «Групповые роли» сохраняют черновики семи групп по восемь утверждений в рамках попытки. Баллы меняются кнопками, стрелками и цифрами. Каждому утверждению можно дать от 0 до 10 независимо от остальных. Сумма должна равняться 10 для «Дальше» и «Завершить».
-
-### Как сохраняется работа
-
-[createStandardTest](src/modules/tests/engine/createStandardTest.tsx) передаёт ответы по ключу `stateKey` и время `completionTimeSeconds` в состояние маршрута результата. [createFormSelectionTest](src/modules/tests/engine/createFormSelectionTest.tsx) учитывает `testFormId` из диалога запуска, при прямом входе показывает выбор формы и передаёт её идентификатор вместе с ответами.
-
-[useTestResult.ts](src/modules/tests/results/useTestResult.ts) получает ответы и время из состояния маршрута, запускает расчёт и `testApi.createTest`. [TemperamentResult](src/modules/tests/psychological/temperament/TemperamentResult.tsx) и [IntellectualPotentialResult](src/modules/tests/psychological/intellectual-potential/IntellectualPotentialResult.tsx) сохраняют самостоятельно. Для повторного просмотра передавать `isViewMode: true` и `psychTest`, чтобы не создавать попытку.
-
-Расчёт групповых ролей — [scoring.ts](src/modules/tests/psychological/group-roles/scoring.ts). [EngineeringThinkingResult](src/modules/tests/psychological/engineering-thinking/EngineeringThinkingResult.tsx) считает ответы внутри компонента, задания и уровни — [questions.json](src/modules/tests/psychological/engineering-thinking/data/questions.json) и [levels.json](src/modules/tests/psychological/engineering-thinking/data/levels.json).
-
-### Опросы до и после VR
-
-Ветка `/tests/vr/:professionId` включает [VrTestIntroPage](src/modules/tests/vr/VrTestIntroPage.tsx), [VrTestPage](src/modules/tests/vr/VrTestPage.tsx) и [VrTestResultPage](src/modules/tests/vr/VrTestResultPage.tsx). Каталог и прохождение используют [getVrStage.ts](src/modules/tests/vr/getVrStage.ts). Пара `motivation` и `knowledge` по профессии даёт один этап, максимум два. После первого этапа доступен «Итог до VR». После второго появляется «Сравнить» и фильтр может скрыть профессию.
-
-[createVrTest.ts](src/modules/tests/vr/createVrTest.ts) подключает шесть вопросов об отношении к профессии из `generic_questions.json` и шесть заданий на знания из `before.json` или `after.json`. Во второй части (`?step=1`) нужно отметить два из десяти вариантов. [createChainedTest](src/modules/tests/engine/createChainedTest.tsx) передаёт обе части с отдельным временем в `chainedResults.testFirstStep` и `chainedResults.testSecondStep`. Прямая ссылка на вторую часть без ответов первой возвращает к началу. При ошибке загрузки результатов доступен повтор. Без `chainedResults` открывается сохранённая работа. Формулы — [vr/scoring.ts](src/modules/tests/vr/scoring.ts), оформление — [VrTestResultPage.css](src/modules/tests/vr/VrTestResultPage.css).
-
-## Профиль ученика
-
-Только для `PUPIL` [ProfileProvider](src/app/providers/ProfileProvider.tsx) проверяет сохранённые данные по [правилам профиля](src/modules/profile/model/pupilProfile.ts). До заполнения доступны главная, профиль и выход. Ограничение действует в [useMenuAccess](src/app/navigation/menuStore.ts) и при прямом переходе через [ProtectedRoute](src/app/router/ProtectedRoute.tsx).
-
-- [PupilProfileForm](src/modules/profile/components/PupilProfileForm/PupilProfileForm.tsx) показывает напоминание `.notice`. В [pupilProfile.module.css](src/modules/profile/styles/pupilProfile.module.css) от 983 px сетка, ниже одна колонка. До 640 px школа над классом и буквой. [ProfileIdentity](src/modules/profile/components/ProfileIdentity/ProfileIdentity.tsx) выбирает аватар по полу, [PersonalDetails](src/modules/profile/components/PersonalDetails/PersonalDetails.tsx) содержит ФИО и дату рождения.
-- [EducationDetails](src/modules/profile/components/EducationDetails/EducationDetails.tsx) показывает «Школа», «Колледж» и «Вуз». Пока выбрать можно только школу. Если в профиле уже сохранён колледж, название и курс видны только для чтения. Черновики школы и колледжа хранятся отдельно, при сохранении используются данные выбранного типа.
-- Для школы сохраняются `school`, `schoolId`, класс 5–11 и `classLabel`. `SchoolField` добавляет отсутствующую сохранённую школу и ставит «Не определено» первым, если есть. Для колледжа название передаётся в `school`, курсы 1–4 соответствуют `classNumber` 12–15, буква не нужна.
-- [PasswordDialog](src/modules/profile/components/PasswordDialog/PasswordDialog.tsx) открывает [ChangePasswordForm](src/modules/profile/components/ChangePasswordForm/ChangePasswordForm.tsx) независимо от сохранения профиля.
-
-## Учёба
-
-- [subjects.ts](src/modules/study/model/subjects.ts) группирует только ответ `GET /api/pupil-subjects`. `subjectKey` нужен для группы и иконки, исходное название сохраняется. `groupOrder` задаёт порядок групп, внутри действует порядок сервера. Неизвестные предметы идут в «Другие предметы», пустые группы скрыты.
-- [SubjectsPanel](src/modules/study/components/SubjectsPanel/SubjectsPanel.tsx) управляет выбором. В [SubjectList](src/modules/study/components/SubjectsPanel/SubjectList.tsx) одна карточка на группу, галочка означает хотя бы один ответ. [SubjectForm](src/modules/study/components/SubjectsPanel/SubjectForm.tsx) объединяет оценки за 5–11 классы и планы без вкладок. Варианты — [subjectOptions.ts](src/modules/study/components/SubjectsPanel/subjectOptions.ts).
-- `StudyPage` хранит черновики при смене предмета и ошибке. «Сохранить изменения» проверяет `pupilDTO.id` и отправляет все предметы через [pupilSubjectsApi.ts](src/modules/study/api/pupilSubjectsApi.ts) (`POST /api/pupil-subjects/add-subjects-info`). `toPayload` восстанавливает порядок по `serverIndex`, исключает пустые оценки, оставляет «н/а» и заменяет пропуски в планах на `-`. Автосохранения нет.
-- [SubjectsPanel.css](src/modules/study/components/SubjectsPanel/SubjectsPanel.css). От 983 px прокручивается вся страница, в том числе над формой. Справа `.pv-study-editor` закреплён под шапкой через `sticky`. Под карточкой слева «Следующий предмет» с переходом от последнего к первому, справа «Сохранить изменения».
-- До 982 px кнопки идут столбцом. «Выбрать предмет» заменяет форму и действия списком с фокусом на текущем предмете. Escape отменяет выбор, после выбора фокус возвращается к началу формы. До 760 px оценки идут по четыре в ряд, до 390 px — по три. В обоих случаях планы идут в одну колонку.
-
-## Цветовые темы
-
-[ThemeToggle](src/app/theme/ThemeToggle.tsx) временно слева внизу. По умолчанию тема светлая. Выбор хранится в `localStorage` под ключом `profivector.theme`, без хранилища действует до перезагрузки. Переключение через `html[data-theme]`. Обе палитры — [colors.css](src/app/styles/colors.css), ссылки — `--accent-text`, основные кнопки — `--action-bg`.
-
-## Навигация и общие элементы
-
-[CookieNotice](src/app/layouts/CookieNotice.tsx) показывает уведомление о cookie слева внизу, кроме времени прохождения теста. Кнопка «Понятно» сохраняет в `localStorage` ключ `profivector.cookieNoticeDismissed`. Если хранилище недоступно, окно остаётся закрытым до перезагрузки. Ссылка ведёт на тот же PDF политики конфиденциальности, что и в подвале.
-
-[MainLayout](src/app/layouts/MainLayout.tsx) общий для всех страниц. В закреплённой шапке [AppHeader](src/app/layouts/AppHeader.tsx) — «ПрофиВектор // Раздел» и [AccountEmail](src/app/layouts/AccountEmail.tsx) без иконки либо «Войти». На главной `h1` в баннере, на внутренних страницах — в шапке. [PageHeader](src/shared/ui/PageHeader/PageHeader.tsx) добавляет `h2` через `title`. После входа внизу [DesktopMenu](src/app/navigation/DesktopMenu.tsx), до 982 px — [MobileMenu](src/app/navigation/MobileMenu.tsx), в админке своё меню.
-
-| Где менять | Параметры в px |
+| Роль | Основные возможности |
 |---|---|
-| [MainLayout.css](src/app/layouts/MainLayout.css) | `.app-width` и `--page-width` общие для шапки и страницы. `--content-top-gap` 30, до 982 — 24. При прокрутке учитывать `--header-height`, `--top-edge` и `--bottom-space` |
-| [AppHeader.css](src/app/layouts/AppHeader.css) | `.app-header::after` использует `--top-gradient` и `--top-fade-color`. До 982 высота `--top-edge` равна четверти `--edge` |
-| [global.css](src/app/styles/global.css) | `--bento-radius` 26, до 760 — 22. `--bento-gap` 16–24, шире 1920 — 24–32, до 760 — 14. На десктопе при высоте до 830 — 16, при высоте до 610 везде 10 |
-| Отступы карточек | `--bento-padding` 24–36, на сверхшироких до 48, до 760 — 20, до 390 — 16. Для плашек `--bento-compact` |
+| `PUPIL` | Профиль, школа, предметы/оценки, тесты, результаты и Prediction |
+| `SPECIALIST` | Профиль специалиста, психологические и VR-тесты, свои результаты |
+| `CURATOR` | Ученики своей школы, фильтрация, сброс пароля, выгрузка результатов |
+| `ADMIN` | Ученики, специалисты, школы, кураторы, тесты, справочники и симуляции |
 
-[shared/ui](src/shared/ui/) · [Диалоги](#диалоговые-окна) · [Варианты](#переключатель-вариантов) · [Switch](#переключатель-switch) · [Прогресс](#шкала-прогресса) · [Документы](#список-документов) · [Списки](#выпадающие-списки) · [Дата](#выбор-даты) · [Ввод](#поля-ввода) · [Кнопки](#кнопки) · [Иконки](#иконки)
+`RolesProtectedRoute` запрашивает актуальные роли у backend. Cookie с ролями
+может использоваться для построения меню, но не является источником
+авторизации. Окончательное решение о доступе всегда принимает backend.
 
-Стили лежат рядом с компонентами. Обычный CSS действует глобально, CSS Modules изолируют классы. Размеры ниже указаны в px для `size` в порядке `sm / md / lg`. `hideLabel` скрывает подпись визуально, оставляя её экранному диктору.
+### Сценарий авторизации
 
-В [архиве общих компонентов](src/shared/ui/legacy/) лежат `Carousel`, `Scroll`, `Select` и заготовки `FileInput`, `Slider`, `Timer`, `Tooltip`. Приложение их не подключает.
+```text
+POST /api/auth/login
+  -> backend возвращает строку Bearer <JWT>
+  -> AuthContext сохраняет JWT без префикса Bearer в cookie token
+  -> /api/auth/account-roles возвращает активные роли
+  -> RolesProtectedRoute разрешает или отклоняет маршрут
+```
 
-### Диалоговые окна
+При HTTP 401 или невалидном JWT пользователь должен быть выведен из сессии.
 
-[Modal](src/shared/ui/Modal/Modal.tsx) на Radix Dialog принимает `trigger` или `open` с `onOpenChange`, `title`, необязательные `icon`, `description`, `className` и `initialFocusRef`. `busy` блокирует закрытие крестиком, Escape и кликом по подложке. Внутренние кнопки блокировать отдельно. Для закрытия по ссылке — `ModalClose asChild`. В [Modal.css](src/shared/ui/Modal/Modal.css) — `pv-modal-form`, `pv-modal-fields`, `pv-modal-actions` и `--dialog-overlay`.
+## Основные функциональные модули
 
-[ConfirmDialog](src/shared/ui/ConfirmDialog/ConfirmDialog.tsx) ставит фокус на кнопку отмены. В [SchoolsPage](src/modules/admin/pages/SchoolsPage.tsx) список кураторов и редактор сменяются в одном окне. Отмена возвращает к списку, при создании из карточки школы закрывает окно. После сохранения список обновляется.
+### Ученики
 
-### Переключатель вариантов
+`PupilsList` и `pupilApi` работают с серверной пагинацией. Поддерживаются
+фильтры по ФИО, email, школе, классу и полу. Не следует повторно фильтровать
+полный набор на клиенте: backend одновременно ограничивает выборку по роли и
+школе куратора.
 
-[SegmentedControl](src/shared/ui/SegmentedControl/SegmentedControl.tsx) — радиогруппа с `label`, `options`, `value`, `onChange` и управлением стрелками. Вариант содержит уникальное непустое строковое `value` и `label`, для `iconOnly` нужен `icon`. Пустая строка означает отсутствие выбора. `disabled` действует на группу или вариант. Высота 36/42/48, `fullWidth` делит ширину поровну. Цвета — `accentColor`, `activeBackgroundColor`, `textColor`, `backgroundColor`.
+Администратор может назначить ученику структурированную школу. Старое
+текстовое поле школы сохраняется backend для совместимости с мигрированными
+данными.
 
-### Переключатель Switch
+### Школы и кураторы
 
-[Switch](src/shared/ui/Switch/Switch.tsx) принимает `label`, `checked` и `onChange` с новым логическим значением. `labelPosition` — `right` по умолчанию или `left`. Доступны `hideLabel`, `disabled`, `id`, `name`, `accentColor` и `className`. Дорожка 36×22 / 40×24 / 48×28. Переключение кликом по подписи или переключателю и пробелом.
+`SchoolManagement` позволяет ADMIN:
 
-### Шкала прогресса
+- создавать и изменять школы;
+- просматривать кураторов школы;
+- создавать и редактировать кураторов.
 
-[ProgressBar](src/shared/ui/ProgressBar/ProgressBar.tsx) ограничивает `value` диапазоном от 0 до `max` (по умолчанию 100). При неположительном или неконечном максимуме скрыт. `variant` — `continuous` по умолчанию или `segmented`. По умолчанию один сегмент на шаг. `segments` задаёт число сегментов. При 35 из 100 и 10 сегментах заполнено 3½. Высота 6/8/12, `accentColor`, `className`. Родитель задаёт весь текст, `aria-label` или `aria-labelledby` и при необходимости `aria-valuetext`.
+`CuratorDashboard` позволяет CURATOR:
 
-### Список документов
+- видеть только учеников своей школы;
+- использовать фильтры и пагинацию;
+- сбрасывать пароль ученика после подтверждения;
+- выгружать результаты своей школы за период в JSON или XLSX;
+- переходить к собственному профилю.
 
-[DocumentDropdown](src/shared/ui/DocumentDropdown/DocumentDropdown.tsx) принимает `documents` из элементов `DocumentItem` с `title`, уникальным `href`, `format` и необязательными `type` (MIME), `hint`. `label` по умолчанию «Документы», `context` уточняет заголовок для экранного диктора, `className` оформляет корень. Каждый `details` независим. Показаны количество и общий формат, при разных форматах только количество. Пустой список скрыт, ссылки открываются в новой вкладке.
+Frontend не отправляет `schoolId` при запросе учеников или результатов
+куратора. Школа определяется backend по JWT. Это важная граница безопасности.
 
-### Выпадающие списки
+### Специалисты и компании
 
-[DropdownField](src/shared/ui/DropdownField/DropdownField.tsx) принимает `options` с `label`, `value`, при необходимости `disabled` и `icon`. `onChange` передаёт исходный тип значения (строка или число). `searchable` ищет по подписям, закрытие без выбора сохраняет значение. Тексты — `placeholder`, `searchPlaceholder`, `emptyText`, `noResultsText`. В [DropdownField.module.css](src/shared/ui/DropdownField/DropdownField.module.css) справа от подписи приоритет у ошибки, затем `hint`, затем «Загрузка…».
+Список специалистов использует серверные фильтры по имени, профессии и
+компании. Компания — информационный справочник. Создание сотрудников,
+HR-менеджеров и приглашений удалено из интерфейса.
 
-### Выбор даты
+### Типы тестов
 
-[DatePicker](src/shared/ui/DatePicker/DatePicker.tsx) и [dateValue.ts](src/shared/ui/DatePicker/dateValue.ts) проверяют ДД.ММ.ГГГГ через `Temporal.PlainDate`. `value`, `onChange` и включительные границы `min`, `max` используют ГГГГ-ММ-ДД. Очистка передаёт пустую строку. Неполная или неверная дата блокирует отправку. Для рождения максимум вчера, для выгрузки допустим один день.
+Администратор может включать и выключать типы психологических и VR-тестов.
+Обычному пользователю должны показываться только активные типы. Исторические
+результаты выключенного теста не удаляются.
 
-Alt+↓ открывает [календарь](src/shared/ui/DatePicker/Calendar.tsx), стрелки меняют день, Page Up/Down — месяц, с Shift — год. Enter выбирает, Escape закрывает.
+### Расчёт профессии
 
-### Поля ввода
+`predictionApi.ts` содержит два вызова:
 
-[InputField](src/shared/ui/InputField/InputField.tsx) — `label` и поле с `type` либо `as="select"` / `as="textarea"`. Варианты `filled`, `outline`, `underline`, ширина `width`. Для дополнений есть `startIcon`, `endIcon`, `prefix`, `suffix`, `endAction`. Для паролей включён `passwordToggle`. `onClear` и `showCount` требуют управляемого `value`. `className` и `ref` относятся к полю, `wrapperClassName` к обёртке. [Стили](src/shared/ui/InputField/InputField.module.css) общие с закрытым списком.
+- `POST /api/predictions/predict` — рассчитать и сохранить новый результат;
+- `GET /api/predictions/latest` — получить последний сохранённый результат.
 
-### Кнопки
+Frontend не передаёт `pupilId` и данные тестов. Backend получает ученика из JWT,
+собирает его последние тесты и только затем вызывает Python.
 
-[ActionButton](src/shared/ui/ActionButton/ActionButton.tsx) используется вне меню. По умолчанию `type="button"`, для формы `submit`, для маршрута `to`, для ссылки `href`. `variant` — `filled`, `outline`, `text`. `tone` — `primary`, `soft`, `surface`. Цвета — `color`, `textColor`, `hoverColor`. Высота от 44/52/60, `fullWidth` растягивает кнопку. `iconPosition` — `left` или `right`. Для `iconOnly` нужны `icon` и `aria-label`. `timerSeconds` снимает блокировку без автозапуска. `disabled` и `isLoading` действуют независимо, `loadingText` меняет подпись.
+```text
+Predictions.tsx
+  -> predictionAPI.predict(token)
+  -> Java backend
+  -> Python /predict
+  -> Java сохраняет Prediction
+  -> frontend отображает профессию, кластер, расстояние и категорию уверенности
+```
 
-### Иконки
+## API-слой
 
-[Icon](src/shared/ui/Icon/Icon.tsx) использует набор «Контур» из [icons.ts](src/shared/ui/Icon/icons.ts). Сетка 32×32, размер 24×24, цвет текста, без заливки и анимации. Толщина 2, `strokeWidth` приоритетнее `--icon-stroke-width`. Для самостоятельного изображения задать `aria-label`.
+Новый HTTP-вызов следует добавлять в тематический модуль `src/services/api`,
+а его request/response — в `src/types`. Компонент не должен собирать URL или
+разбирать внутреннюю структуру ошибки самостоятельно.
 
-## Доступ и рабочие разделы
+Основные модули:
 
-[AuthProvider](src/app/providers/AuthProvider.tsx) хранит сессию. [GuestRoute](src/app/router/GuestRoute.tsx) обслуживает вход и регистрацию, `ProtectedRoute` проверяет сессию, [RoleGuard](src/app/router/RoleGuard.tsx) — роли из [role.types.ts](src/shared/types/role.types.ts) и [roleAccess.ts](src/app/router/roleAccess.ts). Сервер проверяет права независимо от меню.
-
-| Роль | Доступ |
+| Файл | Назначение |
 |---|---|
-| `PUPIL` | Профиль, тесты, VR, результаты, «Учёба» и подбор профессий |
-| `SPECIALIST` | Тесты, VR, результаты и [профиль](src/modules/profile/components/SpecialistProfileForm/SpecialistProfileForm.tsx) с профессией, опытом и удовлетворённостью работой |
-| `CURATOR` | Ученики своей школы, фильтры, подтверждаемый сброс пароля, выгрузка JSON/XLSX за период. Школу определяет сервер |
-| `ADMIN` | Ученики, специалисты, школы, кураторы, компании, [справочники](src/modules/admin/config/directoryRoutes.ts), симуляции, файлы и экспорт [за период](src/modules/admin/pages/ResultsExportPage.tsx) или [по аккаунту](src/modules/admin/pages/ResultsByAccountPage.tsx) |
+| `authApi.ts` | Login, роли и смена пароля |
+| `pupilApi.ts` | Профиль и административный список учеников |
+| `specialistApi.ts` | Специалисты и профессии |
+| `educationApi.ts` | Школы, кураторы и их защищённые операции |
+| `predictionApi.ts` | Запуск и чтение Prediction |
+| `simulationApi.ts` | Симуляции и внешние данные |
+| `vrTestsApi.ts` | VR-тесты и результаты |
+| `error.ts` | Преобразование HTTP-ошибки в понятное сообщение |
 
-[PupilCard](src/modules/pupils/components/PupilCard/PupilCard.tsx) общий для куратора и администратора. `/admin/test-types` открывает [TestSettingsPage](src/modules/admin/pages/TestSettingsPage.tsx), пункт меню скрыт. Компании — справочник мест работы. Отдельных кабинетов HR и приглашений нет.
+Для отменяемых списочных запросов используется `AbortSignal`. Это защищает от
+гонок при быстрой смене страницы или фильтров.
 
-## Данные и серверные запросы
+## Общие UI-правила
 
-[Axios](src/shared/api/api.ts) использует `VITE_API_URL`. [Типы](src/shared/types/) есть также в модулях. Часть страниц обращается к Axios напрямую. Для отмены списочных запросов — `AbortSignal`.
+- Использовать `PageHeader`, `DataFilterBar`, `ConfirmDialog` и существующие
+  состояния `NoResults` вместо локальных аналогов.
+- Деструктивное или чувствительное действие требует явного подтверждения.
+- Ошибки выводятся через `getApiErrorMessage` и toast.
+- Кнопка отправки блокируется на время запроса.
+- Пустой результат, загрузка и ошибка — разные состояния интерфейса.
+- Экспорт строится из данных backend; клиент не расширяет область доступных
+  пользователю записей.
 
-| Область | Источники |
-|---|---|
-| Сессия | [authApi.ts](src/modules/auth/api/authApi.ts) и [legacyAuthApi.ts](src/modules/auth/api/legacyAuthApi.ts). Второй используют `RoleGuard`, `PupilCard`, `PupilImportForm` и `ChangePasswordForm` |
-| Образование | [pupilApi.ts](src/modules/pupils/api/pupilApi.ts) · [educationApi.ts](src/modules/pupils/api/educationApi.ts) · [Предметы](#учёба) |
-| Тесты | [psychologicalTestApi.ts](src/modules/tests/api/psychologicalTestApi.ts) (`testApi`) · [vrTestApi.ts](src/modules/tests/api/vrTestApi.ts) (`vrTestApi`) |
-| Подбор профессий | [predictionApi.ts](src/modules/predictions/api/predictionApi.ts) запрашивает сохранённые рекомендации и их обновление |
-| Специалисты и компании | [specialistApi.ts](src/shared/api/specialistApi.ts) · [companyApi.ts](src/shared/api/companyApi.ts) |
-| Симуляции и файлы | [simulationApi.ts](src/modules/admin/api/simulationApi.ts) · [storedFileApi.ts](src/modules/admin/api/storedFileApi.ts) |
-| Экспорт | [Общие функции](src/shared/lib/export/) · [подготовка данных](src/modules/admin/lib/) · [выгрузка в один файл](src/shared/lib/export/exportWorkbook.ts) |
-| Ошибки | [error.ts](src/shared/api/error.ts) · [apiError.ts](src/modules/auth/lib/apiError.ts) |
+## Удалённый legacy-контур
 
-На странице `/admin/results/account` администратор находит профиль по логину. В XLSX профиль, оценки, психологические тесты и VR-тесты попадают на четыре листа. В JSON им соответствуют четыре раздела.
+Удалены компоненты и типы, связанные с:
 
-## Что сохранено отдельно
+- HR-менеджерами;
+- сотрудниками компаний;
+- приглашениями;
+- отдельным HR workspace;
+- устаревшими дублирующими hooks тестового движка.
 
-Из [макета каталога](tests-preview/index.html) можно пройти все девять психологических тестов и обе части VR-опросов. [Стили прохождения](tests-preview/test-session.css) дополняют [стили каталога](tests-preview/style.css). [Общий сценарий](tests-preview/test-session.js) управляет таймером, прогрессом, подсветкой выбранного ответа, клавиатурой и выходом. Ответы остаются в памяти страницы без расчёта и отправки на сервер.
+Не следует возвращать эти зависимости в новые компоненты. Если исторические
+роли встречаются в JWT или базе, они не должны порождать маршруты или пункты
+меню профориентационного продукта.
 
-При ширине от 983 px карточка «Как отвечать» видна справа на каждом шаге, включая задания с рисунками и сеткой ответов. Она содержит только текст. На меньших экранах при нехватке места кнопка открывает те же абзацы из `.hint-copy` в окне `#guide`. При появлении боковой карточки окно закрывается. На экране завершения подсказки нет.
+## Локальный запуск и проверка
 
-- [Темперамент](tests-preview/temperament.html) — [стили](tests-preview/temperament.css) и [выбор формы](tests-preview/temperament.js). По умолчанию открывается A, параметр `?form=B` выбирает B. Последний ответ завершает тест. [Тексты](tests-preview/temperament-questions.js) взяты из [questions.ts](src/modules/tests/psychological/temperament/data/questions.ts).
-- [Профориентация](tests-preview/professional-orientation.html) — [стили](tests-preview/professional-orientation.css) и [20 пар занятий](tests-preview/professional-orientation.js) из [questions.json](src/modules/tests/psychological/professional-orientation/data/questions.json). При `allowSkip: true` можно пропустить вопрос, вернуться по счётчику пропусков и продолжить с прежнего места. На последнем вопросе есть кнопка «Завершить».
-- Остальные методики с одним ответом открываются в [single-choice.html](tests-preview/single-choice.html). [Настройки](tests-preview/single-choice.js) выбирают тест по параметру `test`, задают доступность пропусков, время и подсказки. [Стили](tests-preview/single-choice.css) учитывают высоту области между шапкой и меню. На последнем задании ученик нажимает «Завершить» или «К части 2» для VR. При истечении времени переход происходит автоматически.
+```text
+npm install
+npm run dev
+npm test -- --runInBand
+npm run build
+```
 
-В [choice-data.js](tests-preview/choice-data.js) хранится локальная копия текстов, вариантов и номеров рисунков без ключей ответов. Для демонстрации нужны также обе папки рисунков в [src/assets/images/tests](src/assets/images/tests/). Пути в таблице для публичных файлов указаны относительно `/public/`. Данные получены 28 декабря с разрешения владельца только на чтение публичных JSON заданий без авторизации.
+Минимальная конфигурация:
 
-| Параметр `test` | Содержимое | Источник |
-|---|---|---|
-| `engineering-thinking` | 70 заданий с рисунками, 3 варианта, 25 минут | [questions.json](src/modules/tests/psychological/engineering-thinking/data/questions.json) |
-| `intellectual-potential` | По 29 заданий, 6 вариантов, 12 минут. Параметр `form` равен `iqTestFormA` или `iqTestFormB` | `iq_potential/data/iqTestFormA.json`, `iq_potential/data/iqTestFormB.json` |
-| `personality-type` | 42 пары профессий | `prof_holland/data/profHollandFormA.json` |
-| `professional-preferences` | 24 фразы с 3 продолжениями | `professional_preferences/data/professionalPreferences.json` |
-| `interests-map` | 175 вопросов с 5 ответами, в каталоге React указано 50 | `interests_map/data/interestsMap.json` |
-| `career-anchors` | 41 утверждение, шкала 1–10 | `career_anchors/data/careerAnchors.json` |
-| `vr` | 6 вопросов об отношении к профессии. Параметры `profession` и `stage` выбирают профессию и момент опроса до или после VR | `professions_questionnaire/data/generic_questions.json` |
+```text
+VITE_API_URL=http://127.0.0.1:8082
+```
 
-[Групповые роли](tests-preview/group-roles.html) воспроизводят задание [ConstantSumSlider](src/modules/tests/components/ConstantSumSlider/ConstantSumSlider.tsx). Семь групп по восемь утверждений сохранены в [group-roles-questions.js](tests-preview/group-roles-questions.js) в порядке [исходного списка](src/modules/tests/psychological/group-roles/data/questions.ts). В [макете](tests-preview/group-roles.js) баллы меняются кнопками «−» и «+», стрелками и цифрами. Home обнуляет вариант, End добавляет весь остаток. Каждому варианту можно дать от 0 до 10 баллов независимо от общей суммы. Если сумма больше 10, счётчик показывает, сколько баллов убрать. Кнопки «Дальше» и «Завершить» доступны только при сумме ровно 10. Общий сценарий хранит и частично заполненные группы до перезапуска или выхода.
+На момент подготовки документа проходят 6 Jest-тестов и production build.
+Vite предупреждает о крупном основном bundle; это не блокирует сборку, но при
+дальнейшем росте приложения стоит добавить lazy routes и разделение чанков.
 
-Для «Групповых ролей» и проверки знаний в VR общие [сетка](tests-preview/question-grid.css) и [подбор размера](tests-preview/question-grid.js). После смены задания, загрузки шрифтов и изменения окна `fitGrid` сверяет высоту содержимого с местом между шапкой и меню. В первую очередь уменьшаются отступы. [Стили групп](tests-preview/group-roles.css) задают вид счётчиков и кнопок «−» и «+».
+## Как безопасно расширять frontend
 
-[Вторая часть VR-опроса](tests-preview/multiple-choice.html) повторяет [MultipleChoiceQuestion](src/modules/tests/components/MultipleChoiceQuestion/MultipleChoiceQuestion.tsx). [Настройки](tests-preview/vr-context.js) передают между частями профессию, этап и тему. В каждой части по шесть вопросов и отдельный таймер. [Выбор ответов](tests-preview/multiple-choice.js) и [стили](tests-preview/multiple-choice.css) показывают все десять вариантов. После двух отметок доступны «Дальше» или «Завершить». Можно снять отметку, выбрать другой ответ и вернуться к предыдущему заданию внутри части. Цифра 0 выбирает десятый вариант.
+1. Сначала определить backend-контракт и роль пользователя.
+2. Добавить типы в `src/types`.
+3. Добавить вызов в `src/services/api`.
+4. Использовать общий обработчик ошибок и состояния загрузки.
+5. Добавить маршрут с правильным набором ролей.
+6. Не передавать идентификатор владельца, ученика или школы, если backend может
+   получить его из JWT.
+7. Проверить desktop/mobile, пустые данные, 401/403/404 и повторную отправку.
+8. Запустить Jest и production build.
 
-[Задания](tests-preview/vr-questions.js) взяты из публичных `/public/vr_tests/{id}/before.json` и `after.json` без ключей правильности. С разрешения владельца прочитаны публичные задания и справочник `/api/specialists/public/professions` без авторизации. В макете оставлены короткие названия профессий из каталога. Параметр `stage` принимает `before` или `after`. По умолчанию открывается «Горный инженер» до VR.
-
-| Параметр `profession` | Карточка | ID набора |
-|---|---|---|
-| `engineer` | Горный инженер | 11 |
-| `master` | Горный мастер | 10 |
-| `driver` | Водитель карьерного самосвала | 7 |
-| `explosives` | Специалист буровзрывных работ (горный мастер БВР) | 8 |
-| `rescuer` | Горноспасатель | 12 |
-
-HTML-макеты — [главная](home-preview/index.html), [профиль](profile-preview/index.html), [учёба](study-preview/index.html), [тесты](tests-preview/index.html). Прежние реализации — [auth/legacy](src/modules/auth/legacy/) и [tests/legacy](src/modules/tests/legacy/). Использование сверять по импортам. В [documents/pages](src/modules/documents/pages/) пустые страницы соглашения и политики без маршрутов.
-
-## Справка по локальной разработке
-
-Команды в [package.json](package.json) — `npm run dev`, `npm run build`, `npm test -- --runInBand`. Запускать только по прямой просьбе владельца. Ограничения и статус проверок — в [контексте](PROJECT_CONTEXT.md).

@@ -1,0 +1,83 @@
+/* ===== CRUD table — self-contained, uses design tokens ===== */
+table {
+  width: 100%;
+  table-layout: fixed;            /* header/body columns always aligned */
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary-color);
+}
+
+/* header */
+table thead td,
+table thead th {
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary-color);
+  background: var(--grey-color-200);
+  border-bottom: 1px solid var(--grey-color-300);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* body cells */
+table tbody td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: middle;
+  color: var(--text-primary-color);
+  border-bottom: 1px solid var(--grey-color-200);
+  overflow-wrap: anywhere;        /* long values wrap, never overflow */
+}
+
+table tbody tr:hover { background: var(--accent-color-100); }
+table tbody tr:last-child td { border-bottom: none; }
+
+table td p { margin: 0; }
+
+/* inline edit input */
+table td input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  font: inherit;
+  color: inherit;
+  background: var(--grey-color-100);
+  border: 1px solid var(--grey-color-300);
+  border-radius: 8px;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+table td input:focus {
+  outline: none;
+  background: var(--primary-color);
+  border-color: var(--accent-color-400);
+  box-shadow: 0 0 0 3px rgba(32, 146, 233, .15);
+}
+table td input:disabled {
+  color: var(--text-disabled-color);
+  cursor: not-allowed;
+}
+
+/* actions column */
+table .crud-actions { width: 56px; text-align: center; }
+table .crud-actions button {
+  padding: 6px;
+  line-height: 0;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .15s;
+}
+table .crud-actions button:hover { background: var(--accent-color-50); }
+
+/* small screens */
+@media (max-width: 768px) {
+  table { font-size: var(--font-size-xs); }
+  table thead td,
+  table thead th,
+  table tbody td { padding: 8px; }
+}
