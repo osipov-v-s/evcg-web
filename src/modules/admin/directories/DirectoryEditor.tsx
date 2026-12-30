@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import api from '../../../shared/api/api';
+import api from '../../../api/api';
 import toast from 'react-hot-toast';
-import { useAuth } from '../../../app/providers/AuthProvider';
-import { Button } from '../../../shared/ui/Button/Button';
-import { Icon } from "../../../shared/ui/Icon/Icon"
-import { TextInput } from '../../../shared/ui/TextInput/TextInput';
+import { useAuth } from '../../../hooks/useAuth';
+import { Button } from '../../ui/button/Button';
+import { Icon } from "../../ui/icon/Icon"
+import { TextInput } from '../../ui/text-input/TextInput';
 import "./DirectoryEditor.css"
 
 interface DirectoryEditorProps<T> {

@@ -1,7 +1,7 @@
-import { SingleChoiceQuestion, Task } from "../../components/SingleChoiceQuestion/SingleChoiceQuestion"
+import { SingleChoiceQuestion, Task } from "../../questions/single-choice-question/SingleChoiceQuestion"
 import axios from "axios"
-import { getBaseUrl } from "../../../../shared/api/api"
-import { intellectualPotentialForms } from "../../config/testForms"
+import { getBaseUrl } from "../../../../api/api"
+import { intellectualPotentialForms } from "../../../../config/tests/testForms"
 import { createFormSelectionTest } from "../../engine/createFormSelectionTest"
 
 const IQ_FORMS = intellectualPotentialForms.map(form => ({ ...form, data: [] }))

@@ -1,15 +1,15 @@
 import { useLocation, useNavigate, useParams } from "react-router-dom"
-import { useAuth } from "../../../../app/providers/AuthProvider"
+import { useAuth } from "../../../../hooks/useAuth"
 import { useEffect, useState } from "react"
-import { Task } from "../../components/SingleChoiceQuestion/SingleChoiceQuestion"
-import { VRTest } from "../../types/vrTest.types"
+import { Task } from "../../questions/single-choice-question/SingleChoiceQuestion"
+import { VRTest } from "../../../../types/vrTest.types"
 import toast, { Toaster } from "react-hot-toast"
-import { vrTestApi } from "../../api/vrTestApi"
-import { StatusMessage } from "../../../../shared/ui/StatusMessage/StatusMessage"
-import { formatDateRU } from "../../../../shared/lib/formatDate"
-import { formatTime } from "../../lib/formatTime"
+import { vrTestApi } from "../../../../api/vrTestApi"
+import { StatusMessage } from "../../../ui/status-message/StatusMessage"
+import { formatDateRU } from "../../../../utils/data/format/formatDate"
+import { formatTime } from "../../../../utils/data/format/formatTime"
 const defaultTestType = "profession-evaluation"
-// Эта страница читает старое поле results. Две части из chainedResults обрабатывает vr/VrTestResultPage.tsx.
+// Эта страница читает старое поле results. Две части из chainedResults обрабатывает src/modules/tests/vr/VrTestResultPage.tsx.
 export const LegacyVrTestResults = () => {
     const {profession, professionId} = useParams<{profession: string, professionId:string}>()
     const location = useLocation()

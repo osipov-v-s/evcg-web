@@ -1,6 +1,6 @@
-import { SingleChoiceQuestion, Task } from "../../components/SingleChoiceQuestion/SingleChoiceQuestion";
+import { SingleChoiceQuestion, Task } from "../../questions/single-choice-question/SingleChoiceQuestion";
 import { createStandardTest } from "../../engine/createStandardTest";
-import api, { getBaseUrl } from "../../../../shared/api/api";
+import api, { getBaseUrl } from "../../../../api/api";
 
 // В этой шкале id совпадает с оценкой от 1 до 10. Из этих значений считается среднее по направлению.
 const generateOptions = (count: number) => Array.from({ length: count }, (_, index) => ({

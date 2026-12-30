@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-import { StatusMessage } from "../../../shared/ui/StatusMessage/StatusMessage"
-import type { TestSource } from "./baseTest"
-import { useTestTimer } from "./useTestTimer"
+import { StatusMessage } from "../../ui/status-message/StatusMessage"
+import type { TestSource } from "../../../types/tests/baseTest"
+import { useTestTimer } from "../../../hooks/useTestTimer"
 
 interface RunnerProps<T> {
     source: TestSource<T>

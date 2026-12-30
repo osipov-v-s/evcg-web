@@ -1,12 +1,12 @@
 import { useNavigate } from "react-router-dom"
-import { calculateInterestScores } from "./scoring"
-import { sortByParam } from "../../lib/sortByParams"
-import { directionsTranslate } from "./data/directions"
-import { formatDateRU } from "../../../../shared/lib/formatDate"
-import { formatTime } from "../../lib/formatTime"
-import { Button } from "../../../../shared/ui/Button/Button"
-import { Icon } from "../../../../shared/ui/Icon/Icon"
-import { useTestResult } from "../../results/useTestResult"
+import { calculateInterestScores } from "../../../../services/tests/interests-map/scoring"
+import { sortByParam } from "../../../../utils/data/sortByParams"
+import { directionsTranslate } from "../../../../assets/data/tests/interests-map/directions"
+import { formatDateRU } from "../../../../utils/data/format/formatDate"
+import { formatTime } from "../../../../utils/data/format/formatTime"
+import { Button } from "../../../ui/button/Button"
+import { Icon } from "../../../ui/icon/Icon"
+import { useTestResult } from "../../../../hooks/useTestResult"
 
 export const InterestsMapResult = () => {
     const navigate = useNavigate()

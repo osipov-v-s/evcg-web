@@ -1,11 +1,11 @@
 import { useState } from "react"
-import { AccountForm } from "../../../shared/types/account.types"
+import { AccountForm } from "../../../types/account.types"
 import toast from "react-hot-toast"
-import { specialistsAPI } from "../../../shared/api/specialistApi"
-import { Specialist } from "../../../shared/types/specialist.types"
+import { specialistsAPI } from "../../../api/specialistApi"
+import { Specialist } from "../../../types/specialist.types"
 import { LegacyRegistrationForm } from "./LegacyRegistrationForm"
 import { useNavigate } from "react-router-dom"
-import { Gender } from "../../../shared/types/gender.types"
+import { Gender } from "../../../types/gender.types"
 
 export const LegacySpecialistRegistrationPage = () => {
     const navigate = useNavigate()

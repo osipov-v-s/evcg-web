@@ -1,5 +1,5 @@
-import { SingleChoiceQuestion, Task } from "../../components/SingleChoiceQuestion/SingleChoiceQuestion"
-import api, { getBaseUrl } from "../../../../shared/api/api"
+import { SingleChoiceQuestion, Task } from "../../questions/single-choice-question/SingleChoiceQuestion"
+import api, { getBaseUrl } from "../../../../api/api"
 import { createStandardTest } from "../../engine/createStandardTest"
 
 export const PersonalityTypeTest = createStandardTest<Task>({

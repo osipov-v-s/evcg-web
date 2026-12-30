@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from "react"
 import { useParams } from "react-router-dom"
-import { specialistsAPI } from "../../../shared/api/specialistApi"
-import { createVrTest, RawTask } from "./createVrTest"
-import { StatusMessage } from "../../../shared/ui/StatusMessage/StatusMessage"
-import api from "../../../shared/api/api"
-import { getVrStage } from "./getVrStage"
-import { vrTestApi } from "../api/vrTestApi"
-import { useAuth } from "../../../app/providers/AuthProvider"
+import { specialistsAPI } from "../../../api/specialistApi"
+import { createVrTest, RawTask } from "../engine/createVrTest"
+import { StatusMessage } from "../../ui/status-message/StatusMessage"
+import api from "../../../api/api"
+import { getVrStage } from "../../../services/tests/vr/getVrStage"
+import { vrTestApi } from "../../../api/vrTestApi"
+import { useAuth } from "../../../hooks/useAuth"
 
 export const VrTestPage = () => {
     const { professionId } = useParams<{ professionId: string }>()

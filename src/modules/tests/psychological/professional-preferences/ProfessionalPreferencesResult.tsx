@@ -1,12 +1,12 @@
 import { useNavigate } from "react-router-dom"
-import { calculatePreferenceScores, PreferenceQuestion } from "./scoring"
-import { sortByParam } from "../../lib/sortByParams"
-import { interpretationsDescriptions, interpretationsTranslate } from "./data/interpretations"
-import { formatDateRU } from "../../../../shared/lib/formatDate"
-import { formatTime } from "../../lib/formatTime"
-import { Button } from "../../../../shared/ui/Button/Button"
-import { Icon } from "../../../../shared/ui/Icon/Icon"
-import { useTestResult } from "../../results/useTestResult"
+import { calculatePreferenceScores, PreferenceQuestion } from "../../../../services/tests/professional-preferences/scoring"
+import { sortByParam } from "../../../../utils/data/sortByParams"
+import { interpretationsDescriptions, interpretationsTranslate } from "../../../../assets/data/tests/professional-preferences/interpretations"
+import { formatDateRU } from "../../../../utils/data/format/formatDate"
+import { formatTime } from "../../../../utils/data/format/formatTime"
+import { Button } from "../../../ui/button/Button"
+import { Icon } from "../../../ui/icon/Icon"
+import { useTestResult } from "../../../../hooks/useTestResult"
 
 export const ProfessionalPreferencesResult = () => {
     const navigate = useNavigate()

@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom"
-import { TestIntroPage } from "../../pages/TestIntroPage"
+import { TestIntroPage } from "../../TestIntroPage"
 
-// В прежней ссылке было название профессии. В текущем маршруте vr/VrTestIntroPage.tsx достаточно professionId.
+// В прежней ссылке было название профессии. В текущем маршруте src/modules/tests/vr/VrTestIntroPage.tsx достаточно professionId.
 export const LegacyVrTestIntro = () => {
     const {profession, professionId} = useParams<{profession: string, professionId:string}>()
     console.log("loading...")

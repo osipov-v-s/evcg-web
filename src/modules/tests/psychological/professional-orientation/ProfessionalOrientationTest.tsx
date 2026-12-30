@@ -1,5 +1,5 @@
-import { tasks as tasksData } from "./data/questions.json"
-import { SingleChoiceQuestion, Task } from "../../components/SingleChoiceQuestion/SingleChoiceQuestion"
+import { tasks as tasksData } from "../../../../assets/data/tests/professional-orientation/questions.json"
+import { SingleChoiceQuestion, Task } from "../../questions/single-choice-question/SingleChoiceQuestion"
 import { createStandardTest } from "../../engine/createStandardTest"
 
 export const ProfessionalOrientationTest = createStandardTest<Task>({

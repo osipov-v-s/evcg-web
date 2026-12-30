@@ -1,4 +1,4 @@
-// Тексты из src/modules/tests/psychological/temperament/data/questions.ts.
+// Тексты из src/assets/data/tests/temperament/questions.ts.
 // Для локального макета нужны только вопросы в исходном порядке.
 const temperamentQuestions = {
   A: [

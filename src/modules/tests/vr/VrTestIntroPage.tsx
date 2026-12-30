@@ -1,9 +1,9 @@
 import { useNavigate, useParams } from "react-router-dom"
-import { StatusMessage } from "../../../shared/ui/StatusMessage/StatusMessage"
+import { StatusMessage } from "../../ui/status-message/StatusMessage"
 import { useEffect, useState } from "react"
-import { Button } from "../../../shared/ui/Button/Button"
-import { Icon } from "../../../shared/ui/Icon/Icon"
-import api from "../../../shared/api/api"
+import { Button } from "../../ui/button/Button"
+import { Icon } from "../../ui/icon/Icon"
+import api from "../../../api/api"
 
 // По прямой ссылке показываем общее описание VR, а выбранную профессию сохраняем в адресе.
 export const VrTestIntroPage = () => {

@@ -1,19 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { Icon } from "../../../shared/ui/Icon/Icon"
-import { Button } from "../../../shared/ui/Button/Button";
-import { StatusMessage } from "../../../shared/ui/StatusMessage/StatusMessage";
-import { ResultCard } from "../results/ResultCard/ResultCard";
+import { Icon } from "../../ui/icon/Icon"
+import { Button } from "../../ui/button/Button";
+import { StatusMessage } from "../../ui/status-message/StatusMessage";
+import { ResultCard } from "../results/result-card/ResultCard";
 import { Toaster } from "react-hot-toast";
-import { vrTestApi } from "../api/vrTestApi";
-import { useAuth } from "../../../app/providers/AuthProvider";
-import { VRTest } from "../types/vrTest.types";
-import { calcResults } from "./scoring";
-import { toSession } from "./sort";
-import { formatDateRU } from "../../../shared/lib/formatDate";
-import { formatTime } from "../lib/formatTime";
+import { vrTestApi } from "../../../api/vrTestApi";
+import { useAuth } from "../../../hooks/useAuth";
+import { VRTest } from "../../../types/vrTest.types";
+import { calcResults } from "../../../services/tests/vr/scoring";
+import { toSession } from "../../../services/tests/vr/sort";
+import { formatDateRU } from "../../../utils/data/format/formatDate";
+import { formatTime } from "../../../utils/data/format/formatTime";
 import "./VrTestResultPage.css"
-import api, { getBaseUrl } from "../../../shared/api/api";
+import api, { getBaseUrl } from "../../../api/api";
 
 const TYPE_LABELS: Record<string, string> = {
     knowledge: "Знания",

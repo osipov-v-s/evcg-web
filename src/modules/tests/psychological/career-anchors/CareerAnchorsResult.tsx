@@ -1,12 +1,12 @@
 import { useNavigate } from "react-router-dom"
-import { calculateOrientationScores } from "./scoring"
-import { sortByParam } from "../../lib/sortByParams"
-import { orientationsDescriptions, orientationsTranslate } from "./data/orientations"
-import { formatDateRU } from "../../../../shared/lib/formatDate"
-import { formatTime } from "../../lib/formatTime"
-import { Button } from "../../../../shared/ui/Button/Button"
-import { Icon } from "../../../../shared/ui/Icon/Icon"
-import { useTestResult } from "../../results/useTestResult"
+import { calculateOrientationScores } from "../../../../services/tests/career-anchors/scoring"
+import { sortByParam } from "../../../../utils/data/sortByParams"
+import { orientationsDescriptions, orientationsTranslate } from "../../../../assets/data/tests/career-anchors/orientations"
+import { formatDateRU } from "../../../../utils/data/format/formatDate"
+import { formatTime } from "../../../../utils/data/format/formatTime"
+import { Button } from "../../../ui/button/Button"
+import { Icon } from "../../../ui/icon/Icon"
+import { useTestResult } from "../../../../hooks/useTestResult"
 
 export const CareerAnchorsResult = () => {
     const navigate = useNavigate()

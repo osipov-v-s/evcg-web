@@ -1,7 +1,7 @@
 import "../styles/auth.css"
 
-import { Icon } from "../../../shared/ui/Icon/Icon"
-import { Button } from "../../../shared/ui/Button/Button"
+import { Icon } from "../../ui/icon/Icon"
+import { Button } from "../../ui/button/Button"
 import { useNavigate } from "react-router-dom"
 import { Toaster } from "react-hot-toast"
 

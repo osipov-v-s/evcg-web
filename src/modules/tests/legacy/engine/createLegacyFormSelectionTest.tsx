@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useTestTimer } from "../../engine/useTestTimer";
-import { TestFormSelector } from "../../components/TestFormSelector/TestFormSelector";
-import { formatTime } from "../../lib/formatTime";
+import { useTestTimer } from "../../../../hooks/useTestTimer";
+import { TestFormSelector } from "../../questions/test-form-selector/TestFormSelector";
+import { formatTime } from "../../../../utils/data/format/formatTime";
 
 interface FormSelectionTestConfig<T> {
     forms: Array<{ id: string; label: string; data: T[] }>
@@ -17,7 +17,7 @@ interface FormSelectionTestConfig<T> {
     autoNavigateOnTimeout?: boolean
 }
 
-// Прежний выбор формы внутри теста. Запуск из каталога с testFormId обрабатывает engine/createFormSelectionTest.tsx.
+// Прежний выбор формы внутри теста. Запуск из каталога с testFormId обрабатывает src/modules/tests/engine/createFormSelectionTest.tsx.
 export const createLegacyFormSelectionTest = <T,>(config: FormSelectionTestConfig<T>) => {
     return () => {
         const navigate = useNavigate()

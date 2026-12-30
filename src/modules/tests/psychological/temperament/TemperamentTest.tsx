@@ -1,6 +1,6 @@
-import { temperamentForms } from "../../config/testForms"
-import { YesNoQuestion } from "../../components/YesNoQuestion/YesNoQuestion"
-import { TemperamentFormA, TemperamentFormB, TemperamentOption } from "./data/questions"
+import { temperamentForms } from "../../../../config/tests/testForms"
+import { YesNoQuestion } from "../../questions/yes-no-question/YesNoQuestion"
+import { TemperamentFormA, TemperamentFormB, TemperamentOption } from "../../../../assets/data/tests/temperament/questions"
 import { createFormSelectionTest } from "../../engine/createFormSelectionTest"
 
 // В исходной форме answer хранит ключ для подсчёта. В копии для прохождения это поле заполняет сам ученик.

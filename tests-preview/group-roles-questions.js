@@ -1,4 +1,4 @@
-// Тексты и порядок из src/modules/tests/psychological/group-roles/data/questions.ts.
+// Тексты и порядок из src/assets/data/tests/group-roles/questions.ts.
 const roleGroups = [
   [
     "Я думаю, что умею быстро находить новые возможности и использовать их.",

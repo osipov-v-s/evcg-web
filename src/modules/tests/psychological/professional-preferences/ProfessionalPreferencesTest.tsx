@@ -1,6 +1,6 @@
-import { SingleChoiceQuestion, Task } from "../../components/SingleChoiceQuestion/SingleChoiceQuestion";
+import { SingleChoiceQuestion, Task } from "../../questions/single-choice-question/SingleChoiceQuestion";
 import { createStandardTest } from "../../engine/createStandardTest";
-import api, { getBaseUrl } from "../../../../shared/api/api";
+import api, { getBaseUrl } from "../../../../api/api";
 
 export const ProfessionalPreferencesTest = createStandardTest<Task>({
     Component: SingleChoiceQuestion,

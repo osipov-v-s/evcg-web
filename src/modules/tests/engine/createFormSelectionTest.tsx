@@ -1,7 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom"
 import { useCallback, useState } from "react"
-import { TestFormSelector, type TestFormConfig } from "../components/TestFormSelector/TestFormSelector"
-import type { TestConfig } from "./baseTest"
+import { TestFormSelector, type TestFormConfig } from "../questions/test-form-selector/TestFormSelector"
+import type { TestConfig } from "../../../types/tests/baseTest"
 import { TestRunner } from "./TestRunner"
 
 interface FormSelectionTestConfig<T> extends TestConfig<T> {

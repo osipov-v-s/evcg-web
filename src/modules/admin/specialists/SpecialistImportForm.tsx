@@ -1,0 +1,111 @@
+import toast from "react-hot-toast"
+import { Button } from "../../ui/button/Button"
+import { useExcelMapper } from "../../../hooks/useExcelMapper"
+import { ChangeEvent, useEffect, useRef, useState } from "react"
+import { Specialist, SpecialistKeys } from "../../../types/specialist.types"
+import "../styles/import.css"
+import { AccountRequest } from "../../../types/account.types"
+import { specialistsAPI } from "../../../api/specialistApi"
+import { useAuth } from "../../../hooks/useAuth"
+import { BASE_URL } from "../../../api/baseUrl"
+import { Icon } from "../../ui/icon/Icon"
+export const SpecialistImportForm = () => {
+    const { getToken } = useAuth()
+    const { rawData, headers, setHeaders, processExcelFile, resetData } = useExcelMapper()
+    const [specialistKeys, setSpecialistKeys] = useState(SpecialistKeys)
+    const [headerMapping, setHeaderMapping] = useState<Record<string, string>>({})
+    const [isSubmitting, setIsSubmitting] = useState(false)
+
+    const fileRef = useRef<HTMLInputElement>(null)
+    const uploadSpecialists = async () => {
+        if (isSubmitting || rawData.length === 0) {
+            if (rawData.length === 0) toast.error("Сначала выберите Excel-файл")
+            return
+        }
+        try {
+            setIsSubmitting(true)
+            const specialists = applyMapping(rawData)
+            const responseData = await specialistsAPI.specialistAutoRegister(specialists, getToken())
+            toast.success(responseData)
+            resetData()
+            if (fileRef.current) {
+                fileRef.current.value = '';
+            }
+        } catch (err) {
+            console.error(err)
+            toast.error("Ошибка при выгрузке специалистов, проверьте логи F12")
+        } finally {
+            setIsSubmitting(false)
+        }
+    }
+    useEffect(() => {
+        if (!headers) return
+        const initialMapping: Record<string, string> = {}
+        headers.forEach(header => {
+            initialMapping[header] = ""
+        })
+        setHeaderMapping(initialMapping)
+    }, [headers])
+    const applyMapping = (data: any[]) => {
+        const specialists = data?.map(row => {
+            const specialist: any = {}
+            const account: any = {}
+            Object.entries(headerMapping).forEach(([header, mappedKey]) => {
+                if (mappedKey === "email" || mappedKey === "password")
+                    account[mappedKey] = row[header]
+                else if (mappedKey && row[header] !== undefined)
+                    specialist[mappedKey] = row[header]
+            })
+            return { "specialist": specialist as Specialist, "account": account as AccountRequest }
+        })
+        return specialists
+    }
+    const pickupFileHandler = (e: ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0]
+        processExcelFile(file as File)
+    }
+    const handleSpecialistKeys = (headerName: string, selectedKey: string) => {
+        setHeaderMapping(prev => ({ ...prev, [headerName]: selectedKey }))
+    }
+
+    return (<>
+        <div className="content-wrapper justify-center">
+            <div className="upload-section">
+                <div className="upload-container">
+                    <div className="file-input-wrapper">
+                        <input type="file" ref={fileRef} accept=".xlsx, .xls" onChange={pickupFileHandler} id="file-upload" />
+                        <label htmlFor="file-upload" className="file-label">
+                            {"Excel файл"}
+                        </label>
+                    </div>
+                    <Button disabled={isSubmitting} label={isSubmitting ? "Загружаем…" : "Загрузить"} icon={<Icon name="export" />} onClick={() => uploadSpecialists()} />
+                    <a download href={`${BASE_URL}/public/admin/specialists.xlsx`}>Скачать шаблон specialist.xlsx</a>
+                </div>
+            </div>
+            {headers && headers.length > 0 && (
+                <div className="mapping-section">
+                    <h4>Сопоставление</h4>
+                    <div className="mapping-grid">
+                        {headers.map((name, index) => (
+                            <div key={index} className="mapping-item">
+                                <div className="excel-header">
+                                    <p>{name}</p>
+                                </div>
+                                <select
+                                    className="default mapping-select"
+                                    onChange={(e) => handleSpecialistKeys(name, e.target.value)}
+                                    value={headerMapping[name] || ""}>
+                                    <option value={""}>Выбрать</option>
+                                    {specialistKeys.map(key => (
+                                        <option value={key}>{key}</option>
+                                    ))}
+
+                                </select>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
+        </div>
+    </>)
+}

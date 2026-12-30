@@ -2,13 +2,13 @@ import "../styles/auth.css"
 
 import { FC, FormEvent, useCallback, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { Icon } from "../../../shared/ui/Icon/Icon"
+import { Icon } from "../../ui/icon/Icon"
 
-import { Button } from "../../../shared/ui/Button/Button"
-import { authApi } from "../api/legacyAuthApi"
-import { useAuth } from "../../../app/providers/AuthProvider"
+import { Button } from "../../ui/button/Button"
+import { authApi } from "../../../api/legacyAuthApi"
+import { useAuth } from "../../../hooks/useAuth"
 import toast, { Toaster } from "react-hot-toast"
-import { TextInput } from "../../../shared/ui/TextInput/TextInput"
+import { TextInput } from "../../ui/text-input/TextInput"
 
 
 

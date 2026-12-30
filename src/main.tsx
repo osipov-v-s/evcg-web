@@ -1,13 +1,13 @@
-import "./app/styles/colors.css"
-import "./app/styles/global.css"
-import "./app/styles/utilities.css"
-import App from "./app/App"
-import { ThemeToggle } from "./app/theme/ThemeToggle"
-import { AppToaster } from "./shared/ui/AppToaster/AppToaster"
+import "./styles/colors.css"
+import "./styles/global.css"
+import "./styles/utilities.css"
+import App from "./App"
+import { ThemeToggle } from "./modules/theme/ThemeToggle"
+import { AppToaster } from "./modules/ui/app-toaster/AppToaster"
 import { createRoot } from "react-dom/client"
 import { BrowserRouter } from "react-router-dom"
-import { ProfileProvider } from "./app/providers/ProfileProvider"
-import { AuthProvider } from "./app/providers/AuthProvider"
+import { ProfileProvider } from "./store/providers/ProfileProvider"
+import { AuthProvider } from "./store/providers/AuthProvider"
 
 createRoot(document.getElementById("root")!).render(
 	<BrowserRouter>

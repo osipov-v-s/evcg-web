@@ -1,9 +1,9 @@
 import { useNavigate } from "react-router-dom"
-import { profession } from "../../../../shared/types/specialist.types"
-import { Button } from "../../../../shared/ui/Button/Button"
+import { profession } from "../../../../types/specialist.types"
+import { Button } from "../../../ui/button/Button"
 import { Status } from "./LegacyVrTestsPage"
 import React from "react"
-import { ProfessionWithStatus, VRTestStatus } from "../../types/vrTest.types"
+import { ProfessionWithStatus, VRTestStatus } from "../../../../types/vrTest.types"
 import "./LegacyVrTestCard.css"
 interface LegacyVrTestCardProps {
     item: ProfessionWithStatus;

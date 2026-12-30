@@ -1,19 +1,19 @@
 import { useEffect, useState } from "react"
 import toast from "react-hot-toast"
-import { specialistsAPI } from "../../../../shared/api/specialistApi"
-import { profession } from "../../../../shared/types/specialist.types"
+import { specialistsAPI } from "../../../../api/specialistApi"
+import { profession } from "../../../../types/specialist.types"
 import "./LegacyVrTestsPage.css"
 import { LegacyVrTestCard } from "./LegacyVrTestCard"
-import { Icon } from "../../../../shared/ui/Icon/Icon"
+import { Icon } from "../../../ui/icon/Icon"
 import { useNavigate } from "react-router-dom"
-import { vrTestApi } from "../../api/vrTestApi"
-import { useAuth } from "../../../../app/providers/AuthProvider"
-import { ProfessionWithStatus, VRTestStatus } from "../../types/vrTest.types"
-import { StatusMessage } from "../../../../shared/ui/StatusMessage/StatusMessage"
+import { vrTestApi } from "../../../../api/vrTestApi"
+import { useAuth } from "../../../../hooks/useAuth"
+import { ProfessionWithStatus, VRTestStatus } from "../../../../types/vrTest.types"
+import { StatusMessage } from "../../../ui/status-message/StatusMessage"
 
 export type Status = "not started" | "first stage" | "second stage"
 
-// Прежний отдельный список профессий. Теперь вкладкой VR управляет pages/TestCatalogPage.tsx.
+// Прежний отдельный список профессий. Теперь вкладкой VR управляет src/modules/tests/TestCatalogPage.tsx.
 export const LegacyVrTestsPage = () => {
     const [professions, setProfessions] = useState<ProfessionWithStatus[]>([]);
     const [professionsOriginal, setProfessionsOriginal] = useState<ProfessionWithStatus[]>([]);

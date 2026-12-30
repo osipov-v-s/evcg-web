@@ -1,10 +1,10 @@
-import { Icon } from "../../../shared/ui/Icon/Icon"
+import { Icon } from "../../ui/icon/Icon"
 import { ChangeEvent, Dispatch, FormEvent, SetStateAction, useState } from "react"
-import { TextInput } from "../../../shared/ui/TextInput/TextInput";
-import { Button } from "../../../shared/ui/Button/Button"
+import { TextInput } from "../../ui/text-input/TextInput";
+import { Button } from "../../ui/button/Button"
 import toast, { Toaster } from "react-hot-toast"
-import { AccountForm } from "../../../shared/types/account.types";
-import { Checkbox } from "../../../shared/ui/Checkbox/Checkbox";
+import { AccountForm } from "../../../types/account.types";
+import { Checkbox } from "../../ui/checkbox/Checkbox";
 
 type UserType = "Школьник" | "Специалист" | "Эксперт"
 interface LegacyRegistrationFormProps {

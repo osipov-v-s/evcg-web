@@ -1,4 +1,4 @@
-import { PredictionResult } from "../types/prediction.types"
+import { PredictionResult } from "../../../types/prediction.types"
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 interface PredictionChartProps {
     data: PredictionResult[]

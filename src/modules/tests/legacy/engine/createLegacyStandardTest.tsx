@@ -1,10 +1,10 @@
 import { useNavigate } from "react-router-dom"
-import { SingleChoiceQuestion, Task } from "../../components/SingleChoiceQuestion/SingleChoiceQuestion"
+import { SingleChoiceQuestion, Task } from "../../questions/single-choice-question/SingleChoiceQuestion"
 import { useEffect, useState } from "react"
-import { useTestTimer } from "../../engine/useTestTimer"
-import { formatTime } from "../../lib/formatTime"
+import { useTestTimer } from "../../../../hooks/useTestTimer"
+import { formatTime } from "../../../../utils/data/format/formatTime"
 
-// Прежняя конфигурация одного теста. Текущие методики используют engine/createStandardTest.tsx и TestRunner.
+// Прежняя конфигурация одного теста. Текущие методики используют src/modules/tests/engine/createStandardTest.tsx и TestRunner.
 interface LegacyStandardTestConfig {
     fetchData: () => Promise<Task[]>
     resultPath: string

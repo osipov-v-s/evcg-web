@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom"
-import type { TestSource } from "./baseTest"
+import type { TestSource } from "../../../types/tests/baseTest"
 import { TestRunner } from "./TestRunner"
 
 interface StandardTestConfig<T> extends TestSource<T> {

@@ -1,4 +1,4 @@
-import { Icon } from "../../../shared/ui/Icon/Icon"
+import { Icon } from "../../ui/icon/Icon"
 import { useMemo } from "react"
 import { ScatterChart, Scatter, XAxis, YAxis, ZAxis, Tooltip, ResponsiveContainer, Cell, CartesianGrid} from 'recharts';
 
