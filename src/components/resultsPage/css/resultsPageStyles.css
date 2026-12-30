@@ -53,7 +53,7 @@
 .saved-report h3 { margin: 18px 0 8px; }
 .saved-report .eysenck-circle-wrapper { margin: 14px auto; max-width: 300px; }
 .saved-score { margin-top: 14px; }
-.saved-score > div { display: flex; justify-content: space-between; gap: 12px; }
+.saved-score > div { display: flex; justify-content: start; gap: 12px; }
 .saved-score strong { color: var(--page-blue); }
 .score-track { position: relative; margin-top: 6px; height: 8px; border-radius: 8px; background: var(--page-canvas); }
 .score-track i { position: absolute; height: 100%; border-radius: inherit; background: var(--page-blue); }
