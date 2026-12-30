@@ -1,6 +1,10 @@
-
+<<<<<<<< HEAD:src/utils/convertData/transform/transformVrTests.ts
+import { VRTest } from "../../../types/vrTests/VRTest";
+import { ExcelRow } from "../export/exportRowsToExcel";
+========
 import { VRTest } from "../../tests/types/vrTest.types";
 import { ExcelRow } from "../../../shared/lib/export/exportRowsToExcel";
+>>>>>>>> uiRed:src/modules/admin/lib/transformVrTests.ts
 
 export const transformVrTests = (tests: VRTest[]): ExcelRow[] =>
     tests.map(t => ({

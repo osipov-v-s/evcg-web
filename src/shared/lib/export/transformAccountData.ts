@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:src/utils/convertData/transform/transformAccountData.ts
+import { AccountsTests } from "../../../types/account/account"
+========
 import { AccountsTests } from "../../types/account.types"
+>>>>>>>> uiRed:src/shared/lib/export/transformAccountData.ts
 
 export const transformAccountsData = (accountsData: AccountsTests[]) => {
     const transformedData: Array<Record<string, string | number>> = []
