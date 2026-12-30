@@ -61,6 +61,7 @@ export const TestIntro = ({ testDescriptionPath, testNavigation }: TestIntroProp
     return (
         <div className="intro-wrapper">
             <div className="intro-container">
+                <h1>{description.title || "Инструкция к тесту"}</h1>
                 <div className="intro-description">
                     <span>{description.fullDescription}</span>
                 </div>

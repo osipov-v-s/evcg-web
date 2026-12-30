@@ -1,223 +1,91 @@
 .study-wrapper {
-    overflow-y: scroll;
-    scrollbar-width: thin;
     width: 100%;
+    max-height: 100%;
+    align-self: stretch;
+    margin-bottom: auto;
+    overflow: auto;
+    padding: 4px;
+    color: var(--page-ink);
 }
 
-/* ===== PC TABLE VIEW (visible on desktop) ===== */
-.subjects-table-container {
-    overflow-x: auto;
-    border-radius: 12px;
-    border: 1px solid var(--grey-color-300);
+.subjects-panel { display: grid; gap: 16px; }
+.subjects-table-container, .subject-card {
+    min-width: 0;
+    overflow: auto;
+    border: 1px solid var(--page-line);
+    border-radius: var(--page-radius);
     background: white;
 }
 
 .subjects-table {
     width: 100%;
-    border-collapse: collapse;
-    font-size: var(--font-size-sm);
+    border-spacing: 0;
+    font-size: .875rem;
+}
+
+.subjects-table th, .subjects-table td {
+    padding: 8px;
+    border-bottom: 1px solid var(--page-line);
+    text-align: center;
 }
 
 .subjects-table th {
-    background: var(--accent-color-500);
-    color: white;
-    padding: 0.75rem;
-    text-align: center;
-    font-weight: var(--font-weight-semibold);
-    border: 1px solid var(--accent-color-700);
+    padding-block: 12px;
+    font-weight: 650;
+    background: var(--page-tint);
+    color: var(--page-ink);
 }
 
-.subjects-table td {
-    padding: 0.5rem;
-    text-align: center;
-    border: 1px solid var(--grey-color-300);
-}
-
-.subject-cell {
-    font-weight: var(--font-weight-semibold);
-    background: var(--accent-color-50);
-    text-align: left !important;
-    padding-left: 1rem !important;
+.subjects-table .subject-cell, .subjects-table th:first-child {
     position: sticky;
     left: 0;
-    background: white;
+    z-index: 1;
+    text-align: left;
+    padding-inline: 16px;
 }
 
-.subjects-table tr:hover td {
-    background-color: var(--accent-color-50);
-}
-/*MOBILE VERSION*/
+.subjects-table .subject-cell { background: white; font-weight: 600; }
+.subjects-table tr:hover td { background: var(--page-canvas); }
 
-.subjects-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-/* Cards Container */
-.subjects-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-/* Subject Card */
-.subject-card {
-    background: white;
-    border: 1px solid var(--grey-color-300);
-    border-radius: 16px;
-    overflow: hidden;
-}
-
-/* Card Header */
-.card-header {
-    background: var(--accent-color-50);
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--grey-color-200);
-}
-
-.card-header h3 {
-    margin: 0;
-    font-size: var(--font-size-md);
-    font-weight: var(--font-weight-semibold);
-    color: var(--accent-color-700);
-}
-
-/* Card Sections */
-.card-section {
-    padding: 1.25rem;
-    border-bottom: 1px solid var(--grey-color-200);
-}
-
-.card-section:last-child {
-    border-bottom: none;
-}
-
-.card-section-title {
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
-    color: var(--text-primary-color);
-    margin-bottom: 1rem;
-}
-
-/* Grades Grid */
-.grades-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-    gap: 0.75rem;
-}
-
-.grade-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-}
-
-.grade-label {
-    font-size: var(--font-size-xs);
-    color: var(--text-secondary-color);
-}
-
-/* Profile Grid */
-.profile-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.profile-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-}
-
-.profile-label {
-    font-size: var(--font-size-sm);
-    color: var(--text-secondary-color);
-}
-
-/* Select Dropdowns */
-.select-option {
+.subjects-panel select {
+    appearance: auto;
+    min-height: 42px;
     width: 100%;
+    min-width: 4em;
+    padding: 6px;
+    border: 1px solid var(--page-line);
+    border-radius: 9px;
+    background: var(--page-canvas);
+    color: var(--page-ink);
+    cursor: pointer;
+}
+
+.subjects-panel select:hover { border-color: var(--accent-color-300); }
+.subjects-cards { display: none; }
+.study-options { position: sticky; bottom: 0; display: flex; justify-content: flex-end; padding: 6px 0; }
+.study-options button {
     min-height: 44px;
-    padding: 0.65rem;
-    border: 1px solid var(--grey-color-300);
-    border-radius: 8px;
-    background: white;
-    font-size: var(--font-size-base);
-    cursor: pointer;
-}
-
-.select-option:hover {
-    border-color: var(--accent-color-400);
-}
-
-/* Save Button */
-.study-options {
-    position: sticky;
-    bottom: 1rem;
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 0.5rem;
-    z-index: 10;
-}
-
-.save-button {
-    background: var(--accent-color-500);
+    padding: 10px 22px;
+    border-radius: 14px;
+    background: var(--page-blue);
     color: white;
-    border: none;
-    padding: 0.75rem 1.5rem;
-    border-radius: 10px;
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-
-.save-button:hover {
-    background: var(--accent-color-600);
-}
-
-/* Mobile Responsive */
-@media (max-width: 640px) {
-    .grades-grid {
-        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-    }
-    
-    .card-section {
-        padding: 1rem;
-    }
-    
-    .card-header {
-        padding: 0.75rem 1rem;
-    }
-    
-    .save-button {
-        padding: 0.5rem;
-    }
-}
-
-/*  RESPONSIVE  PC + MOBILE версии*/
-@media (min-width: 769px) {
-    .subjects-cards {
-        display: none;
-    }
-    .subjects-table-container {
-        display: block;
-    }
+    font-weight: 650;
 }
 
 @media (max-width: 768px) {
-    .subjects-table-container {
-        display: none;
+    .subjects-table-container { display: none; }
+    .subjects-cards { display: grid; gap: 16px; }
+    .subject-card .card-header, .subject-card .card-section { padding: 18px; }
+    .subject-card .card-header { background: var(--page-tint); }
+    .subject-card .card-header h3 { font-size: 1.2rem; }
+    .subject-card .card-section-title { margin-bottom: 12px; font-weight: 650; }
+    .subject-card .grades-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+        gap: 10px;
     }
-    .subjects-cards {
-        display: flex;
-    }
-    .grades-grid {
-        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-    }
-    .save-button {
-        width: 100%;
-    }
+    .subject-card .profile-grid { display: grid; gap: 14px; }
+    .subject-card .grade-item, .subject-card .profile-item { display: grid; gap: 5px; }
+    .subject-card .grade-label, .subject-card .profile-label { color: var(--page-text); font-size: .875rem; }
+    .study-options button { width: 100%; }
 }

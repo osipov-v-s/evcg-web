@@ -7,10 +7,11 @@
 .page-header { height: auto; }
 
 .session {
+    color: var(--page-ink);
     background: var(--primary-color);
-    border: 1px solid var(--grey-color-300);
-    border-radius: 16px;
-    padding: 16px;
+    border: 1px solid var(--page-line);
+    border-radius: var(--page-radius);
+    padding: clamp(16px, 3vw, 30px);
     box-shadow: var(--surface-shadow);
 }
 

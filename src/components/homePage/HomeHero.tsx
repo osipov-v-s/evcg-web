@@ -1,73 +1,32 @@
-import { FC } from "react"
 import { Link } from "react-router-dom"
+import { ArrowDown, ArrowRight, ClipboardList, Clock } from "lucide-react"
 import { useAuth } from "../../contexts/AuthContext"
+import { testsList } from "../testsPage/TestsData"
+import fundLogo from "../../res/home-imgs/banner-logo-fasie.webp"
 
-import bannerLogoFasie from "../../res/home-imgs/banner-logo-fasie.webp"
-
-export const HomeHero: FC = ({ }) => {
-    const {getEmail} = useAuth()
+export function HomeHero() {
+    const { getEmail } = useAuth()
+    const times = testsList.map(test => test.time)
     return (
-        <div className="home-grid-item-1-grid">
-            <div className="home-block item-1">
-                <div className="home-block-header">
-                    ПрофиВектор
-                </div>
-
-                <div className="home-block-subtitle">
-                    Пройдите последовательную диагностику и узнайте, какие профессии горнодобывающей отрасли лучше соответствуют вашим интересам, способностям и учебному профилю.
-                </div>
-
-                <Link className="home-primary-action" to={getEmail() ? "/tests" : "/register"}>
-                    {getEmail() ? "Продолжить диагностику" : "Начать профориентацию"}
-                </Link>
-
-                <a className="partner-badge"
-                    href="https://fasie.ru/"
-                    target="_blank"
-                    rel="noopener noreferrer">
-
-                    <div className="partner-badge-text">
-                        Проект реализован при поддержке:
-                    </div>
-
-                    <div className="partner-logo-wrapper">
-                        <img src={bannerLogoFasie} alt="Логотип Фонда содействия инновациям" />
-                    </div>
-                </a>
-            </div>
-
-            <div className="item-2-grid item-2">
-                <div className="home-block stat-item">
-                    <div className="home-block-header">
-                        5
-                    </div>
-
-                    <div className="home-block-text">
-                        Профессий в исследовательской модели
-                    </div>
-                </div>
-
-                <div className="home-block stat-item">
-                    <div className="home-block-header">
-                        9
-                    </div>
-
-                    <div className="home-block-text">
-                        Этапов психологической диагностики
-                    </div>
-                </div>
-
-                <div className="home-block stat-item">
-                    <div className="home-block-header">
-                        VR
-                    </div>
-
-
-                    <div className="home-block-text">
-                        Практические сценарии и поведенческие данные
-                    </div>
+        <section className="home-hero" aria-labelledby="home-headline">
+            <div className="home-hero-intro">
+                <p className="home-kicker">Инженерная профориентация</p>
+                <h1 id="home-headline">Найди своё<br /><span>направление</span></h1>
+                <p>Узнай, что тебе интересно, в чём твои сильные стороны и какие инженерные профессии стоит изучить поближе.</p>
+                <div className="home-actions">
+                    <Link className="home-primary-action" to={getEmail() ? "/tests" : "/register"}>
+                        {getEmail() ? "Продолжить диагностику" : "Начать бесплатно"} <ArrowRight />
+                    </Link>
+                    <a className="home-secondary-action" href="#how">Как это работает <ArrowDown /></a>
                 </div>
             </div>
-        </div>
+            <a className="home-fund" href="https://fasie.ru/" target="_blank" rel="noopener noreferrer">
+                <img src={fundLogo} alt="Фонд содействия инновациям" />
+            </a>
+            <div className="home-stats">
+                <span><ClipboardList /> {testsList.length} тестов</span>
+                <span><Clock /> {Math.min(...times)}–{Math.max(...times)} минут</span>
+            </div>
+        </section>
     )
 }

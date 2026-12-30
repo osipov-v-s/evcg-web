@@ -35,6 +35,7 @@ export const VrTestIntro = () => {
     return (
         <div className="intro-wrapper">
             <div className="intro-container">
+                <h1>Опрос о профессии</h1>
                 <div className="intro-description">
                     <span>{description}</span>
                 </div>

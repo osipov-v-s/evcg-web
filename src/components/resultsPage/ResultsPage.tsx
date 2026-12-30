@@ -1,16 +1,15 @@
+import { ArrowRight } from "lucide-react";
 import { FC, useEffect, useState } from "react";
 import { TestItem, testsList } from "../testsPage/TestsData";
 import { useAuth } from "../../contexts/AuthContext";
 import "./css/resultsPageStyles.css";
-import { TestResultResponse, TestTypeName } from "../../types/testTypes";
+import { TestResultResponse } from "../../types/testTypes";
 import { testApi } from "../../services/api/testApi";
 import { useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
 import { NoResults } from "../ui/noResultComponent/NoResult";
-import { PageHeader } from "../ui/common/PageHeader";
 
 export const ResultsPage: FC = () => {
-	//const [psychTest, setPsychTest] = useState<TestResultResponse | null>(null)
 	const { getToken } = useAuth()
 	const navigate = useNavigate()
 	const [completedTests, setCompletedTests] = useState<TestItem[]>([])
@@ -56,18 +55,14 @@ export const ResultsPage: FC = () => {
 	if (completedTests.length === 0) return <NoResults variant="empty" title="Результатов пока нет" message="Сначала пройдите один из доступных психологических тестов." />
 
 	return (
-		<div className="results-wrapper">
-			<PageHeader title="Результаты тестов" description="Выберите тест, чтобы открыть его специализированную расшифровку." />
+		<div className="results-wrapper pupil-results">
 			<div className="tests-container">
 
 				{completedTests.map((test) => (
 					<button type="button" className="test-result-card" key={test.id} onClick={() => handleSelectTest(test)}>
-
-						<div className="test-result-title">
-							<h3>{test.label}</h3>
-						</div>
-
-						<p>{test.description}</p>
+						<test.icon aria-hidden="true" />
+						<span className="test-result-title">{test.label}</span>
+						<ArrowRight className="result-open" aria-hidden="true" />
 					</button>
 				))}
 			</div>

@@ -6,33 +6,26 @@
     height: 100%;
 }
 
-.tests-container {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    overflow-y: scroll;
-    scrollbar-width: none;
-    padding-bottom: 3rem;
+.pupil-results .tests-container {
+    display: grid;
+    gap: 12px;
+    overflow: auto;
+    padding: 4px;
 }
 
-.test-result-card {
+.pupil-results .test-result-card {
     display: flex;
-    flex-direction: column;
-    user-select: none;
-    background-color: var(--primary-color-50);
-    border-radius: 15px;
-    cursor: pointer;
-    padding: 30px
+    align-items: center;
+    gap: 16px;
+    padding: clamp(18px, 2.5vw, 32px);
+    border: 1px solid var(--page-line);
+    border-radius: var(--page-radius);
+    background: white;
+    color: var(--page-ink);
+    text-align: left;
 }
 
-.test-result-title {
-    display: flex;
-    flex-direction: row;
-    gap: 15px;
-}
-
-@media screen and (max-width: 768px) {
-    .results-wrapper {
-        padding: 15px;
-    }
-}
+.pupil-results .test-result-card:hover { border-color: var(--accent-color-300); }
+.pupil-results .test-result-card svg { flex: none; color: var(--page-blue); }
+.pupil-results .result-open { margin-left: auto; }
+.pupil-results .test-result-title { font-weight: 650; font-size: clamp(1rem, 2vw, 1.35rem); }

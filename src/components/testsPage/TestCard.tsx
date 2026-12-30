@@ -9,7 +9,6 @@ import { Timer, FileQuestion, ArrowRight, CheckCheck } from "lucide-react"
 interface TestItemProps {
     item: TestItem
     dataId: string
-    index: number
     isAvailable?: boolean
     isComplete?: boolean
     onClick: (path: string) => void
@@ -27,7 +26,6 @@ const getDeclension = (count: number, titles: [string, string, string]) => {
 export const TestCard: FC<TestItemProps> = memo(({
     item,
     dataId,
-    index,
     isAvailable,
     isComplete,
     onClick,
@@ -41,13 +39,12 @@ export const TestCard: FC<TestItemProps> = memo(({
     const renderButtons = () => {
         if (stage === 0) {
             return (
-            <div className="flex flex-row gap-2">
+            <div className="catalog-stage-actions">
                 <button
                     type="button"
-                    className="test-selection-result"
-                    style = {{background: "var(--accent-color-500)", color: "white"}}
+                    className="test-selection-result catalog-start-stage"
                     onClick={handleClick}>
-                    До VR Начать
+                    Начать до VR
                 </button>
                 <button
                     type="button"
@@ -59,34 +56,29 @@ export const TestCard: FC<TestItemProps> = memo(({
         }
         if (stage === 1) {
             return (
-                <div className="flex flex-row gap-2">
+                <div className="catalog-stage-actions">
                     <button
                         type="button"
                         className="test-selection-result"
                         onClick={() => resultOnClick(item)}>
-                        До VR Результаты
+                        Итог до VR
                     </button>
                     <button
                         type="button"
-                        className="test-selection-result"
-                        style = {{background: "var(--accent-color-500)", color: "white"}}
+                        className="test-selection-result catalog-start-stage"
                         onClick={handleClick}>
-                        После VR Начать
+                        Начать после VR
                     </button>
                 </div>
             )
         }
-        //if test is not complete no need buttons, 
-        // also check if this VR it CAN be not completed but be at stage 1
-        //if (!isComplete && stage !== 1) return null
-        // if test complete or stage 2 for VR legacy support
         if (isComplete || stage === 2) {
             return (
                 <button 
                     type="button" 
                     className="test-selection-result" 
                     onClick = {() => resultOnClick(item)}>
-                    <h4>Результаты</h4>
+                    <span>Результаты</span>
                     <div className="test-selection-decal">
                         <ArrowRight/>
                     </div>
@@ -96,20 +88,18 @@ export const TestCard: FC<TestItemProps> = memo(({
     }
     
     return (
-        <div className="test-card-wrapper">
+        <div className="test-card-wrapper catalog-cover" data-cover={dataId}>
             <button
                 type="button"
                 className={`test-selection-item ${!isAvailable ? "locked" : ""} ${isComplete ? "complete" : ""}`}
+                data-test-id={dataId}
                 disabled={!isAvailable}
-                onClick={handleClick}
-                data-test-id={dataId}>
-
-                <div className="hover-circle" />
+                onClick={handleClick}>
 
                 <div className="test-selection-item-label">
                     <div className="test-selection-item-name">
                         <h4>{item.label}</h4>
-                        <span>{item.author}</span>
+                        {item.author && <span>{item.author}</span>}
                         {item.stage !== undefined && <span>{`Выполнено ${item.stage} / 2`}</span>}
                     </div>
                 </div>
@@ -126,12 +116,13 @@ export const TestCard: FC<TestItemProps> = memo(({
                     </div>
                 </div>
 
-                <div className="test-selection-decal">
-                    {isComplete ? <CheckCheck /> : <ArrowRight />}
-                </div>
+                {stage === undefined && (
+                    <span className="test-selection-decal">
+                        {isComplete ? "Открыть тест" : "К тесту"} {isComplete ? <CheckCheck /> : <ArrowRight />}
+                    </span>
+                )}
             </button>
-            {/*+Легаси условия, stage для VR тестов с этапами, у них футер отличается в зависимости от этапа*/ }
-            
+            {/* Этап определяет доступные действия до и после симуляции. */}
             {renderButtons()}
         </div>
     )

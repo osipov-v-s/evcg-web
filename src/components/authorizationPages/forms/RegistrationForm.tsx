@@ -1,4 +1,4 @@
-import { GraduationCap, MailOpen, KeyRound, Repeat, MoveLeft, CheckCheck, ArrowLeft } from "lucide-react"
+import { MailOpen, KeyRound, Repeat, MoveLeft, CheckCheck, ArrowLeft } from "lucide-react"
 import { ChangeEvent, Dispatch, FormEvent, SetStateAction, useState } from "react"
 import { FieldInput } from "../../ui/reusable/fieldInput";
 import { Button } from "../../ui/reusable/button"
@@ -44,12 +44,11 @@ export const RegistrationForm = ({ userType, account, setAccount, handleRegistra
         <form className="auth-container" onSubmit={startRegistration}>
             <div className="registration-container">
                 <div className="registration-header">
-                    <div className="registration-icon"><GraduationCap size={34} /></div>
-                    <h2>Регистрация</h2>
-                    <span>Заполните электронную почту и пароль</span>
+                    <h1>Регистрация</h1>
+                    <span>{userType} · Заполните электронную почту и пароль</span>
                 </div>
 
-                <div className="registrarion-form-cols">
+                <div className="registration-form-cols">
                     <div className="registration-form-row">
                         <FieldInput inputLabel={"Электронная почта"}
                             inputIcon={<MailOpen size={20} />}

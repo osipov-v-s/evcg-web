@@ -1,0 +1,96 @@
+.pv-about-grid, .pv-steps, .home-formats, .home-test-previews, .home-research {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 14px;
+}
+
+.pv-about-grid article, .pv-steps article, .home-formats article, .home-test-preview,
+.pv-outcome, .pv-try, .pv-faq, .home-research article {
+    padding: clamp(20px, 2.5vw, 36px);
+    border-radius: var(--page-radius);
+    background: white;
+}
+
+.pv-about-grid article {
+    position: relative;
+    overflow: hidden;
+}
+
+.pv-about-grid img {
+    width: 90px;
+    height: 76px;
+    object-fit: contain;
+    margin-bottom: 16px;
+}
+
+.pv-about-grid .pv-about-main {
+    background: var(--page-blue);
+    color: white;
+}
+
+.pv-about-main .pv-flight {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 25%;
+}
+
+.pv-about-main h3 { max-width: 75%; }
+.pv-about-main a { display: inline-block; margin-top: 18px; font-weight: 650; }
+.home-grid .pv-about-main p { color: white; }
+.pv-about-grid .pv-award { background: #fff6dd; }
+.pv-about-grid .pv-school, .pv-try { background: var(--page-tint); }
+.pv-more { margin-top: 12px; }
+
+.pv-about-grid p, .pv-steps p, .home-formats p, .pv-outcome p, .pv-report, .pv-try h2 {
+    margin-top: 12px;
+}
+
+.pv-steps article > span {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: var(--page-blue);
+    font-size: 1.6rem;
+    font-weight: 750;
+}
+
+.home-formats article { padding: 0; overflow: hidden; }
+.home-formats img { width: 100%; aspect-ratio: 3 / 1; object-fit: cover; }
+.home-formats article > div { padding: 22px; }
+.home-formats small, .home-formats a { color: var(--page-blue); font-weight: 650; }
+.home-formats h3 { margin-top: 6px; }
+.home-formats a, .home-formats details { display: block; margin-top: 16px; }
+.home-formats details { background: var(--page-canvas); }
+
+.home-test-previews { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 16px; }
+.home-test-preview { display: grid; align-content: start; gap: 8px; }
+.home-test-preview > * { max-width: 70%; }
+.home-test-preview small { color: var(--page-text); }
+
+.pv-try, .pv-outcome, .pv-faq {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(20px, 4vw, 56px);
+}
+
+.pv-try-art img { width: min(100%, 390px); margin: auto; }
+.pv-try fieldset { display: grid; gap: 8px; margin-top: 14px; border: 0; }
+.pv-try label { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: white; cursor: pointer; }
+.pv-try input { appearance: auto; accent-color: var(--page-blue); }
+.pv-try .pv-correct { color: #08734c; }
+.pv-try .pv-wrong { color: #94421e; }
+.pv-outcome aside { margin-top: 16px; padding: 12px 16px; border-radius: 14px; background: #fff6dd; }
+.pv-outcome aside p { margin: 0; }
+.pv-report { padding: 20px; margin: 0; border-radius: 16px; background: var(--page-canvas); }
+.pv-report h3 { margin: 8px 0 16px; }
+.pv-bar { display: flex; justify-content: space-between; gap: 10px; font-size: .9rem; }
+.pv-track { margin: 5px 0 12px; border-radius: 8px; background: var(--page-line); overflow: hidden; }
+.pv-track i { display: block; height: 7px; background: var(--page-blue); }
+.pv-faq { align-items: start; background: var(--page-tint); }
+.pv-faq details + details { margin-top: 8px; }
+
+@media (max-width: 760px) {
+    .pv-try, .pv-outcome, .pv-faq, .home-test-previews { grid-template-columns: 1fr; }
+    .pv-try-art img { max-height: 170px; }
+}
