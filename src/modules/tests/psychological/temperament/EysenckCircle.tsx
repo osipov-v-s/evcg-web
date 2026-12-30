@@ -1,73 +1,51 @@
-import { CSSProperties, FC } from "react"
-
 interface EysenckCircleProps {
-    extraversion: number // 0 - 24
-    neuroticism: number // 0 - 24
+    extraversion: number
+    neuroticism: number
+    type: string
 }
 
-export const EysenckCircle: FC<EysenckCircleProps> = ({ extraversion, neuroticism }) => {
-    const size = 400
-    const center = size / 2
-    const padding = 50
-    const scale = (center - padding) / 12
-    // Точка (12, 12) лежит в центре. В SVG ось Y направлена вниз, поэтому рост нейротизма уменьшает координату Y.
-    const dotX = center + (extraversion - 12) * scale
-    const dotY = center - (neuroticism - 12) * scale
+const quadrants = [
+    { label: "Меланхолик", x: 104, y: 93 },
+    { label: "Холерик", x: 256, y: 93 },
+    { label: "Флегматик", x: 104, y: 277 },
+    { label: "Сангвиник", x: 256, y: 277 },
+]
+
+export function EysenckCircle({ extraversion, neuroticism, type }: EysenckCircleProps) {
+    // Центр соответствует (12, 12). Ось Y в SVG направлена вниз.
+    const x = 180 + (extraversion - 12) * 12
+    const y = 180 - (neuroticism - 12) * 12
+    const right = extraversion >= 12
+    const upper = neuroticism >= 12
+    const rotation = right ? (upper ? -90 : 0) : (upper ? 180 : 90)
 
     return (
-        <div className="eysenck-circle-wrapper">
-
-            <svg viewBox={`0 0 ${size} ${size}`} style={{ overflow: "visible" }}>
-                {[4, 8, 12].map(r => (
-                    <circle className="inside-circle" key={r} cx={center} cy={center} r={r * scale} strokeWidth={1} />
-                ))}
-
-                {/* главные оси */}
-                <line className="main-line" x1={padding} y1={center} x2={size - padding} y2={center} strokeWidth={1.5} />
-                <line className="main-line" x1={center} y1={padding} x2={center} y2={size - padding} strokeWidth={1.5} />
-
-                {/* подписи шкал */}
-                <text x={center} y={padding - 20} textAnchor="middle">
-                    Нестабильность
-                </text>
-                <text x={center} y={size - padding + 35} textAnchor="middle" >
-                    Стабильность
-                </text>
-                <text x={padding - 30} y={center + 5} textAnchor="middle" transform={`rotate(-90, ${padding - 30}, ${center})`} >
-                    Интроверсия
-                </text>
-                <text x={size - padding + 30} y={center + 5} textAnchor="middle" transform={`rotate(90, ${size - padding + 30}, ${center})`} >
-                    Экстраверсия
-                </text>
-
-                {/* названия темпераментов */}
-                <text x={padding} y={padding + 60}>
-                    Меланхолик
-                </text>
-                <text x={size - padding - 80} y={padding + 60}>
-                    Холерик
-                </text>
-                <text x={padding} y={size - padding - 40}>
-                    Флегматик
-                </text>
-                <text x={size - padding - 80} y={size - padding - 40}>
-                    Сангвиник
-                </text>
-
-                {/* линии-проекции от точки к осям */}
-                <line className="projection-line" x1={center} y1={dotY} x2={dotX} y2={dotY} strokeWidth={1} strokeDasharray={4} />
-                <line className="projection-line" x1={dotX} y1={center} x2={dotX} y2={dotY} strokeWidth={1} strokeDasharray={4} />
-
-                {/* точка результата */}
-                <circle className="result-dot" cx={dotX} cy={dotY} r="5" />
-
-                {/* координаты точки результата */}
-                <rect x={dotX - 31} y={dotY + 10} width={60} height={25} rx={12} />
-                <text x={dotX} y={dotY + 27} textAnchor="middle" fontSize={11} fontWeight={500} fill="#fff">
-                    {extraversion} : {neuroticism}
-                </text>
+        <div className="rp-eysenck">
+            <svg viewBox="0 0 360 360" role="img" aria-labelledby="rp-circle-title rp-circle-description">
+                <title id="rp-circle-title">Круг Айзенка</title>
+                <desc id="rp-circle-description">Экстраверсия {extraversion}, нейротизм {neuroticism}. Тип темперамента — {type}.</desc>
+                <circle cx="180" cy="180" r="144" fill="var(--segment-track)" />
+                <path className="rp-sector" d="M180 180H324A144 144 0 0 1 180 324Z" transform={"rotate(" + rotation + " 180 180)"} />
+                <g className="rp-rings">
+                    {[48, 96, 144].map(r => <circle key={r} cx="180" cy="180" r={r} />)}
+                    <path d="M36 180H324M180 36V324" />
+                </g>
+                <text x="180" y="21">Нестабильность</text>
+                <text x="180" y="350">Стабильность</text>
+                <text transform="translate(20 180) rotate(-90)">Интроверсия</text>
+                <text transform="translate(340 180) rotate(90)">Экстраверсия</text>
+                <g className="rp-types">
+                    {quadrants.map(({ label, x, y }) =>
+                        <text key={label} x={x} y={y} className={label === type ? "rp-selected" : undefined}>{label}</text>
+                    )}
+                </g>
+                <path className="rp-projections" d={"M180 " + y + "H" + x + "V180"} />
+                <g className="rp-coordinates">
+                    <text x={x} y={upper ? 202 : 165}>{extraversion}</text>
+                    <text x={right ? 161 : 199} y={y + 5}>{neuroticism}</text>
+                </g>
+                <circle className="rp-point" cx={x} cy={y} r="8" />
             </svg>
-
         </div>
     )
 }

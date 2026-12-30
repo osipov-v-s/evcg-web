@@ -65,6 +65,7 @@
 }
 
 .pv-modal-fields { gap: 20px }
+.pv-modal-error { color: var(--danger-text) }
 
 .pv-modal-actions {
   display: flex;

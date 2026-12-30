@@ -6,77 +6,91 @@
   align-items: start;
 }
 main, .modal { font-size: 14px }
+.square, .square:hover { background: transparent; border: 0; box-shadow: none }
+.square:hover .icon { stroke-width: 2.6 }
 .modal h2, #empty h2 { font-size: 18px }
 .modal .btn, #empty .btn { font-size: 13px }
-.summary .meta { font-size: 12px; max-width: 67% }
+.summary .meta { font-size: 12px; justify-content: space-between }
 #dashboard .card { padding: var(--bento-padding) }
 #dashboard h2, #chart { font-size: clamp(16px, 1.25vw, 21px) }
-.count, .score-label, .chart-head, .chart-head button, .vr-link {
+.score-label, .chart-head, .chart-head button {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
-.count span, .score-label b {
+.score-label b {
   color: var(--blue);
   font-weight: 680;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.library .meter { width: 100%; margin-top: 15px; gap: 5px }
+.report-tabs {
+  display: flex;
+  grid-column: 1 / -1;
+  padding: 4px;
+  gap: 3px;
+  background: var(--segment-track);
+  border-radius: 17px;
+  margin-bottom: 18px;
+}
+.report-tabs a {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 5px;
+  color: var(--field-muted);
+  font-size: clamp(12px, .92vw, 15px);
+  letter-spacing: -.025em;
+  font-weight: 630;
+  border-radius: 13px;
+}
+.report-tabs a:hover { color: var(--blue) }
+.report-tabs a[aria-current] { color: var(--blue); background: var(--primary-color); box-shadow: var(--profile-shadow) }
+.report-tabs .icon { width: 1.4em; height: 1.4em }
+.vr-choice { display: flex; align-items: center; gap: 12px; min-width: 0 }
+.vr-stages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.vr-stages i { background: var(--hair) }
+.vr-stages .passed { background: var(--bright) }
+@media (forced-colors: active) {
+  .vr-stages i { forced-color-adjust: none; background: Canvas; border: 1px solid CanvasText }
+  .vr-stages .passed { background: CanvasText }
+}
+.picker { display: none }
 .choices {
   display: grid;
-  gap: 6px;
-  margin: clamp(18px, 1.6vw, 28px) -10px 12px;
+  gap: 3px;
+  margin: 14px -10px 10px;
 }
 .choices a {
   display: flex;
   align-items: center;
   gap: clamp(10px, 1vw, 18px);
   border-radius: 17px;
-  padding: clamp(12px, 1vw, 18px);
+  padding: 8px 10px;
   font-size: clamp(13px, .96vw, 16px);
   font-weight: 660;
   letter-spacing: -.02em;
 }
 .choices a span { overflow-wrap: anywhere }
-.choices time { display: block; font-size: max(12px, .84em); font-weight: 530; color: var(--field-muted); margin-top: 3px }
-.choices a > .icon:first-child {
-  width: 2.85em;
-  height: 2.85em;
-  padding: .62em;
-  background: var(--segment-track);
-  color: var(--body);
-  border-radius: 15px;
-}
-.choices a > .icon:last-child, .vr-link .icon:last-child { margin-left: auto; width: 19px; height: 19px }
+.library time { display: block; font-size: max(12px, .84em); font-weight: 530; color: var(--field-muted); margin-top: 2px }
+.choices .icon { width: 23px; height: 23px; color: var(--field-muted) }
+.choices a:is(:hover, [aria-current]) .icon { color: currentColor }
 .choices a:hover { background: var(--page-bg); color: var(--blue) }
 .choices a[aria-current] { background: var(--light); color: var(--blue) }
-.choices a[aria-current] > .icon:first-child { background: var(--action-bg); color: white }
-.vr-link {
-  padding-top: 16px;
-  min-height: 48px;
-  color: var(--body);
-  font-size: clamp(13px, .92vw, 15px);
-  font-weight: 610;
-  letter-spacing: -.015em;
-  border-top: 1px solid var(--hair);
-}
-.vr-link:hover { color: var(--blue) }
 
 /* Краткий вывод и пример из школьной жизни. */
-.summary { position: relative; isolation: isolate; overflow: hidden }
-#cover {
-  z-index: -1;
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 48%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 89% center;
-  mask-image: linear-gradient(90deg, transparent, #000 44%);
-  opacity: var(--cover-image-opacity);
-}
 #dashboard #test {
   font-size: clamp(13px, 1vw, 16px);
   color: var(--blue);
@@ -87,11 +101,9 @@ main, .modal { font-size: 14px }
   font-size: clamp(24px, 2.05vw, 36px);
   line-height: 1.09;
   letter-spacing: -.045em;
-  max-width: 70%;
   text-wrap: balance;
 }
-#summary { font-size: clamp(14px, .98vw, 17px); line-height: 1.55; letter-spacing: -.01em }
-#summary { max-width: 62% }
+#summary { max-width: 74ch; font-size: clamp(14px, .98vw, 17px); line-height: 1.55; letter-spacing: -.01em }
 /* Длина полос сопоставима только внутри выбранного теста. */
 .breakdown { display: flex; flex-direction: column; container-type: inline-size }
 .chart-body:has(#eysenck:not([hidden])) {
@@ -172,7 +184,6 @@ main, .modal { font-size: 14px }
 .negative i { left: auto; right: 50%; border-radius: 20px 0 0 20px; background: var(--field-muted) }
 .negative b { color: var(--body) }
 #more { margin-top: clamp(18px, 1.6vw, 28px); font-size: clamp(13px, .9vw, 15px); min-height: 48px }
-#more[aria-expanded="true"] .icon { transform: rotate(180deg) }
 #empty {
   display: grid;
   justify-items: center;
@@ -184,15 +195,102 @@ main, .modal { font-size: 14px }
 #empty p { max-width: 46ch }
 #empty .btn:hover { background: var(--action-hover) }
 
+/* У знаний фиксированный максимум, у интереса сравниваем баллы двух этапов. */
+#comparison { font-size: clamp(14px, 1vw, 18px); --label-width: 36% }
+.vr-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: inherit }
+.vr-table th, .vr-table td { text-align: left; padding: 16px 8px; overflow-wrap: anywhere }
+.vr-table tr > :first-child { padding-left: 0; width: var(--label-width) }
+.vr-table thead th { color: var(--field-muted); font-weight: 600; padding-top: 0; font-size: .92em }
+.vr-table tbody tr, #answers > div { border-top: 1px solid var(--hair) }
+.vr-table tbody th { font-weight: 650 }
+.vr-table td { font-variant-numeric: tabular-nums; font-weight: 650 }
+.vr-table .pending { color: var(--field-muted); font-size: .93em; font-weight: 520 }
+#vr-changes { border-top: 1px solid var(--hair); padding: 16px 0 10px }
+#changes-title { margin: 0 0 10px; font-size: inherit; font-weight: 650 }
+#changes-list { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; color: var(--body) }
+#changes-list > div { display: flex; flex-wrap: wrap; gap: 4px 10px }
+#changes-list dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums }
+#changes-list .increase { color: var(--correct-text) }
+#attitude { margin-top: 10px }
+#attitude summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--light);
+  border-radius: 15px;
+  padding: 12px 16px;
+  min-height: 46px;
+  color: var(--blue);
+  cursor: pointer;
+  font-size: clamp(13px, .9vw, 15px);
+  font-weight: 630;
+}
+#attitude:not([open]) summary span:last-child,
+#attitude[open] summary span:first-child { display: none }
+#attitude summary::-webkit-details-marker { display: none }
+#attitude summary:hover { background: var(--soft-hover) }
+#answers > div { display: grid; grid-template-columns: var(--label-width) 1fr 1fr; align-items: center; padding: 14px 0; color: var(--body) }
+#answers > div:first-child { border: 0 }
+#answers strong { color: var(--ink); font-weight: 610; padding-right: 8px }
+#answers [role="group"] { padding-inline: 8px; overflow-wrap: anywhere }
+#next-stage { margin-top: 14px; width: 100% }
+#delete-vr {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin: 12px 0 -8px auto;
+  color: #b32946;
+  font-size: 13px;
+  font-weight: 610;
+}
+:root:has(#dark:checked) #delete-vr { color: #ffa1b4 }
+#delete-vr .icon { width: 20px; height: 20px }
+#delete-vr:hover { text-decoration: underline; text-underline-offset: 4px }
+html:has(#delete-dialog[open]) { overflow: hidden }
+#delete-dialog form, #vr-empty { display: grid; gap: 16px }
+#delete-note { color: var(--field-muted); font-size: 13px }
+.delete-actions { display: flex; gap: 10px; margin-top: 4px }
+.delete-actions .btn { flex: 1; min-height: 46px; padding-inline: 8px }
+#delete-dialog [value="delete"] { background: #b32946; color: white }
+#delete-dialog [value="delete"]:hover { background: #94203a }
+#vr-list:empty { display: none }
+#vr-empty { justify-items: start }
+#delete-status:not(:empty) {
+  position: fixed;
+  z-index: 110;
+  inset: auto 0 var(--bottom-space);
+  width: fit-content;
+  max-width: 90%;
+  margin-inline: auto;
+  background: var(--primary-color);
+  box-shadow: var(--surface-shadow);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 14px;
+  pointer-events: none;
+}
+@container (max-width: 540px) {
+  #comparison { font-size: 13px }
+  .vr-table th, .vr-table td { padding-inline: 4px }
+  #changes-list { display: grid }
+  #changes-list > div { justify-content: space-between }
+  #answers > div { grid-template-columns: 1fr 1fr; gap: 6px 12px }
+  #answers strong { grid-column: 1 / -1 }
+  #answers [role="group"] { padding: 0 }
+  #answers [role="group"]:only-of-type { grid-column: 1 / -1 }
+}
+
 @media (min-width: 983px) and (max-width: 1210px) {
   #dashboard { grid-template-columns: 308px minmax(0, 1fr) }
   #dashboard .card { padding: 22px }
-  .choices a { font-size: 13px; padding: 12px 10px; gap: 8px }
-  #summary { max-width: 65% }
+  .choices a { font-size: 13px; gap: 8px }
 }
 @media (min-width: 983px) and (max-height: 830px) {
   .choices { margin-block: 14px 8px }
-  .choices a { padding-block: 10px }
+  .choices a { padding-block: 6px }
   #scores { gap: 14px }
   .chart-head { margin-bottom: 10px }
   #title { margin-block: 14px 9px }
@@ -200,56 +298,47 @@ main, .modal { font-size: 14px }
 }
 @media (max-width: 982px) {
   #dashboard { grid-template-columns: minmax(0, 1fr) }
-  .library { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px }
-  .count { justify-content: flex-start }
-  .library .meter { display: none }
-  .choices { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; gap: 10px }
-  .choices a { background: var(--page-bg) }
-  .choices a:last-child:nth-child(odd) { grid-column: 1 / -1 }
-  .choices a[aria-current] { box-shadow: inset 0 0 0 1px var(--card-border-hover) }
-  .vr-link { grid-area: 1 / 2; border: 0; min-height: 44px; padding: 0; gap: 6px }
+  .library { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px }
+  .choices { display: none }
+  .picker {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    background: var(--light);
+    color: var(--blue);
+    font-weight: 650;
+    border-radius: 14px;
+    padding: 10px 14px;
+    gap: 8px;
+    overflow-wrap: anywhere;
+  }
+  .picker select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px }
+  .picker:focus-within { outline: 3px solid var(--blue); outline-offset: 2px }
+  .report-tabs { margin-bottom: 0 }
+  #current-test { min-width: 0 }
+  .vr-choice { gap: 9px }
+  .vr-stages { width: 22px; height: 22px; border-radius: 5px }
+  .picker > span:last-of-type { flex: none; font-size: 12px; font-weight: 580 }
 }
 @media (max-width: 760px) {
   .name { flex-wrap: wrap; row-gap: 3px }
   #dashboard .library { padding: 12px; gap: 4px }
-  .count, .vr-link { padding-inline: 6px }
-  .count { font-size: 13px; gap: 6px }
-  #dashboard #library-title { font-size: 14px }
-  .vr-link { font-size: 12px }
-  .vr-link .icon:last-child, .choices a > .icon:last-child { display: none }
-  .choices { gap: 6px }
-  .choices a { padding: 10px; font-size: 13px; gap: 7px }
-  .choices a > .icon:first-child { width: 2.25em; height: 2.25em; padding: .42em; border-radius: 10px }
-  #title { max-width: 75%; font-size: 23px }
-  #summary { max-width: 72% }
-  #cover { mask-image: linear-gradient(90deg, transparent 12%, #000 62%) }
+  .picker { font-size: 13px }
+  #title { font-size: 23px }
   .chart-head { margin-bottom: 12px }
   #more { font-size: 13px; padding-inline: 10px }
 }
 @media (max-width: 540px) {
-  .count h2 { display: none }
-  .count::before { content: "Пройдено" }
-  .count { color: var(--body) }
-  .choices a { text-align: center; justify-content: center; font-size: 12px; padding: 10px 4px; text-wrap: balance }
-  .choices a > .icon:first-child { display: none }
-  .summary .meta { display: grid; gap: 6px; font-size: 12px }
-  #cover {
-    width: 42%;
-    height: 120px;
-    object-position: 81% center;
-    mask-image: linear-gradient(90deg, transparent, #000 47%), linear-gradient(#000 58%, transparent);
-    mask-composite: intersect;
-  }
-  #title { max-width: 80%; font-size: 21px; margin-block: 14px 10px }
-  #summary { max-width: none; font-size: 13px }
+  #title { font-size: 21px; margin-block: 14px 10px }
+  #summary { font-size: 13px }
   .chart-head { display: block; margin-block: 0 8px }
   .chart-head button, #more { font-size: 12px }
   .score-label { font-size: 13px }
   #scores p { font-size: 12px }
 }
 @media (max-width: 390px) {
-  .vr-link .icon { display: none }
-  .count, .vr-link { padding-inline: 2px; font-size: 12px }
-  .choices a { letter-spacing: -.03em }
+  .report-tabs .icon { display: none }
   .chart-head button { min-height: 42px }
 }

@@ -232,8 +232,19 @@ main:has(#vr:target) .common,
 main:has(#hide-common:checked) .common .finished,
 main:has(#hide-vr:checked) .vr .finished { display: none }
 
+.all-complete { display: none }
+main:has(#hide-common:checked) .common .all-complete {
+  display: grid;
+  grid-column: 1 / -1;
+  justify-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: clamp(32px, 5vw, 72px) var(--bento-padding);
+}
+.all-complete .btn:hover { background: var(--action-hover) }
+
 /* Непарная карточка занимает всю строку. Инструкция VR остаётся первой. */
-.common > .test:last-child,
+.common > .test:last-of-type,
 main:has(#hide-vr:checked) .vr > .test:last-child { grid-column: 1 / -1 }
 
 .btn {

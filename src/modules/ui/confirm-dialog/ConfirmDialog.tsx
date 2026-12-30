@@ -6,6 +6,7 @@ interface ConfirmDialogProps {
     open: boolean
     title: string
     message: string
+    error?: string
     confirmLabel?: string
     busy?: boolean
     onConfirm: () => void
@@ -16,6 +17,7 @@ export const ConfirmDialog = ({
     open,
     title,
     message,
+    error,
     confirmLabel = "Подтвердить",
     busy = false,
     onConfirm,
@@ -33,6 +35,7 @@ export const ConfirmDialog = ({
             initialFocusRef={cancelRef}
             busy={busy}
         >
+            {error && <p className="pv-modal-error" role="alert">{error}</p>}
             <div className="pv-modal-actions">
                 <ModalClose asChild>
                     <ActionButton ref={cancelRef} tone="soft" disabled={busy}>Отмена</ActionButton>

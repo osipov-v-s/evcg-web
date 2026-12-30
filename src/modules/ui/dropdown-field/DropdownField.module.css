@@ -30,6 +30,21 @@
 
 .frame .control[aria-autocomplete="list"] { cursor: text }
 .frame .control:disabled { cursor: not-allowed }
+.frame:has(.value) {
+    height: auto;
+    min-height: var(--height, 50px);
+}
+.value {
+    min-width: 0;
+    padding: 8px 36px 8px 12px;
+    color: var(--field-text, var(--ink));
+    overflow-wrap: anywhere;
+}
+.frame .value + .control {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
 .frame .control[aria-busy] { cursor: progress }
 
 .frame .arrow {

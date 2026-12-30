@@ -1,38 +1,299 @@
-.results-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: var(--bento-gap);
-    width: 100%;
-    height: 100%;
+.rp-dashboard {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.rp-dashboard section { margin: 0 }
+.rp-card {
+  min-width: 0;
+  border-radius: var(--bento-radius);
+  background: var(--primary-color);
+  box-shadow: var(--profile-shadow);
+}
+.rp-dashboard :where(h2, h3) {
+  font-size: 18px;
+  font-weight: 710;
+  line-height: 1.22;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+.rp-dashboard :where(p), .rp-modal p { color: var(--body); text-wrap: pretty }
+.rp-dashboard a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px }
+.rp-meta, .rp-meta span { display: flex; align-items: center }
+.rp-meta {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px clamp(12px, 1.1vw, 22px);
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--field-muted);
+}
+.rp-meta span { gap: 6px; white-space: nowrap }
+.rp-meta .pv-icon { height: 1.4em; width: 1.4em }
+.rp-modal.pv-modal { font-size: 14px; gap: 18px; width: min(510px, 92vw) }
+.rp-modal .pv-modal-title { font-size: 18px }
+.rp-modal .pv-button { font-size: 13px }
+.rp-modal .pv-modal-header .pv-button { background: transparent }
+
+.rp-dashboard, .rp-report { display: grid; gap: var(--bento-gap); min-width: 0 }
+.rp-dashboard {
+  grid-template-columns: minmax(320px, .95fr) minmax(0, 2fr);
+  align-items: start;
+}
+.rp-dashboard .rp-card { padding: var(--bento-padding) }
+.rp-dashboard .rp-chart { font-size: clamp(16px, 1.25vw, 21px) }
+.rp-score-label, .rp-chart-head, .rp-chart-head .pv-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.rp-score-label b {
+  color: var(--blue);
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rp-library .rp-report-tabs {
+  --segment-padding: 6px;
+  --segment-gap: 5px;
+  width: 100%;
+  margin-bottom: 18px;
+}
+.rp-report-tabs label > span {
+  font-size: clamp(12px, .92vw, 15px);
+  letter-spacing: -.025em;
+}
+.rp-report-tabs .pv-icon { width: 1.4em; height: 1.4em }
+.rp-choice, .rp-vr-choice { display: flex; align-items: center; gap: 12px; min-width: 0 }
+.rp-choice-name { min-width: 0; overflow-wrap: anywhere }
+.rp-choice-name time { display: block; font-size: max(12px, .84em); font-weight: 530; color: var(--field-muted); margin-top: 2px }
+.rp-vr-stages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.rp-vr-stages i { background: var(--hair) }
+.rp-vr-stages .rp-passed { background: var(--bright) }
+@media (forced-colors: active) {
+  .rp-vr-stages i { forced-color-adjust: none; background: Canvas; border: 1px solid CanvasText }
+  .rp-vr-stages .rp-passed { background: CanvasText }
+}
+.rp-choices {
+  display: grid;
+  gap: 3px;
+  margin: 14px -10px 10px;
+}
+.rp-choices .pv-button[data-variant="text"] {
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: clamp(13px, .96vw, 16px);
+  font-weight: 660;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  --button-hover: var(--page-bg);
+}
+.rp-choice .pv-icon { width: 23px; height: 23px }
+.rp-choices .pv-icon { color: var(--field-muted) }
+.rp-choices a:is(:hover, [aria-current]) .pv-icon { color: currentColor }
+.rp-choices .pv-button[data-variant="text"]:is(:hover, [aria-current]) { color: var(--blue) }
+.rp-choices .pv-button[data-variant="text"][aria-current] { background: var(--light); --button-hover: var(--light) }
+
+/* Краткий вывод и пример из школьной жизни. */
+.rp-dashboard .rp-test {
+  font-size: clamp(13px, 1vw, 16px);
+  color: var(--blue);
+  letter-spacing: -.015em;
+}
+.rp-title {
+  margin-block: clamp(18px, 1.4vw, 27px) 12px;
+  font-size: clamp(24px, 2.05vw, 36px);
+  line-height: 1.09;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.rp-description { max-width: 74ch; font-size: clamp(14px, .98vw, 17px); line-height: 1.55; letter-spacing: -.01em }
+/* Длина полос сопоставима только внутри выбранного теста. */
+.rp-breakdown { display: flex; flex-direction: column; container-type: inline-size }
+.rp-chart-body:has(.rp-eysenck) {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--bento-gap);
+}
+.rp-eysenck { width: min(100%, 390px); justify-self: center }
+.rp-eysenck svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  text-anchor: middle;
+  font-size: 15px;
+  font-weight: 580;
+  fill: var(--body);
+}
+.rp-sector { fill: color-mix(in srgb, var(--bright) 16%, var(--light)) }
+.rp-rings { fill: none; stroke: color-mix(in srgb, var(--field-muted) 27%, transparent); stroke-width: 1.2 }
+.rp-rings path { stroke: var(--field-muted); stroke-width: 1.5 }
+.rp-eysenck .rp-types, .rp-coordinates {
+  fill: var(--ink);
+  font-weight: 650;
+  paint-order: stroke;
+  stroke: var(--segment-track);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.rp-eysenck .rp-selected, .rp-coordinates { fill: var(--blue); font-weight: 750 }
+.rp-eysenck .rp-selected { stroke: var(--light) }
+.rp-projections { fill: none; stroke: var(--blue); stroke-width: 2; stroke-dasharray: 4 4 }
+.rp-point { fill: var(--blue); stroke: var(--primary-color); stroke-width: 3 }
+@container (max-width: 555px) {
+  .rp-chart-body:has(.rp-eysenck) { grid-template-columns: minmax(0, 1fr) }
+  .rp-eysenck { width: min(100%, 330px) }
+}
+.rp-chart-head { margin-block: -8px 18px; flex-wrap: wrap; row-gap: 0 }
+.rp-chart-head .pv-button {
+  min-height: 44px;
+  gap: 7px;
+  font-size: clamp(13px, .9vw, 15px);
+  font-weight: 600;
+  color: var(--blue);
+}
+.rp-chart-head .pv-icon { width: 1.45em; height: 1.45em }
+.rp-chart-head .pv-button:hover { text-decoration: underline; text-underline-offset: 4px }
+.rp-average { margin: -6px 0 20px; font-size: 13px; font-weight: 580 }
+.rp-scores {
+  display: grid;
+  gap: clamp(18px, 1.55vw, 30px);
+  list-style: none;
+}
+.rp-scores li, .rp-chart {
+  scroll-margin-block: calc(var(--header-height) + var(--content-top-gap)) var(--bottom-space);
+}
+.rp-score-label { font-size: clamp(14px, 1vw, 17px); letter-spacing: -.015em; align-items: baseline }
+.rp-score-label strong { font-weight: 650; overflow-wrap: anywhere }
+.rp-score-label b { font-size: .94em }
+.rp-scores p { font-size: clamp(13px, .9vw, 15px); margin-top: 7px }
+.rp-track {
+  position: relative;
+  height: clamp(8px, .65vw, 12px);
+  margin-top: 8px;
+  border-radius: 20px;
+  background: var(--segment-track);
+}
+.rp-track i { display: block; height: 100%; border-radius: inherit; background: var(--bright) }
+.rp-scores:not(.rp-signed) li:not(:first-child) i { background: color-mix(in srgb, var(--bright) 63%, var(--light)) }
+.rp-signed .rp-track::after {
+  content: "";
+  position: absolute;
+  inset: -3px auto -3px 50%;
+  width: 1px;
+  background: var(--field-muted);
+}
+.rp-signed i { position: absolute; left: 50%; border-radius: 0 20px 20px 0 }
+.rp-negative i { left: auto; right: 50%; border-radius: 20px 0 0 20px; background: var(--field-muted) }
+.rp-negative b { color: var(--body) }
+.rp-more.pv-button { margin-top: clamp(18px, 1.6vw, 28px); font-size: clamp(13px, .9vw, 15px); min-height: 48px }
+.rp-empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 18px;
+  padding: clamp(28px, 5vw, 78px) var(--bento-padding);
+}
+.rp-empty > .pv-icon { width: 48px; height: 48px; color: var(--blue) }
+.rp-empty p { max-width: 46ch }
+
+/* У знаний фиксированный максимум, у интереса сравниваем баллы двух этапов. */
+.rp-comparison { font-size: clamp(13px, .88vw, 15px); --label-width: 36% }
+.rp-vr-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: inherit }
+.rp-vr-table th, .rp-vr-table td { text-align: left; padding: 16px 8px; overflow-wrap: anywhere }
+.rp-vr-table tr > :first-child { padding-left: 0; width: var(--label-width) }
+.rp-vr-table thead th { background: transparent; white-space: normal; border: 0; color: var(--field-muted); font-weight: 600; padding-top: 0; font-size: .92em }
+.rp-vr-table tbody tr, .rp-answers > div { border-top: 1px solid var(--hair) }
+.rp-vr-table tbody th { font-weight: 650 }
+.rp-vr-table tbody tr:hover { background: transparent }
+.rp-vr-table tbody td { border-bottom: 0; color: inherit; font-variant-numeric: tabular-nums; font-weight: 650 }
+.rp-vr-table tbody .rp-pending { color: var(--field-muted); font-size: .93em; font-weight: 520 }
+.rp-vr-changes { border-top: 1px solid var(--hair); padding: 16px 0 10px }
+.rp-changes-title { margin: 0 0 10px; font-size: inherit; font-weight: 650 }
+.rp-changes-list { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; color: var(--body) }
+.rp-changes-list > div { display: flex; flex-wrap: wrap; gap: 4px 10px }
+.rp-changes-list dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums }
+.rp-changes-list .rp-increase { color: var(--correct-text) }
+.rp-attitude { margin-top: 10px }
+.rp-attitude .pv-button { min-height: 46px; font-size: clamp(13px, .9vw, 15px) }
+.rp-answers > div { display: grid; grid-template-columns: var(--label-width) 1fr 1fr; align-items: center; padding: 14px 0; color: var(--body) }
+.rp-answers > div:first-child { border: 0 }
+.rp-answers strong { color: var(--ink); font-weight: 610; padding-right: 8px }
+.rp-answers [role="group"] { align-self: start; padding-inline: 8px; overflow-wrap: anywhere }
+.rp-answer-stage { display: block; margin-bottom: 4px; color: var(--field-muted); font-weight: 600 }
+.rp-delete-vr.pv-button {
+  display: flex;
+  gap: 7px;
+  min-height: 44px;
+  margin: 12px 0 -8px auto;
+  font-size: 13px;
+  font-weight: 610;
+}
+.rp-delete-vr .pv-icon { width: 20px; height: 20px }
+.rp-delete-vr.pv-button:hover { text-decoration: underline; text-underline-offset: 4px }
+@container (max-width: 540px) {
+  .rp-comparison { font-size: 12px }
+  .rp-vr-table th, .rp-vr-table td { padding-inline: 4px }
+  .rp-changes-list { display: grid }
+  .rp-changes-list > div { justify-content: space-between }
+  .rp-answers > div { grid-template-columns: 1fr 1fr; gap: 6px 12px }
+  .rp-answers strong { grid-column: 1 / -1 }
+  .rp-answers [role="group"] { padding: 0 }
+  .rp-answers [role="group"]:only-of-type { grid-column: 1 / -1 }
 }
 
-.tests-container {
-    display: flex;
-    flex-direction: column;
-    gap: var(--bento-gap);
-    overflow-y: scroll;
-    scrollbar-width: none;
-    padding-bottom: 3rem;
+@media (min-width: 983px) and (max-width: 1210px) {
+  .rp-dashboard { grid-template-columns: 308px minmax(0, 1fr) }
+  .rp-dashboard .rp-card { padding: 22px }
+  .rp-choices .pv-button[data-variant="text"] { font-size: 13px }
 }
-
-.test-result-card {
-    display: flex;
-    flex-direction: column;
-    user-select: none;
-    background-color: var(--primary-color-50);
-    border-radius: var(--bento-radius);
-    cursor: pointer;
-    padding: var(--bento-padding);
+@media (min-width: 983px) and (max-height: 830px) {
+  .rp-choices { margin-block: 14px 8px }
+  .rp-choices .pv-button[data-variant="text"] { padding-block: 6px }
+  .rp-scores { gap: 14px }
+  .rp-chart-head { margin-bottom: 10px }
+  .rp-title { margin-block: 14px 9px }
+  .rp-more.pv-button { min-height: 44px }
 }
-
-.test-result-title {
-    display: flex;
-    flex-direction: row;
-    gap: 15px;
+@media (max-width: 982px) {
+  /* Оставляем переключатель в нижнем отступе страницы, чтобы он не закрывал баллы и кнопки. */
+  #root:has(.rp-dashboard) { position: relative }
+  #root:has(.rp-dashboard) > .theme-toggle { position: absolute }
+  .rp-dashboard { grid-template-columns: minmax(0, 1fr) }
+  .rp-library { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px }
+  .rp-library .rp-report-tabs { margin-bottom: 0 }
+  .rp-choice, .rp-vr-choice { gap: 9px; font-size: 13px; line-height: 1.35; font-weight: 600 }
+  .rp-vr-stages { width: 22px; height: 22px; border-radius: 5px }
 }
-
-@media screen and (max-width: 768px) {
-    .results-wrapper {
-        padding: 15px;
-    }
+@media (max-width: 760px) {
+  .rp-dashboard .rp-library { padding: 12px; gap: 4px }
+  .rp-title { font-size: 23px }
+  .rp-chart-head { margin-bottom: 12px }
+  .rp-more.pv-button { font-size: 13px; padding-inline: 10px }
+}
+@media (max-width: 540px) {
+  .rp-title { font-size: 21px; margin-block: 14px 10px }
+  .rp-description { font-size: 13px }
+  .rp-chart-head { display: block; margin-block: 0 8px }
+  .rp-chart-head .pv-button, .rp-more.pv-button { font-size: 12px }
+  .rp-score-label { font-size: 13px }
+  .rp-scores p { font-size: 12px }
+}
+@media (max-width: 390px) {
+  .rp-report-tabs .pv-icon { display: none }
+  .rp-chart-head .pv-button { min-height: 42px }
 }

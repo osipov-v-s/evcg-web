@@ -1,5 +1,5 @@
 import * as Popover from "@radix-ui/react-popover"
-import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react"
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react"
 import { Icon, type IconName } from "../icon/Icon"
 import type { InputFieldProps } from "../input-field/InputField"
 import field from "../input-field/InputField.module.css"
@@ -8,6 +8,8 @@ import styles from "./DropdownField.module.css"
 export interface DropdownOption<T extends string | number = string | number> {
     value: T
     label: string
+    // Для многострочного варианта. label остаётся текстом для поиска и экранных дикторов.
+    content?: ReactNode
     icon?: IconName
     disabled?: boolean
 }
@@ -163,6 +165,9 @@ export function DropdownField<T extends string | number>({
                                 <Icon name={icon} />
                             </label>
                         )}
+                        {!searchable && selected?.content != null && (
+                            <span className={styles.value} aria-hidden="true">{selected.content}</span>
+                        )}
                         <input
                             ref={input}
                             id={fieldId}
@@ -238,13 +243,14 @@ export function DropdownField<T extends string | number>({
                         {visible.map((option, index) => (
                             <div key={typeof option.value + "-" + option.value} id={listId + "-" + index} role="option"
                                 aria-selected={option.value === value}
+                                aria-label={option.content != null ? option.label : undefined}
                                 aria-disabled={option.disabled || undefined}
                                 data-active={current === option || undefined}
                                 className={styles.option}
                                 onMouseDown={event => event.preventDefault()}
                                 onClick={() => choose(option)}>
                                 {option.icon && <Icon name={option.icon} />}
-                                <span>{option.label}</span>
+                                {option.content ?? <span>{option.label}</span>}
                                 {option.value === value && <Icon name="check" className={styles.check} />}
                             </div>
                         ))}

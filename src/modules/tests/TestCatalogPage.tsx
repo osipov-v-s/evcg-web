@@ -103,6 +103,9 @@ export function TestCatalogPage() {
                 {!visible.length && (
                     <div className="pv-catalog-message pv-catalog-complete" role="status">
                         <h2>{view === "vr" ? "Все этапы VR пройдены" : "Все тесты пройдены"}</h2>
+                        <ActionButton size="sm" to={view === "vr" ? "/my-results/vr" : "/my-results"}>
+                            Мои результаты
+                        </ActionButton>
                         <ActionButton size="sm" tone="soft" onClick={() => hideCompleted(false)}>
                             Показать все
                         </ActionButton>
