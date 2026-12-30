@@ -1,0 +1,64 @@
+.pv-home .pv-steps {
+    display: grid;
+    gap: var(--bento-gap);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pv-home .pv-steps article {
+    border-radius: var(--bento-radius);
+    padding: var(--bento-padding);
+    background: var(--surface);
+}
+
+.pv-home .pv-steps span {
+    display: block;
+    font-size: 38px;
+    line-height: 1;
+    font-weight: 720;
+    letter-spacing: -.065em;
+    color: var(--bright);
+    margin-bottom: 28px;
+}
+
+.pv-home .pv-steps p {
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+@container (min-width:1301px) {
+    .pv-home .pv-steps p {
+        font-size: clamp(15px, 1.15cqw, 19px);
+    }
+
+    .pv-home .pv-steps span {
+        font-size: clamp(38px, 2.92cqw, 54px);
+    }
+}
+
+@media (max-width:760px) {
+    .pv-home .pv-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .pv-home .pv-steps article {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 18px;
+    }
+
+    .pv-home .pv-steps span {
+        grid-row: span 2;
+        font-size: 26px;
+        margin: 0;
+    }
+
+    .pv-home .pv-steps p {
+        margin-top: 8px;
+    }
+}
+
+@media (max-width:540px) {
+    .pv-home .pv-steps h3 {
+        font-size: 21px;
+    }
+}

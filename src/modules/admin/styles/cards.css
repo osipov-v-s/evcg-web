@@ -1,0 +1,112 @@
+/* ===== LIST HEADER ===== */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ===== ADD BUTTON ===== */
+.add-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    background: var(--accent-color-500);
+    color: var(--on-action);
+    border: none;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.add-btn:hover {
+    background: var(--accent-color-600);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(32, 146, 233, 0.35);
+}
+
+.add-btn:active {
+    transform: translateY(0);
+}
+
+/* ===== CARDS CONTAINER ===== */
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    /* Instructs this specific container to absorb all remaining spatial room dynamically */
+    flex: 1; 
+    overflow-y: auto; /* Contains the scrollbar ONLY inside the card list */
+    gap: var(--bento-gap);
+}
+
+/* ===== BASE CARD ===== */
+.base-card {
+    background-color: var(--primary-color-50);
+    border-radius: var(--bento-radius);
+    padding: var(--bento-padding);
+    transition: all 0.2s ease;
+}
+
+.base-card:hover {
+    transform: translateY(-2px);
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+}
+
+.info-row {
+    display: flex;
+    min-width: 110px;
+    color: var(--text-secondary-color);
+    gap: 10px;
+}
+
+.info-row a {
+    color: var(--accent-color-400);
+}
+
+.card-footer {
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    display: flex;
+    gap: 12px;
+    font-size: 0.75rem;
+    color: var(--text-placeholder-color);
+}
+
+.description {
+    background: var(--grey-color-200);
+    border-radius: 5px;
+    width: 100%;
+    resize: none;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .list-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 16px 0 0 0;
+        margin-bottom: 16px;
+    }
+
+    .add-btn {
+        justify-content: center;
+        padding: 12px;
+    }
+}

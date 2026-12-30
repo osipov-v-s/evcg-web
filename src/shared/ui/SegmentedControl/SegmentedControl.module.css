@@ -1,0 +1,110 @@
+.group {
+    --height: 42px;
+    --inset: 10px;
+    --accent: var(--segment-accent, var(--blue));
+    width: fit-content;
+    min-width: 0;
+    max-width: 100%;
+    border: 0;
+}
+
+.group[data-size="sm"] {
+    --height: 36px;
+    --inset: 16px;
+}
+
+.group[data-size="lg"] {
+    --height: 48px;
+    --inset: 18px;
+}
+
+.group[data-wide] { width: 100% }
+
+.label {
+    margin-bottom: 9px;
+    color: var(--body);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.track {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    padding: 4px;
+    border-radius: 15px;
+    background: var(--segment-background, var(--segment-track));
+}
+
+.option {
+    position: relative;
+    flex: 1 1 auto;
+    max-width: 100%;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.group[data-wide] .option { flex-basis: 0 }
+
+.option input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+
+.segment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: var(--segment-height, var(--height));
+    padding-inline: var(--segment-padding, var(--inset));
+    gap: var(--segment-gap, 6px);
+    border-radius: 12px;
+    color: var(--segment-text, var(--field-muted));
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+.segment > span { min-width: 0 }
+.group[data-size="lg"] .segment { font-size: 16px }
+
+.segment[data-icon-only] {
+    min-width: var(--segment-height, var(--height));
+    padding-inline: 0;
+}
+
+.option:hover input:enabled + .segment { color: var(--accent) }
+
+.option input:checked + .segment {
+    color: var(--accent);
+    background: var(--segment-selected, var(--primary-color));
+    box-shadow: var(--profile-shadow);
+}
+
+.option input:focus-visible + .segment {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.option input:disabled + .segment {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.group[aria-busy] input:disabled + .segment { cursor: progress }
+
+.message {
+    margin-top: var(--segment-message-gap, 13px);
+    font-size: var(--segment-message-size, 13px);
+    color: var(--field-muted);
+    line-height: 1.45;
+}
+
+.group[aria-invalid] .track { outline: 1px solid var(--danger-text) }
+.group[aria-invalid] .message { color: var(--danger-text) }

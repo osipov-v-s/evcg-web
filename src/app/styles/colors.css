@@ -1,0 +1,229 @@
+/* Светлая палитра по умолчанию. Тема задаётся на <html>, в том числе для порталов. */
+:root {
+    color-scheme: light;
+    --primary-color: #fff;
+    --primary-color-50: #fafafa;
+    --bg-color: var(--primary-color);
+    --text-color: var(--text-primary-color);
+    --border-color: var(--grey-color-300);
+    --surface-shadow: 0 8px 28px rgba(10, 39, 71, .08);
+
+    --accent-color-50: #f1f7fe;
+    --accent-color-100: #e1eefd;
+    --accent-color-200: #bddefa;
+    --accent-color-300: #82c3f7;
+    --accent-color-400: #3fa5f1;
+    --accent-color-500: #2092e9;
+    --accent-color-600: #096bc0;
+    --accent-color-700: #09559b;
+    --accent-color-800: #0c4980;
+    --accent-color-900: #103e6a;
+    --accent-color-950: #0a2747;
+    --accent-text: var(--accent-color-500);
+    --accent-color: var(--accent-color-500);
+    --sidebar-bg: var(--primary-color);
+    --focus-ring: rgb(32 146 233 / 20%);
+
+    --grey-color-100: #f8f8f8;
+    --grey-color-200: #f3f3f4;
+    --grey-color-300: #e8e9ea;
+    --grey-color-400: #c4c6c8;
+    --grey-color-500: #7e8287;
+    --image-placeholder: lightgray;
+
+    --scfly-color-300: #7ae3a9;
+    --scfly-color-400: #55d38e;
+    --scfly-color-500: #2eb96d;
+    --warn-color-300: #ffa271;
+    --warn-color-400: #ff7640;
+    --warn-color-500: #fe4a11;
+    --error-color-400: #f97393;
+    --error-color-500: #f03063;
+    --error-color-600: #de205c;
+
+    --text-primary-color: #2c2c2c;
+    --text-accent-color: #fafafa;
+    --text-secondary-color: #6e6e6e;
+    --text-placeholder-color: #8e8e8e;
+    --text-disabled-color: #cacaca;
+    --text-tertiary-color: var(--text-placeholder-color);
+
+    /* Навигация, заголовки и карточки */
+    --ink: #102342;
+    --body: #3f536e;
+    --blue: #1759db;
+    --bright: #2467ef;
+    --light: #ebf3ff;
+    --surface: #f4f7fc;
+
+    /* Внутренние страницы и поля ввода */
+    --page-bg: #f3f6fc;
+    --portrait-bg: #e3eaf2;
+    --field-bg: #f6f8fc;
+    --segment-track: #eff3f9;
+    --field-muted: #566d8a;
+    --profile-muted: var(--field-muted);
+    --profile-shadow: 0 3px 14px #14356505;
+    --dialog-overlay: #10234259;
+    --hair: #dbe4f1;
+    --action-bg: #1759db;
+    --action-hover: #104bc6;
+    --on-action: #fff;
+    --soft-hover: #dceaff;
+    --card-hover: #f8fbff;
+    --card-border-hover: #9fc4ff;
+    --danger-text: #b32946;
+    --danger-bg: #fff0f3;
+    --floating-bg: rgb(255 255 255 / 94%);
+    --edge-fade: #ffffffbd;
+    --edge-clear: #ffffff00;
+
+    /* Главная */
+    --hero-bg: #e9f4ff;
+    --hero-text: #304765;
+    --hero-divider: #c9d6ec;
+    --logo-bg: #fff;
+    --achievement-bg: linear-gradient(125deg, #1354d4 5%, #2b73f4 90%);
+    --award-bg: #fff6dd;
+    --school-bg: #eaf3ff;
+    --online-cover: #cfe4fc;
+    --vr-cover: #dae1eb;
+    --cover-text: #204a85;
+    --cover-badge: #ffffffe8;
+    --exercise-bg: #edf5ff;
+    --exercise-art: #d8eaff;
+    --exercise-text: #263d5e;
+    --correct-text: #08734c;
+    --incorrect-text: #94421e;
+    --note-bg: #fff7e2;
+    --note-text: #483b24;
+    --note-icon: #a86a07;
+    --tag-text: #946100;
+    --tag-bg: #fff3cd;
+
+    /* Внутренние страницы */
+    --panel-bg: #f8fafc;
+    --panel-clear: rgb(248 250 252 / 0%);
+    --panel-muted: #f1f5f9;
+    --panel-border: #e2e8f0;
+    --panel-heading: #0f172a;
+    --panel-text: #334155;
+    --panel-secondary: #64748b;
+    --panel-icon: #94a3b8;
+    --success-bg: #eafaf1;
+    --warning-bg: #fff3ec;
+    --error-bg: #fee2e2;
+    --error-subtle: #fef2f2;
+    --success-text: var(--scfly-color-500);
+    --error-action: var(--error-color-500);
+    --import-ready: #90caf9;
+    --import-done: #86eda8;
+    --cover-image-opacity: 1;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --primary-color: #15243b;
+    --primary-color-50: #0e192b;
+    --bg-color: #0b1424;
+    --surface-shadow: 0 8px 28px rgb(0 0 0 / 28%);
+
+    --accent-color-50: #142c49;
+    --accent-color-100: #0a1322;
+    --accent-color-200: #233e63;
+    --accent-color-300: #77b8ff;
+    --accent-color-400: #76c0ff;
+    --accent-color-500: #2164c7;
+    --accent-color-600: #154eaa;
+    --accent-color-700: #9acaff;
+    --accent-color-800: #b2d8ff;
+    --accent-color-900: #cae5ff;
+    --accent-color-950: #e6f4ff;
+    --accent-text: #87c4ff;
+    --focus-ring: rgb(119 184 255 / 30%);
+
+    --grey-color-100: #182942;
+    --grey-color-200: #1e314d;
+    --grey-color-300: #324561;
+    --grey-color-400: #52657e;
+    --grey-color-500: #a8b7cc;
+    --image-placeholder: #30425d;
+    --scfly-color-300: #74dfac;
+    --scfly-color-400: #15714d;
+    --scfly-color-500: #0d573b;
+    --warn-color-300: #ffbf94;
+    --warn-color-400: #ffa36d;
+    --warn-color-500: #ffb078;
+    --error-color-400: #ff9aaf;
+    --error-color-500: #ff829c;
+    --error-color-600: #ff97ad;
+    --text-primary-color: #edf3ff;
+    --text-secondary-color: #b7c7df;
+    --text-placeholder-color: #9bafcb;
+    --text-disabled-color: #8597b2;
+
+    --ink: #f1f6ff;
+    --body: #bfcee4;
+    --blue: #8bbaff;
+    --bright: #84b5ff;
+    --light: #213d64;
+    --surface: #162640;
+    --page-bg: var(--bg-color);
+    --portrait-bg: #2d4059;
+    --field-bg: #101d31;
+    --segment-track: #0f1d32;
+    --field-muted: #a7bad5;
+    --profile-muted: var(--field-muted);
+    --profile-shadow: 0 3px 14px #0001;
+    --dialog-overlay: #02081399;
+    --hair: #314762;
+    --action-bg: #235fd0;
+    --action-hover: #2868df;
+    --soft-hover: #2a4873;
+    --card-hover: #233a58;
+    --card-border-hover: #6899dc;
+    --danger-text: #ffa1b4;
+    --danger-bg: #442436;
+    --floating-bg: rgb(21 36 59 / 95%);
+    --edge-fade: rgb(11 20 36 / 75%);
+    --edge-clear: rgb(11 20 36 / 0%);
+
+    --hero-bg: #142e50;
+    --hero-text: #d3e2f6;
+    --hero-divider: #435b7c;
+    --achievement-bg: linear-gradient(125deg, #153d92 5%, #2058bf 90%);
+    --award-bg: #382f22;
+    --school-bg: #183152;
+    --online-cover: #1a385c;
+    --vr-cover: #28374e;
+    --cover-text: #cfdeff;
+    --cover-badge: rgb(16 35 66 / 93%);
+    --exercise-bg: #172f4d;
+    --exercise-art: #c9e0fc;
+    --exercise-text: #d0e0f6;
+    --correct-text: #7be8b6;
+    --incorrect-text: #ffb989;
+    --note-bg: #352e22;
+    --note-text: #f3e3c2;
+    --note-icon: #ffcb66;
+    --tag-text: #ffdb86;
+    --tag-bg: #44351f;
+
+    --panel-bg: #162640;
+    --panel-clear: rgb(22 38 64 / 0%);
+    --panel-muted: #203450;
+    --panel-border: #344961;
+    --panel-heading: #eff5ff;
+    --panel-text: #d1def2;
+    --panel-secondary: #b9c9e2;
+    --panel-icon: #a9bdd8;
+    --success-bg: #12392e;
+    --warning-bg: #402f23;
+    --error-bg: #502739;
+    --error-subtle: #382131;
+    --success-text: #77e4b1;
+    --error-action: #bc2451;
+    --import-ready: #264970;
+    --import-done: #13543b;
+    --cover-image-opacity: .68;
+}

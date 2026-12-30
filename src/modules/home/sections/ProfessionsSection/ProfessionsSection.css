@@ -1,0 +1,103 @@
+.pv-home .pv-jobs {
+    display: grid;
+    gap: var(--bento-gap);
+    grid-template-columns: repeat(6, 1fr);
+}
+
+.pv-home .pv-jobs article {
+    border-radius: var(--bento-radius);
+    grid-column: span 2;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.pv-home .pv-jobs p {
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+.pv-home .pv-jobs article:nth-child(-n + 2) {
+    grid-column: span 3;
+}
+
+.pv-home .pv-jobs img {
+    height: clamp(195px, 17vw, 265px);
+    width: 100%;
+    object-position: center 30%;
+}
+
+.pv-home .pv-jobs article > div {
+    padding: var(--bento-padding);
+}
+
+@container (min-width:1301px) {
+    .pv-home .pv-jobs p {
+        font-size: clamp(15px, 1.15cqw, 19px);
+    }
+
+    .pv-home .pv-jobs img {
+        height: clamp(265px, 20.4cqw, 350px);
+    }
+
+}
+
+@container (min-width:1760px) {
+    .pv-home .pv-jobs {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .pv-home .pv-jobs article:nth-child(n) {
+        grid-column: auto;
+    }
+
+    .pv-home .pv-jobs img {
+        height: 13.6cqw;
+        object-position: center;
+    }
+
+    .pv-home .pv-jobs h3 {
+        font-size: clamp(22px, 1.32cqw, 28px);
+        overflow-wrap: anywhere;
+    }
+
+    .pv-home .pv-jobs p {
+        font-size: clamp(16px, .9cqw, 19px);
+    }
+}
+
+@media (max-width:980px) {
+    .pv-home .pv-jobs h3 {
+        font-size: clamp(17px, 2.1vw, 20px);
+        overflow-wrap: anywhere;
+    }
+
+    .pv-home .pv-jobs article {
+        grid-column: span 3;
+    }
+
+    .pv-home .pv-jobs article:last-child {
+        grid-column: span 6;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+    }
+}
+
+@media (max-width:540px) {
+    .pv-home .pv-jobs {
+        grid-template-columns: 1fr;
+    }
+
+    .pv-home .pv-jobs article:nth-child(n) {
+        grid-column: auto;
+        display: block;
+    }
+
+    .pv-home .pv-jobs img {
+        height: 220px;
+    }
+
+    .pv-home .pv-jobs h3 {
+        font-size: 21px;
+    }
+}

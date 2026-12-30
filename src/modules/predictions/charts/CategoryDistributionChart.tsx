@@ -1,0 +1,122 @@
+import {
+  BarChart,
+  Bar,
+  PieChart,
+  Pie,
+  Cell,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  LabelList
+} from 'recharts';
+interface CategoryDistributionChartProps {
+    categories: any
+}
+export const CategoryDistributionChart = ({categories} : CategoryDistributionChartProps) => {
+    
+    const chartData = Object.entries(categories || {})  // Add fallback
+        .map(([category, specialists]: [string, any]) => ({
+            category: category,
+            count: specialists.length,
+            dominantSpecialist: specialists.length > 0 
+                ? specialists.reduce((min: any, spec: any) => 
+                    spec.distance < min.distance ? spec : min,  // Fixed typo: disntace → distance
+                    specialists[0]
+                  ) 
+                : null
+        }))
+        .filter(item => item.count > 0);
+
+    
+         // Color mapping for categories
+    const getCategoryColor = (category: string) => {
+        const colors: Record<string, string> = {
+            'Идеальное': '#4CAF50',
+            'Очень маленькое': '#8BC34A',
+            'Маленькое': '#CDDC39',
+            'Нижнее среднее': '#FFC107',
+            'Верхнее среднее': '#FF9800',
+            'Большое': '#FF5722',
+            'Очень большое': '#ff9891',
+            'Экстремальное': '#9C27B0'
+            };
+            return colors[category] || '#999';
+  };
+  // Handle cluster change
+
+    return (
+    <div style={{ width: '100%', height: "400px"}}>
+        <h4>Ваш профиль относительно специалистов разных профессий</h4>
+
+      <ResponsiveContainer>
+        <BarChart
+          data={chartData}
+          layout="vertical"
+          margin={{ top: 20, right: 30, left: 120, bottom: 20 }}
+        >
+          <CartesianGrid strokeDasharray="3 3" />
+          <XAxis type="number" label={{ value: 'Количество специалистов', position: 'bottom' }} />
+          <YAxis 
+            type="category" 
+            dataKey="category" 
+            width={120}
+            tick={{ fontSize: 12 }}
+          />
+          <Tooltip
+            content={({ active, payload }) => {
+              if (active && payload && payload.length) {
+                const data = payload[0].payload;
+                return (
+                  <div style={{ backgroundColor: 'var(--primary-color)', padding: '10px', border: '1px solid var(--border-color)' }}>
+                    <strong>{data.category}</strong>
+                    <div>Специалистов: {data.count}</div>
+                    {data.dominantSpecialist && (
+                      <>
+                        <div style={{ marginTop: '8px', borderTop: '1px solid #eee', paddingTop: '4px' }}>
+                          <strong>Ближайший:</strong>
+                          <div>{data.dominantSpecialist.profession}</div>
+                          <div>{data.dominantSpecialist.distance.toFixed(2)} ед.</div>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                );
+              }
+              return null;
+            }}
+          />
+          <Bar dataKey="count" radius={[0, 4, 4, 0]}>
+            {chartData.map((entry, index) => (
+              <Cell key={`cell-${index}`} fill={getCategoryColor(entry.category)} />
+            ))}
+            <LabelList dataKey="count" position="right" />
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    {/*Секция для общего вывода*/}
+    <div style={{ marginTop: 20, padding: 12, background: 'var(--grey-color-200)', borderRadius: 8 }}>
+                <h5 style={{ margin: '0 0 8px 0' }}>Ближайшие профессии по категориям</h5>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: 8 }}>
+                    {chartData.map(item => (
+                        <div key={item.category} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12 }}>
+                            <span style={{ fontWeight: 'bold', color: getCategoryColor(item.category) }}>
+                                {item.category}:
+                            </span>
+                            <span style={{ flex: 1, marginLeft: 8 }}>
+                                {item.dominantSpecialist?.profession?.split(',')[0].length > 15 ? 
+                                    item.dominantSpecialist?.profession?.split(',')[0].slice(0,15) : item.dominantSpecialist?.profession?.split(',')[0]}
+                            </span>
+                            <span style={{ color: 'var(--text-secondary-color)' }}>
+                                {item.dominantSpecialist?.distance.toFixed(1)} ед.
+                            </span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+    </div>
+  );
+}

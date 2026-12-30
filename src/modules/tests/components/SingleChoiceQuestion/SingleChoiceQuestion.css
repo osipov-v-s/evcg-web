@@ -1,0 +1,951 @@
+.ts-single {
+
+  #ts-question,
+  .ts-answer-text {
+    overflow-wrap: anywhere
+  }
+
+  #ts-missed {
+    color: var(--blue);
+    font-size: .79em;
+    font-weight: 610;
+    text-decoration: underline dotted;
+    text-underline-offset: 4px;
+    padding-block: 8px;
+    margin-block: -8px;
+  }
+
+  #ts-progress .ts-current {
+    box-shadow: 0 0 0 2px var(--primary-color), 0 0 0 3px var(--blue)
+  }
+
+  #ts-progress .ts-skipped {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--field-muted)
+  }
+
+  #ts-progress.ts-continuous {
+    height: 7px;
+    background: var(--hair);
+    border-radius: 12px
+  }
+
+  #ts-progress.ts-continuous span {
+    height: 100%;
+    flex: none;
+    background: var(--bright)
+  }
+
+  .ts-task {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex: 1 0 auto;
+    align-content: center;
+    align-items: center;
+    gap: clamp(14px, 3cqh, 26px);
+    padding-block: clamp(14px, 2.8cqh, 24px);
+  }
+
+  #ts-prompt {
+    padding: 0
+  }
+
+  #ts-choices {
+    width: min(100%, 560px);
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    gap: clamp(8px, 1.5cqh, 13px);
+  }
+
+  #ts-choices .ts-answer {
+    min-height: clamp(48px, 6.6dvh, 58px);
+    padding: 7px 40px;
+    line-height: 1.32;
+    font-size: clamp(14px, 1.04vw, 16px);
+    text-wrap: balance;
+  }
+
+  .ts-answer-text {
+    min-width: 0
+  }
+
+  #ts-choices .ts-answer kbd {
+    right: 11px
+  }
+
+  .ts-footnote {
+    margin-top: 0
+  }
+
+  #ts-next {
+    border-radius: 14px;
+    padding: 7px 12px
+  }
+
+  #ts-actions:has(#ts-next) :is(#ts-back, #ts-next) {
+    min-width: 129px
+  }
+
+  /* Для оценочных шкал важен порядок ответов. */
+  &[data-layout="rating"] .ts-sheet {
+    min-height: min(100cqh, clamp(456px, 62dvh, 570px))
+  }
+
+  &[data-layout="rating"] #ts-question {
+    font-size: clamp(16px, 1.22vw, 20px);
+    max-width: 53ch
+  }
+
+  &[data-layout="rating"] #ts-choices {
+    max-width: 450px;
+    gap: clamp(6px, 1.1cqh, 10px)
+  }
+
+  &[data-layout="rating"] #ts-choices .ts-answer {
+    min-height: clamp(44px, 5.5dvh, 49px);
+    font-size: 14px
+  }
+
+  &[data-layout="rating"] #ts-choices .ts-answer kbd {
+    left: 13px;
+    right: auto
+  }
+
+  &[data-layout="range"] #ts-choices,
+  &[data-layout="logic"] #ts-choices {
+    width: min(100%, 610px);
+    gap: clamp(6px, .7vw, 11px);
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+
+  &:is([data-layout="range"], [data-layout="logic"]) #ts-choices .ts-answer {
+    padding: 6px 0;
+    min-height: 46px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #ts-endpoints {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 10px auto 0;
+    width: min(100%, 610px);
+    color: var(--body);
+    font-size: clamp(12px, .92vw, 14px);
+  }
+
+  #ts-endpoints span:last-child {
+    text-align: right
+  }
+
+  &[data-layout="range"] .ts-task {
+    gap: clamp(20px, 4cqh, 32px)
+  }
+
+  &[data-layout="range"] #ts-question {
+    font-size: clamp(17px, 1.35vw, 23px)
+  }
+
+  /* Для рисунка и пояснения рядом с ним нужна более широкая карточка задания. */
+  @media (min-width: 983px) {
+    &:is([data-layout="mechanics"], [data-layout="logic"]) .ts-session {
+      grid-template-columns: minmax(0, 1fr) clamp(254px, 22vw, 330px);
+      width: 94%;
+      max-width: 1360px;
+    }
+  }
+
+  @media (width < 983px) {
+    &:is([data-layout="mechanics"], [data-layout="logic"]) .ts-session {
+      grid-template-columns: minmax(0, 1fr)
+    }
+
+    &:is([data-layout="mechanics"], [data-layout="logic"]) .ts-hint {
+      display: none
+    }
+
+    &:is([data-layout="mechanics"], [data-layout="logic"]) .ts-help {
+      display: flex
+    }
+  }
+
+  &:is([data-layout="mechanics"], [data-layout="logic"]) .ts-sheet {
+    min-height: min(100cqh, clamp(410px, 56dvh, 550px))
+  }
+
+  .ts-diagram {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    place-items: center;
+    position: relative;
+    min-width: 0;
+    width: 100%;
+    padding: 20px;
+    border: 1px solid var(--hair);
+    border-radius: 18px;
+    background: white;
+    cursor: zoom-in;
+  }
+
+  .ts-diagram:hover {
+    border-color: var(--blue)
+  }
+
+  .ts-magnify {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 19px;
+    height: 19px;
+    color: #3f536e
+  }
+
+  .ts-figure-strip {
+    display: block;
+    width: 100%;
+    min-width: 0
+  }
+
+  .ts-figure-strip img {
+    display: block;
+    max-width: none;
+    width: 100%;
+    height: auto
+  }
+
+  .ts-figures {
+    display: none
+  }
+
+  &[data-layout="mechanics"] .ts-task {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    grid-template-areas: "figure prompt" "figure answers";
+    column-gap: clamp(20px, 3vw, 42px);
+  }
+
+  &[data-layout="mechanics"] #ts-prompt {
+    grid-area: prompt;
+    align-self: end
+  }
+
+  &[data-layout="mechanics"] #ts-question {
+    font-size: clamp(17px, 1.32vw, 21px);
+    text-wrap: pretty
+  }
+
+  &[data-layout="mechanics"] .ts-answers {
+    grid-area: answers;
+    align-self: start
+  }
+
+  &[data-layout="mechanics"] .ts-diagram {
+    grid-area: figure;
+    height: clamp(185px, 40cqh, 312px);
+    padding: 28px
+  }
+
+  &[data-layout="mechanics"] .ts-diagram .ts-figure-strip {
+    height: 100%;
+    min-height: 0;
+    position: relative
+  }
+
+  &[data-layout="mechanics"] .ts-diagram img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: contain
+  }
+
+  &[data-layout="mechanics"] #ts-choices .ts-answer {
+    min-height: 46px;
+    font-size: clamp(13px, 1vw, 15px)
+  }
+
+  &[data-layout="logic"] #ts-choices {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-width: 482px
+  }
+
+  &[data-layout="logic"] .ts-diagram {
+    padding-inline: 33px
+  }
+
+  &[data-layout="logic"] .ts-diagram .ts-figure-strip {
+    max-width: 810px
+  }
+
+  @media (max-width: 760px) {
+    .ts-task {
+      gap: 14px
+    }
+
+    #ts-choices .ts-answer,
+    &[data-layout="rating"] #ts-choices .ts-answer {
+      font-size: 14px
+    }
+
+    &[data-layout="rating"] .ts-sheet {
+      min-height: min(100cqh, 414px)
+    }
+
+    &[data-layout="mechanics"] .ts-session {
+      width: min(94%, 710px)
+    }
+
+    &[data-layout="mechanics"] #ts-question {
+      font-size: 15px
+    }
+  }
+
+  @media (pointer: coarse),
+  (max-width: 650px) {
+    #ts-choices .ts-answer {
+      padding-inline: 11px
+    }
+
+    .ts-answer kbd {
+      display: none
+    }
+  }
+
+  @media (max-width: 540px) {
+    .ts-status {
+      font-size: 14px
+    }
+
+    .ts-counter {
+      column-gap: 6px
+    }
+
+    .ts-edition {
+      padding-left: 6px;
+      font-size: 11px
+    }
+
+    #ts-missed {
+      font-size: 11px
+    }
+
+    .ts-counter:has(#ts-missed) .ts-edition {
+      display: none
+    }
+
+    #ts-actions:has(#ts-next) :is(#ts-back, #ts-next) {
+      min-width: 0;
+      padding-inline: 9px
+    }
+
+    .ts-footnote {
+      gap: 4px
+    }
+
+    .ts-footnote .pv-button {
+      font-size: 12px;
+      gap: 4px
+    }
+
+    #ts-choices .ts-answer,
+    &[data-layout="rating"] #ts-choices .ts-answer {
+      font-size: 13px
+    }
+
+    &[data-layout="range"] #ts-question {
+      font-size: 16px
+    }
+
+    &[data-layout="range"] #ts-choices {
+      grid-template-columns: repeat(5, minmax(0, 1fr))
+    }
+
+    #ts-endpoints {
+      font-size: 11px;
+      gap: 7px
+    }
+
+    &[data-layout="mechanics"] .ts-session {
+      width: var(--page-width)
+    }
+  }
+
+  @media (max-width: 375px) {
+    .ts-status {
+      font-size: 13px
+    }
+
+    #ts-next .pv-icon {
+      display: none
+    }
+  }
+
+  @container test-session (width < 700px) {
+    &[data-layout="range"] #ts-choices {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      max-width: 370px
+    }
+
+    #ts-endpoints {
+      max-width: 370px
+    }
+
+    &[data-layout="logic"] .ts-diagram {
+      gap: 8px;
+      padding: 14px 12px
+    }
+
+    &[data-layout="logic"] .ts-diagram .ts-figure-strip {
+      overflow: hidden;
+      max-width: 425px
+    }
+
+    &[data-layout="logic"] .ts-diagram .ts-figure-strip:first-child {
+      width: 69.5%;
+      max-width: 295px
+    }
+
+    &[data-layout="logic"] .ts-diagram .ts-figure-strip:first-child img {
+      width: 243.9%
+    }
+
+    &[data-layout="logic"] .ts-diagram .ts-figures {
+      display: block
+    }
+
+    &[data-layout="logic"] .ts-diagram .ts-figures img {
+      width: 169.49%;
+      transform: translateX(-41%)
+    }
+  }
+
+  @container test-session (width < 620px) and (height >=390px) {
+    &[data-layout="mechanics"] .ts-task {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "prompt" "figure" "answers";
+      gap: 10px
+    }
+
+    &[data-layout="mechanics"] .ts-diagram {
+      height: clamp(90px, 25cqh, 175px);
+      padding: 10px 24px
+    }
+
+    &[data-layout="mechanics"] #ts-choices {
+      gap: 6px
+    }
+
+    &[data-layout="mechanics"] #ts-choices .ts-answer {
+      min-height: 43px;
+      padding-block: 6px
+    }
+  }
+
+  @container test-session (width < 490px) and (height < 390px) {
+    &[data-layout="mechanics"] .ts-task {
+      grid-template-columns: 35% minmax(0, 1fr);
+      grid-template-areas: "prompt prompt" "figure answers";
+      gap: 7px
+    }
+
+    &[data-layout="mechanics"] .ts-diagram {
+      height: 120px;
+      padding: 12px 4px
+    }
+
+    &[data-layout="mechanics"] .ts-magnify {
+      width: 12px;
+      height: 12px;
+      inset: 2px 3px auto auto
+    }
+  }
+
+  @container test-session (height < 370px) and (width >=430px) {
+    &[data-layout="rating"] .ts-task {
+      grid-template-columns: 1fr 1.1fr;
+      gap: 12px
+    }
+
+    &[data-layout="rating"] #ts-choices {
+      gap: 5px
+    }
+
+    &[data-layout="rating"] #ts-choices .ts-answer {
+      min-height: 36px;
+      padding-block: 4px
+    }
+
+    &[data-layout="mechanics"] .ts-diagram {
+      height: min(45cqh, 180px);
+      padding: 15px
+    }
+
+    &[data-layout="logic"] .ts-diagram {
+      display: block;
+      padding: 8px 18px
+    }
+
+    &[data-layout="logic"] .ts-diagram .ts-figure-strip:first-child {
+      width: 100%;
+      max-width: none
+    }
+
+    &[data-layout="logic"] .ts-diagram .ts-figure-strip:first-child img {
+      width: 100%;
+      max-height: 31cqh;
+      object-fit: contain
+    }
+
+    &[data-layout="logic"] .ts-diagram .ts-figures {
+      display: none
+    }
+
+    &[data-layout="logic"] .ts-magnify {
+      width: 13px;
+      height: 13px;
+      inset: 3px 4px auto auto
+    }
+
+    &[data-layout="range"] #ts-choices {
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      max-width: none
+    }
+
+    &[data-layout="range"] #ts-endpoints {
+      max-width: none
+    }
+  }
+
+  /* Переход на компактное представление зависит от фактической высоты задания. */
+  @media (width < 983px) {
+    .ts-session:not([data-fit="normal"]) .ts-sheet {
+      grid-column: 1 / -1
+    }
+
+    .ts-session:not([data-fit="normal"]) .ts-hint {
+      display: none
+    }
+
+    .ts-session:not([data-fit="normal"]) .pv-button.ts-help {
+      display: flex
+    }
+  }
+
+  .ts-session:not([data-fit="normal"]) .ts-sheet {
+    padding-block: 10px
+  }
+
+  .ts-session:not([data-fit="normal"]) .ts-task {
+    gap: 9px;
+    padding-block: 9px
+  }
+
+  .ts-session:not([data-fit="normal"]) #ts-choices {
+    gap: 6px
+  }
+
+  .ts-session:not([data-fit="normal"]) #ts-choices .ts-answer {
+    padding-block: 5px
+  }
+
+  .ts-session:not([data-fit="normal"]) #ts-question {
+    font-size: clamp(14px, 1.5vw, 17px);
+    line-height: 1.27
+  }
+
+  .ts-session:is([data-fit="dense"], [data-fit="small"]) .ts-sheet {
+    padding: 6px 12px
+  }
+
+  .ts-session:is([data-fit="dense"], [data-fit="small"]) .ts-task {
+    gap: 6px;
+    padding-block: 5px
+  }
+
+  .ts-session:is([data-fit="dense"], [data-fit="small"]) #ts-progress {
+    margin-top: 5px
+  }
+
+  .ts-session:is([data-fit="dense"], [data-fit="small"]) #ts-question {
+    font-size: 13px
+  }
+
+  .ts-session:is([data-fit="dense"], [data-fit="small"]) #ts-choices .ts-answer {
+    min-height: 34px;
+    font-size: 12.5px;
+    padding: 4px 8px
+  }
+
+  .ts-session:is([data-fit="dense"], [data-fit="small"]) .ts-answer kbd {
+    display: none
+  }
+
+  .ts-session:is([data-fit="dense"], [data-fit="small"]) .ts-footnote>* {
+    min-height: 34px
+  }
+
+  &[data-layout="mechanics"] .ts-session:is([data-fit="dense"], [data-fit="small"]) .ts-diagram {
+    max-height: 27cqh;
+    padding-block: 6px
+  }
+
+  .ts-session[data-fit="small"] #ts-choices {
+    gap: 4px;
+    grid-auto-rows: auto
+  }
+
+  .ts-session[data-fit="small"] #ts-choices .ts-answer {
+    min-height: 29px;
+    font-size: 12px
+  }
+
+  .ts-session[data-fit="small"] .ts-task {
+    padding-block: 2px;
+    gap: 4px
+  }
+
+  .ts-session[data-fit="small"] .ts-footnote>* {
+    min-height: 30px
+  }
+
+  /* В первой части VR название профессии и шкала могут занимать несколько строк. */
+  @media (max-width: 1100px),
+  (max-height: 650px) {
+    &.ts-vr-interest .ts-session {
+      padding-block: 3px
+    }
+  }
+
+  @media (max-width: 580px) {
+    &.ts-vr-interest .ts-counter {
+      flex-wrap: nowrap;
+      white-space: nowrap
+    }
+
+    &.ts-vr-interest .ts-status {
+      font-size: 13px
+    }
+
+    &.ts-vr-interest .ts-edition {
+      font-size: 10px
+    }
+
+    &.ts-vr-interest .ts-elapsed .pv-icon {
+      display: none
+    }
+  }
+
+  @media (max-height: 420px) {
+    &.ts-vr-interest .ts-session[data-fit="small"] #ts-choices .ts-answer {
+      min-height: 23px;
+      padding: 3px 4px;
+      font-size: 11.5px
+    }
+
+    &.ts-vr-interest .ts-session[data-fit="small"] #ts-question {
+      font-size: 12px;
+      line-height: 1.16
+    }
+
+    &.ts-vr-interest .ts-session[data-fit="small"] .ts-footnote>* {
+      min-height: 27px;
+      padding-block: 3px
+    }
+  }
+}
+
+@media (max-width: 540px) {
+  .ts-zoom.pv-modal {
+    width: 98vw;
+    padding: 8px;
+    gap: 8px
+  }
+
+  .ts-zoom .pv-modal-title {
+    font-size: 16px
+  }
+
+  .ts-zoom .ts-zoom-canvas {
+    padding: 6px
+  }
+}
+
+@media (max-height: 420px) {
+  .ts-zoom.pv-modal {
+    padding: 8px;
+    gap: 6px
+  }
+
+  .ts-zoom .pv-modal-title {
+    font-size: 16px
+  }
+
+  .ts-zoom .ts-zoom-canvas {
+    padding: 6px
+  }
+
+  .ts-zoom.ts-logic img {
+    max-height: 60dvh;
+    object-fit: contain
+  }
+}
+
+.ts-diagram.pv-button {
+  --button-highlight: white;
+  min-height: 0
+}
+
+.ts-zoom {
+  width: min(94vw, 1100px);
+  padding: clamp(12px, 2vw, 22px);
+  gap: 12px
+}
+
+.ts-zoom .ts-zoom-canvas {
+  padding: 14px;
+  background: white;
+  border-radius: 14px
+}
+
+.ts-zoom.ts-mechanics {
+  width: min(94vw, 750px)
+}
+
+.ts-zoom .ts-figure-strip {
+  display: block;
+  width: 100%;
+  min-width: 0
+}
+
+.ts-zoom img {
+  width: 100%;
+  max-width: none
+}
+
+.ts-zoom.ts-mechanics img {
+  height: min(54dvh, 430px);
+  object-fit: contain
+}
+
+.ts-zoom .ts-figures {
+  display: none
+}
+
+@media (max-aspect-ratio: 1/1),
+(min-width: 950px) and (min-height: 500px) {
+  .ts-logic .ts-zoom-canvas {
+    display: grid;
+    justify-items: center;
+    gap: 10px
+  }
+
+  .ts-logic .ts-figure-strip {
+    overflow: hidden;
+    width: min(100%, 88dvh)
+  }
+
+  .ts-logic .ts-figure-strip:first-child {
+    width: min(69.5%, 61dvh)
+  }
+
+  .ts-logic .ts-figure-strip:first-child img {
+    width: 243.9%
+  }
+
+  .ts-logic .ts-figures {
+    display: block
+  }
+
+  .ts-logic .ts-figures img {
+    width: 169.49%;
+    transform: translateX(-41%)
+  }
+}
+
+.ts-orientation {
+
+  /* Центрируем вопрос и ответы вместе между прогрессом и навигацией. */
+  .ts-task {
+    margin-block: auto;
+  }
+
+  #ts-prompt {
+    padding-block: clamp(12px, 2.8cqh, 24px);
+  }
+
+  /* Две равнозначные строки для пары занятий. Оставляем место под две строки текста. */
+  #ts-choices {
+    width: min(100%, 560px);
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    gap: clamp(8px, 1.65cqh, 14px);
+  }
+
+  #ts-choices .ts-answer {
+    min-height: clamp(54px, 7.5dvh, 64px);
+    padding: 7px 44px;
+    font-size: clamp(14px, 1.06vw, 16px);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .ts-answer-text {
+    min-width: 0
+  }
+
+  #ts-back,
+  #ts-next {
+    min-width: 132px;
+    border-radius: 14px;
+    padding: 7px 12px
+  }
+
+  #ts-missed {
+    color: var(--blue);
+    font-size: .79em;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 4px;
+    padding-block: 9px;
+    margin-block: -9px;
+  }
+
+  #ts-progress .ts-current {
+    box-shadow: 0 0 0 2px var(--primary-color), 0 0 0 3px var(--blue);
+  }
+
+  #ts-progress .ts-skipped {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--field-muted)
+  }
+
+  @media (pointer: coarse),
+  (max-width: 540px) {
+    #ts-choices .ts-answer {
+      padding-inline: 12px
+    }
+  }
+
+  @media (max-width: 540px) {
+    #ts-choices .ts-answer {
+      font-size: 13.5px;
+      min-height: 54px
+    }
+
+    #ts-next,
+    #ts-back {
+      min-width: 0;
+      padding-inline: 10px
+    }
+
+    .ts-footnote {
+      gap: 4px
+    }
+
+    .ts-footnote .pv-button {
+      font-size: 12px;
+      gap: 4px
+    }
+  }
+
+  @media (max-width: 375px) {
+    #ts-choices .ts-answer {
+      font-size: 13px;
+      padding-inline: 8px
+    }
+
+    #ts-next,
+    #ts-back {
+      padding-inline: 8px
+    }
+
+    #ts-next .pv-icon {
+      display: none
+    }
+
+    #ts-missed {
+      font-size: 11px
+    }
+
+    .ts-counter {
+      column-gap: 6px
+    }
+  }
+
+  @container test-session (height < 380px) {
+    .ts-sheet {
+      padding-block: 10px
+    }
+
+    #ts-prompt {
+      padding-block: 8px
+    }
+
+    #ts-choices .ts-answer {
+      min-height: 48px;
+      padding-block: 5px
+    }
+
+    .ts-footnote {
+      margin-top: 8px
+    }
+  }
+
+  @container test-session (height < 290px) {
+    .ts-sheet {
+      padding: 6px 12px
+    }
+
+    #ts-progress {
+      margin-top: 5px
+    }
+
+    #ts-prompt {
+      padding-block: 6px
+    }
+
+    #ts-choices {
+      gap: 6px
+    }
+
+    #ts-choices .ts-answer {
+      min-height: 44px;
+      padding: 5px 8px;
+      font-size: 13px
+    }
+
+    .ts-answer kbd {
+      display: none
+    }
+
+    .ts-footnote {
+      margin-top: 4px
+    }
+  }
+
+  @container test-session (height < 290px) and (width >=440px) {
+    #ts-choices {
+      width: min(100%, 750px);
+      grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+  }
+
+  @container test-session (height < 250px) and (width < 440px) {
+    #ts-prompt {
+      padding-block: 3px
+    }
+
+    #ts-question {
+      font-size: 14px
+    }
+
+    #ts-choices .ts-answer {
+      font-size: 12px;
+      padding-block: 4px
+    }
+  }
+}
