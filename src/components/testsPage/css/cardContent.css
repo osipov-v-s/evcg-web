@@ -1,43 +1,28 @@
-.test-selection-item-name {
-    display: grid;
-    gap: 6px;
-}
-
-.test-selection-item-label {
-    max-width: 72%;
-    color: var(--page-ink);
-}
-
-.test-selection-item-label h4 {
-    font-size: clamp(18px, 2vw, 26px);
-    line-height: 1.18;
-    letter-spacing: -.035em;
+.test-card-wrapper h2 {
+    max-width: 77%;
+    font-size: clamp(16px, 1.3vw, 20px);
+    line-height: 1.25;
+    letter-spacing: -.025em;
     overflow-wrap: anywhere;
 }
 
-.test-selection-item-label span, .test-selection-item-info {
-    color: var(--page-text);
-    font-size: .875rem;
+.test-selection-item-info, .test-selection-item-info span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .test-selection-item-info {
-    display: flex;
+    margin-top: auto;
     flex-wrap: wrap;
-    gap: 6px 12px;
-    max-width: 75%;
+    column-gap: 16px;
+    color: var(--page-text);
+    font-size: .875rem;
+    font-weight: 550;
 }
 
-.test-selection-item-hint, .test-selection-decal {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
+.test-card-wrapper svg { width: 18px; height: 18px; }
 
-.test-selection-item-hint svg, .test-selection-decal svg { width: 18px; }
-.test-selection-item > .test-selection-decal {
-    padding: 8px 13px;
-    border-radius: 10px;
-    color: white;
-    background: var(--page-blue);
-    min-height: 40px;
+@media (max-width: 540px) {
+    .test-selection-item-info { font-size: .8rem; gap: 8px; }
 }

@@ -132,20 +132,14 @@ export const MultipleOptionsPicker = ({
 
                     <div className="test-card-list column">
                         {currentTask.options.map(option => (
-                            <div
+                            <button type="button" aria-pressed={!!option.isChecked}
                                 key={option.id}
                                 onClick={() => handleOptionToggle(option.id)}
                                 className={`test-card-selectable checkbox ${option.isChecked ? "active" : ""}`}
                             >
                                 <span>{option.text}</span>
-                                <input
-                                    type="checkbox"
-                                    checked={!!option.isChecked}
-                                    readOnly
-                                    className="mr-2 pointer-events-none"
-                                />
-                                
-                            </div>
+                                <span aria-hidden="true">{option.isChecked ? "☑" : "☐"}</span>
+                            </button>
                         ))}
                     </div>
                 </div>

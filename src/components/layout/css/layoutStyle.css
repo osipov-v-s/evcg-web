@@ -174,3 +174,5 @@
     .page-layout .header-title { flex-wrap: wrap; gap: 2px 12px; }
     .page-layout .header > span { display: none; }
 }
+
+.page-layout .outlet:has(> .study-wrapper) { max-width: 1610px; }

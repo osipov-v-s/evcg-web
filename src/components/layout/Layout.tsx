@@ -23,6 +23,10 @@ export const Layout: FC = () => {
     const isRedesignedPage = isAuthPage || ["/", "/tests", "/my-grades"].includes(location.pathname)
         || location.pathname.startsWith("/tests/") || location.pathname.startsWith("/my-results")
 
+    const pageTitle = location.pathname.startsWith("/my-results/")
+        ? routeTitles["/my-results"]
+        : routeTitles[location.pathname] || (isRedesignedPage ? "Тестирование" : "Загрузка...")
+
     const navigate = useNavigate()
     return (
         <div className={isRedesignedPage ? "layout-wrapper page-layout" : "layout-wrapper"}>
@@ -36,7 +40,7 @@ export const Layout: FC = () => {
                                 <Compass aria-hidden="true" /> ПрофиВектор
                             </Link>
                         )}
-                        {location.pathname !== "/" && <h4>{routeTitles[location.pathname] || (isRedesignedPage ? "Тестирование" : "Загрузка...")}</h4>}
+                        {location.pathname !== "/" && <h4>{pageTitle}</h4>}
                         {!getEmail() && 
                             <Button label="Войти" onClick={() => navigate("/login")} />}
                     </div>

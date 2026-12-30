@@ -121,9 +121,9 @@ export const SingleOptionsPicker = ({
 
                     <div className={`test-card-list ${optionStyleType ? optionStyleType : ""}`}>
                         {currentTask?.options.map(option => (
-                            <div onClick={() => handleUserAnswer(currentTask, option)} className={`test-card-selectable ${option.isPicked ? "active" : ""}`}>
+                            <button key={option.id} type="button" aria-pressed={option.isPicked} onClick={() => handleUserAnswer(currentTask, option)} className={`test-card-selectable ${option.isPicked ? "active" : ""}`}>
                                 {option?.text}
-                            </div>
+                            </button>
                         ))}
                     </div>
                 </div>

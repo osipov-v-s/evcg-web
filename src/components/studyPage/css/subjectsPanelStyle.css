@@ -17,7 +17,28 @@
     background: white;
 }
 
+/* Широкая таблица прокручивается внутри панели, название предмета остаётся слева. */
+.subjects-table .subject-profile-heading {
+    min-width: 178px;
+    line-height: 1.4;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+
+.subjects-table select { max-width: 205px; }
+
+.subjects-table td:nth-child(n+2):nth-child(-n+8) {
+    padding-inline: 4px;
+    width: 62px;
+}
+
+.subjects-table td:nth-child(n+2):nth-child(-n+8) select {
+    min-width: 52px;
+    padding-inline: 3px;
+}
+
 .subjects-table {
+    table-layout: auto;
     width: 100%;
     border-spacing: 0;
     font-size: .875rem;
@@ -30,13 +51,15 @@
 }
 
 .subjects-table th {
+    white-space: normal;
+    font-size: .9rem;
     padding-block: 12px;
     font-weight: 650;
     background: var(--page-tint);
     color: var(--page-ink);
 }
 
-.subjects-table .subject-cell, .subjects-table th:first-child {
+.subjects-table .subject-cell, .subjects-table tr:first-child th:first-child {
     position: sticky;
     left: 0;
     z-index: 1;
@@ -44,7 +67,7 @@
     padding-inline: 16px;
 }
 
-.subjects-table .subject-cell { background: white; font-weight: 600; }
+.subjects-table .subject-cell { min-width: 170px; overflow-wrap: normal; background: white; font-weight: 600; }
 .subjects-table tr:hover td { background: var(--page-canvas); }
 
 .subjects-panel select {
@@ -70,6 +93,12 @@
     background: var(--page-blue);
     color: white;
     font-weight: 650;
+}
+
+@media (min-width: 769px) {
+    .study-wrapper, .subjects-panel { height: 100%; }
+    .subjects-panel { grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
+    .subjects-table thead { position: sticky; top: 0; z-index: 2; }
 }
 
 @media (max-width: 768px) {

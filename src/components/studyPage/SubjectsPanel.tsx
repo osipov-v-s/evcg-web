@@ -130,21 +130,17 @@ export const SubjectsPanel: FC<SubjectProps> = ({ pupilSubjects, setPupilSubject
                 <table className="subjects-table" aria-label="Оценки и профиль по предметам">
                     <thead>
                         <tr>
-                            <th>Предмет</th>
-                            <th colSpan={7}>Оценки по классам</th>
+                            <th rowSpan={2} scope="col">Предмет</th>
+                            <th colSpan={7} scope="colgroup">Оценки по классам</th>
                             {PROFILE_FIELDS.map(field => (
-                                <th key={field.key}>{field.label}</th>
+                                <th className="subject-profile-heading" rowSpan={2} scope="col" key={field.key}>
+                                    {field.label}
+                                </th>
                             ))}
                         </tr>
                         <tr>
-                            <th></th>
-                            {[5,6,7,8,9,10,11].map(classNum => (
-                                <th key={classNum}><p>{classNum}</p> кл </th>
-                            ))}
-                            {PROFILE_FIELDS.map(field => (
-                                <th key={field.key}>
-
-                                </th>
+                            {[5, 6, 7, 8, 9, 10, 11].map(classNum => (
+                                <th key={classNum} scope="col">{classNum} кл.</th>
                             ))}
                         </tr>
                     </thead>

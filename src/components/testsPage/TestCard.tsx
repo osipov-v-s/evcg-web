@@ -4,7 +4,7 @@ import "./css/cardResult.css"
 
 import { FC, memo } from "react"
 import { Stage, TestItem } from "./TestsData"
-import { Timer, FileQuestion, ArrowRight, CheckCheck } from "lucide-react"
+import { Timer, FileQuestion, ArrowRight, CheckCheck, Lock } from "lucide-react"
 
 interface TestItemProps {
     item: TestItem
@@ -36,94 +36,28 @@ export const TestCard: FC<TestItemProps> = memo(({
         if (!isAvailable) return
         if (item.path) onClick(item.path)
     }
-    const renderButtons = () => {
-        if (stage === 0) {
-            return (
-            <div className="catalog-stage-actions">
-                <button
-                    type="button"
-                    className="test-selection-result catalog-start-stage"
-                    onClick={handleClick}>
-                    Начать до VR
-                </button>
-                <button
-                    type="button"
-                    className="test-selection-result"
-                    disabled={true}>
-                    После VR
-                </button>
-            </div>)
-        }
-        if (stage === 1) {
-            return (
-                <div className="catalog-stage-actions">
-                    <button
-                        type="button"
-                        className="test-selection-result"
-                        onClick={() => resultOnClick(item)}>
-                        Итог до VR
-                    </button>
-                    <button
-                        type="button"
-                        className="test-selection-result catalog-start-stage"
-                        onClick={handleClick}>
-                        Начать после VR
-                    </button>
-                </div>
-            )
-        }
-        if (isComplete || stage === 2) {
-            return (
-                <button 
-                    type="button" 
-                    className="test-selection-result" 
-                    onClick = {() => resultOnClick(item)}>
-                    <span>Результаты</span>
-                    <div className="test-selection-decal">
-                        <ArrowRight/>
-                    </div>
-                </button>
-            )
-        }
-    }
-    
+    const startLabel = stage === undefined ? "К тесту" : stage === 0 ? "До VR" : "После VR"
+    const resultLabel = stage === 2 ? "Сравнить" : stage === 1 ? "Итог до VR" : "Результат"
+
     return (
-        <div className="test-card-wrapper catalog-cover" data-cover={dataId}>
-            <button
-                type="button"
-                className={`test-selection-item ${!isAvailable ? "locked" : ""} ${isComplete ? "complete" : ""}`}
-                data-test-id={dataId}
-                disabled={!isAvailable}
-                onClick={handleClick}>
-
-                <div className="test-selection-item-label">
-                    <div className="test-selection-item-name">
-                        <h4>{item.label}</h4>
-                        {item.author && <span>{item.author}</span>}
-                        {item.stage !== undefined && <span>{`Выполнено ${item.stage} / 2`}</span>}
-                    </div>
-                </div>
-
-                <div className="test-selection-item-info">
-                    <div className="test-selection-item-hint">
-                        <Timer />
-                        <span>{item.time} {getDeclension(item.time, ["минута", "минуты", "минут"])}</span>
-                    </div>
-
-                    <div className="test-selection-item-hint">
-                        <FileQuestion />
-                        <span>{item.questionscount} {getDeclension(item.questionscount, ["вопрос", "вопроса", "вопросов"])}</span>
-                    </div>
-                </div>
-
-                {stage === undefined && (
-                    <span className="test-selection-decal">
-                        {isComplete ? "Открыть тест" : "К тесту"} {isComplete ? <CheckCheck /> : <ArrowRight />}
-                    </span>
+        <article className="test-card-wrapper catalog-cover" data-cover={dataId} data-test-id={dataId}>
+            <h2>{item.label}</h2>
+            <div className="test-selection-item-info">
+                <span><Timer /> {item.time} {getDeclension(item.time, ["минута", "минуты", "минут"])}</span>
+                <span><FileQuestion /> {item.questionscount} {getDeclension(item.questionscount, ["вопрос", "вопроса", "вопросов"])}</span>
+            </div>
+            <div className="catalog-actions">
+                {stage === 2 && <span><CheckCheck /> Оба этапа</span>}
+                {(isComplete || stage === 1 || stage === 2) && (
+                    <button type="button" className="test-selection-result" onClick={() => resultOnClick(item)}>
+                        <CheckCheck /> {resultLabel}
+                    </button>
                 )}
-            </button>
-            {/* Этап определяет доступные действия до и после симуляции. */}
-            {renderButtons()}
-        </div>
+                <button type="button" className="test-selection-item" disabled={!isAvailable} onClick={handleClick}>
+                    {stage === 2 ? "К тесту" : startLabel} <ArrowRight />
+                </button>
+                {stage === 0 && <button type="button" disabled><Lock /> После VR</button>}
+            </div>
+        </article>
     )
 })
