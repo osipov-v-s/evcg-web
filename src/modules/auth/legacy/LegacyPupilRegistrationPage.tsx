@@ -13,11 +13,12 @@ export const LegacyPupilRegistrationPage = () => {
     const navigate = useNavigate()
     const [accountData, setAccountData] = useState<AccountForm>({email : "", password : "", repeatPassword : ""})
     const [isSubmitting, setIsSubmitting] = useState(false)
+    const credentials = { email: accountData.email, password: accountData.password }
     const registration = async () => {
         if (isSubmitting) return
         try {
             setIsSubmitting(true)
-            await authApi.register(accountData.email, accountData.password)
+            await authApi.register(credentials)
             toast.success("Вы успешно зарегистрировались")
             //trying to auth user after success registration
             await authentificate()
@@ -31,7 +32,7 @@ export const LegacyPupilRegistrationPage = () => {
     }
     const authentificate = async () => {
         if (!accountData) return
-        const token = await authApi.login(accountData.email, accountData.password)
+        const token = await authApi.login(credentials)
         const roles = await authApi.getRoles(token)
         login(token)
         setRoles(roles)
