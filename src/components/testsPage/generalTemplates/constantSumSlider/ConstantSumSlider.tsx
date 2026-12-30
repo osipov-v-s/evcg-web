@@ -1,6 +1,5 @@
 import toast, { Toaster } from "react-hot-toast"
-import { ChangeEvent, Dispatch, SetStateAction, useEffect, useRef, useState } from "react"
-import { WheelEvent } from "react"
+import { Dispatch, SetStateAction, useEffect, useRef, useState } from "react"
 import { Button } from "../../../ui/reusable/button"
 import { ProgressBar } from "../progressBar/ProgressBar"
 import { ArrowLeft, ArrowRight, CheckCheck } from "lucide-react"
@@ -35,7 +34,6 @@ export const ConstantSumSlider = ({
     nextPage
 }: ConstantSumSliderProps) => {
     const [totalValue, setTotalValue] = useState(0)
-    const [isLocked, setIsLocked] = useState(false)
 
     const gridRef = useRef<HTMLDivElement>(null)
 
@@ -52,14 +50,6 @@ export const ConstantSumSlider = ({
             return value + slider.value
         }, 0))
     }, [sliders])
-
-    const handleWheel = (e: WheelEvent<HTMLInputElement>) => {
-        if (isLocked) {
-            e.preventDefault()
-            toast.error("Выбрано максимальное кол-во баллов")
-            setIsLocked(false)
-        }
-    }
 
     const handleSliderScroll = (value: number, sliderScrolled: SliderData) => {
         const totalValueCurrent = sliders.reduce((total, slider) => total + slider.value, 0)
@@ -94,7 +84,7 @@ export const ConstantSumSlider = ({
 
     const currentTotal = sliders.reduce((sum, s) => sum + s.value, 0)
     return (
-        <div className="test-wrapper">
+        <div className="test-wrapper roles-test" ref={gridRef}>
             <div className="test-card-info">
                 <div className="test-card-count">
                     <div className="test-card-count-left">
@@ -103,7 +93,7 @@ export const ConstantSumSlider = ({
                         </div>
 
                         <div className={`test-card-questions ${currentTotal > maxValue ? "count-danger" : currentTotal === maxValue ? "count-good" : ""}`}>
-                            Сумма {totalValue}, должно быть {maxValue}
+                            Распределено {currentTotal} из {maxValue}
                         </div>
                     </div>
 
@@ -116,64 +106,32 @@ export const ConstantSumSlider = ({
 
                 {description && (
                     <div className="test-card-description">
-                        <span>Как отвечать: </span>{description}
+                        {description}
                     </div>
                 )}
             </div>
 
             <div className="test-card constant-sum-slider">
-                <div className="test-slider-container" ref={gridRef}>
-                    {sliders.map(slider => 
-
-                        (<div className="slider-wrapper">
-                            <span className="slider-text-content">
-                                {slider?.text || "Загрузка..."}
-                            </span>
-                            <div className="options-wrapper">
-                                {Array.from({length: slider.max + 1}, (_, num) => (
-                                    <>
-                                        <button 
-                                            className={`option ${slider.value === num ? "picked" : ""}`}
-                                            onClick={(e) => handleSliderScroll(num, slider)}>
-                                                {num.toString()}
-                                        </button>
-                                    </>
-                                ))}
+                <div className="test-slider-container">
+                    {sliders.map((slider, index) => (
+                        <div className="role-answer" key={slider.id} data-allocated={slider.value > 0}>
+                            <span id={`role-${slider.id}`}>{slider.text}</span>
+                            <div className="role-points">
+                                <button type="button" aria-label={`Уменьшить баллы за ответ ${index + 1}`}
+                                    disabled={slider.value <= slider.min}
+                                    onClick={() => handleSliderScroll(slider.value - 1, slider)}>−</button>
+                                <select aria-labelledby={`role-${slider.id}`} value={slider.value}
+                                    onChange={event => handleSliderScroll(Number(event.target.value), slider)}>
+                                    {Array.from({ length: slider.max + 1 }, (_, value) => (
+                                        <option key={value} value={value}>{value}</option>
+                                    ))}
+                                </select>
+                                <button type="button" aria-label={`Увеличить баллы за ответ ${index + 1}`}
+                                    disabled={slider.value >= slider.max}
+                                    onClick={() => handleSliderScroll(slider.value + 1, slider)}>+</button>
                             </div>
-                            {/*
-                            //const range = slider.max - slider.min
-                            //const progress = ((slider.value - slider.min) / range) * 100
-                            <div key={slider.id} className="slider-wrapper" style={{ '--progress': `${progress}%` } as React.CSSProperties}>
-                                <div className="slider-track-zone">
-
-                                    <div className="slider-progress-fill" />
-
-                                    <div className="slider-inner-text">
-                                        <span className="slider-text-content">
-                                            {slider?.text || "Загрузка..."}
-                                        </span>
-
-                                        <span className="slider-text-content">
-                                            {slider?.value}
-                                        </span>
-                                    </div>
-
-                                    <div className="slider-custom-thumb" style={{ left: `calc(${progress}% - 1px)` }} />
-
-                                    <input
-                                        className="input-slider"
-                                        type="range"
-                                        min={slider.min}
-                                        max={slider.max}
-                                        value={slider.value}
-                                        onChange={(e: ChangeEvent<HTMLInputElement>) => handleSliderScroll(parseInt(e.target.value), slider)}
-                                        onWheel={handleWheel} />
-                                </div>
-                            </div>
-                            */}
-                            </div>
-                        )
-                    )}
+                        </div>
+                    ))}
                 </div>
 
                 <div className="test-card-options">
